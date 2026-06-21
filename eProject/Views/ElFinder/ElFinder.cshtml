@@ -1,0 +1,60 @@
+﻿@{ Layout = null; }
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/smoothness-1.8.23/jquery-ui-1.8.23.custom.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/elfinder.min.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/theme.css" />
+    <script src="~/Content/plugins/jquery.min.js"></script>
+    @*<script type="text/javascript" src="~/Content/elfinder/js/jquery-2.1.4.min.js"></script>*@
+    <script type="text/javascript" src="~/Content/elfinder/js/jquery-ui-1.11.4.min.js"></script>
+    <script type="text/javascript" src="~/Content/elfinder/js/elfinder.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            //var myCommands = elFinder.prototype._options.commands;
+            //var disabled = ['extract', 'archive', 'help', 'select'];
+            //$.each(disabled, function (i, cmd) {
+            //    (idx = $.inArray(cmd, myCommands)) !== -1 && myCommands.splice(idx, 1);
+            //});
+
+            var volumeId = 'v1_'; // volume id
+            var path = 'uploads/duty/83'; // without root path
+            //var path = 'path\\to\\target'; // use \ on windows server
+            var hash = volumeId + btoa(path).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '.').replace(/\.+$/, '');
+            window.location.hash = hash;
+            //localStorage.setItem('elfinder-lastdirelfinder', hash);
+
+            var options = {
+                url: '/ElFinder',
+                //commands: myCommands,
+                uiOptions: {
+                    toolbar: [
+                        //['back', 'forward'],
+                        ['up'],
+                        ['upload', 'mkdir'],//['mkdir', 'mkfile', 'upload'],
+                        ['open', 'download'],
+                        ['info'],
+                        ['quicklook'],
+                        //['copy', 'cut', 'paste'],
+                        ['rm'],
+                        ['duplicate', 'rename', 'edit', 'resize'],
+                        ['view', 'sort']
+                    ]
+                },
+                ui: ['toolbar', 'tree', 'path', 'stat'],
+                soundPath: "~/Content/elfinder/sounds"
+            };
+            $('#elfinder').elfinder(options).elfinder('instance');
+
+            $('.elfinder-toolbar:first').append('<div class="ui-widget-content ui-corner-all elfinder-buttonset" id="elfinder-selectFile" style="display:none; float:right;">' +
+                '<div class="ui-state-default elfinder-button" title="Select" style="width: 100px;"></div>');
+        });
+    </script>
+</head>
+<body>
+    <div id="elfinder"></div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+﻿
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        รายงานสรุปโครงการฯ ในภาพรวม
+
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form method="post" class="form-horizontal" id="1305315704">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">โครงการหลัก</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FProject", ViewBag.Project as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ประเภทโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FProjectType", ViewBag.Type as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">พระราชดำริใน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRoyalty", ViewBag.Royalty as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ประเภทพระราชดำริ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FIdea", ViewBag.Idea as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                      
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ภาค</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRegion", ViewBag.Region as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">จังหวัด</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FProvince", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+
+                                <button style="width:100px;margin-right:15px" type="button" id="all" class="btn">แสดงทั้งหมด</button>
+                                <button style="width:100px" type="submit" id="submit" class="btn green">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <hr style="margin-bottom:40px;" />
+                <div style="width: 958px; margin: 0 auto">
+                    <div style="width: 500px; margin: 0 auto">
+                        @Html.DevExpress().ReportToolbar(
+            settings =>
+            {
+                settings.Name = "ReportToolbar1";
+                settings.ReportViewerName = "ReportViewer1";
+            }
+        ).GetHtml()
+                    </div>
+
+                    @Html.DevExpress().ReportViewer(
+        settings =>
+        {
+            settings.Name = "ReportViewer1";
+            settings.AutoSize = true;
+            settings.CallbackRouteValues = new { Controller = "Report", Action = "Report", ReportID = "Summary" };
+            settings.ExportRouteValues = new { Controller = "Report", Action = "Export", ReportID = "Summary" };
+        }
+        ).GetHtml()
+                    <div style="width: 500px; margin: 0 auto">
+                        @Html.DevExpress().ReportToolbar(
+            settings =>
+            {
+                settings.Name = "ReportToolbar2";
+                settings.ReportViewerName = "ReportViewer1";
+            }
+        ).GetHtml()
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+
+@section Head{
+    @Html.DevExpress().GetStyleSheets(
+        new StyleSheet { ExtensionSuite = ExtensionSuite.Editors },
+        new StyleSheet { ExtensionSuite = ExtensionSuite.Report }
+    )
+    @Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.Editors },
+        new Script { ExtensionSuite = ExtensionSuite.Report }
+    )
+}
+
+@section Script {
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.select2').select2({ allowClear: true });
+
+            $('#add').click(function () {
+                $('#ID').val('');
+                $('#Name').val('');
+                $('#Show')[0].checked = true;
+                $('#ProvinceID').select2('val', obj.data(''));
+                $('#ProjectTypeID').select2('val', obj.data(''));
+                $('#RoyaltyID').select2('val', obj.data(''));
+
+            });
+
+            $('.edit').click(function () {
+                $('#ID').val(this.id);
+
+                var obj = $(this);
+                $("#Show")[0].checked = obj.data('show') == 'True' ? true : false;
+                $('#RoyaltyID').select2('val', obj.data('royalty'));
+                $('#ProjectTypeID').select2('val', obj.data('type'));
+                $('#ProvinceID').select2('val', obj.data('province'));
+                $('#Name').val($.trim(obj.parent().prev().prev().prev().prev().prev().text()));
+            });
+
+            $('#FRegion').change(function () {
+                if (this.value != '') {
+                    var province = $('#FProvince');
+                    province.empty();
+                    province.append("<option value=''>ทั้งหมด</option>");
+                    province.val("").trigger("change");
+                    $.getJSON('/Project/Province/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            province.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#FMinistry').change(function () {
+                if (this.value != '') {
+                    var dep = $('#FDepartment');
+                    dep.empty();
+                    dep.append("<option value=''>ทั้งหมด</option>");
+                    dep.val("").trigger("change");
+                    $.getJSON('/Project/Department/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            dep.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('a.page').click(function () {
+                $('#Page').val($(this).data('page'));
+                $('#search').submit();
+            });
+
+            $('#all').click(function () {
+                window.location = "/Report/Summary";
+            });
+
+        });
+    </script>
+}
+

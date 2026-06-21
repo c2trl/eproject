@@ -1,0 +1,62 @@
+/****** Script for SelectTopNRows command from SSMS  ******/
+SELECT 
+      [Code4741]
+      ,[Code4810]
+      ,AllProject.Name
+      ,Royalty.Name
+      ,Source.Name
+      ,ProjectType.Name
+      ,[Location]
+      ,[ProvinceID]
+      ,[Amphur]
+      ,[Tumbon]
+      ,[DateStart]
+      ,[YearStart]
+      ,[YearEnd]
+      ,[YearUsage]
+      ,[Latitude]
+      ,[Longitude]
+      ,[MapUrl]
+      ,[Image]
+      ,[Detail]
+      ,[DetailAbstract]
+      ,[Idea]
+      ,[IdeaAbstract]
+      ,[Objective]
+      ,[Background]
+      ,[IsSingleArea]
+      ,[Area]
+      ,[BenefitAreaRainy]
+      ,[BenefitAreaSummer]
+      ,[BenefitVillage]
+      ,[BenefitHouseHold]
+      ,[BenefitCitizen]
+      ,[Capacity]
+      ,[BenefitAbstract]
+      ,[Benefit]
+      ,[BudgetReq]
+      ,[BudgetRdpb]
+      ,[BudgetUsage]
+      ,[BudgetDep]
+      ,[IsContinue]
+      ,[Project]
+      ,[Success]
+      ,[Problem]
+      ,[Suggestion]
+      ,[Responsible]
+      ,[Position]
+      ,[Contact]
+      ,[UpdateDate]
+      ,[Files]
+      ,[Images]
+      ,[State]
+      ,[FinishYear]
+      ,[FinishReasonID]
+      ,[FinishDetail]
+  FROM [eProject].[dbo].[AllProject]
+ INNER JOIN Royalty  ON AllProject.RoyalID = Royalty.ID
+ INNER JOIN Source  ON AllProject.SourceID = Source.ID
+ INNER JOIN ProjectType  ON AllProject.TypeID = ProjectType.ID
+ INNER JOIN Province  ON AllProject.ProvinceID = Province.ID
+ INNER JOIN Office  ON AllProject.ProvinceID = Province.ID
+ where [AllProject].IsDelete = 0

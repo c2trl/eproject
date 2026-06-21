@@ -1,0 +1,955 @@
+﻿@model eProject.Models.Duty
+@using eProject.Models
+@using Newtonsoft.Json
+@{
+
+    var speech = Model != null ? Model.Speeches.ToList() : new List<eProject.Models.Speech>();
+    //var project = Model != null ? Model.DutyAllProjects.Where(w=>!w.IsDelete).ToList() : new List<eProject.Models.DutyAllProject>();
+    var files = Model != null && !string.IsNullOrEmpty(Model.Files) ? JsonConvert.DeserializeObject<List<eProject.Models.File>>(Model.Files) : new List<eProject.Models.File>();
+    var images = Model != null && !string.IsNullOrEmpty(Model.Images) ? JsonConvert.DeserializeObject<List<eProject.Models.File>>(Model.Images) : new List<eProject.Models.File>();
+    files.Reverse();
+    images.Reverse();
+    var addr = Model != null ? Model.DutyAddresses.ToList() : new List<DutyAddress>();
+    var addrSelectList = addr.ToSelectList(v => v.ID, t => t.AddressText());
+}
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        <a href="/Duty/">ระบบฐานพระราชกรณียกิจและพระราชดำริ /</a> พระราชกรณียกิจและพระราชดำริ
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <div class="tabbable-custom ">
+                    <ul class="nav nav-tabs ">
+                        <li class="active">
+                            <a href="#tab-1" data-toggle="tab" aria-expanded="true">
+                                พระราชกรณียกิจ
+                            </a>
+                        </li>
+                        @if (Model != null)
+                        {
+                            <li>
+                                <a href="#tab-2" data-toggle="tab" aria-expanded="true">
+                                    พระราชดำริตรง
+                                </a>
+                            </li>
+                            @*<li>
+                                <a href="#tab-3" data-toggle="tab" aria-expanded="true">
+                                    โครงการที่เกี่ยวข้อง
+                                </a>
+                            </li>*@
+                        }
+
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab-1">
+                            <form id="save-duty" autocomplete="off" method="post" enctype="multipart/form-data" action="/Duty/Save" class="form-horizontal">
+                                <div class="form-body">
+                                    <div class="row" style="margin-top:15px;">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;">*พระองค์</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.DropDownList("RoyalList", ViewBag.Royal as List<SelectListItem>, new { @class = "select2", style = "width:100%", multiple = true })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*วันที่เริ่มเสด็จ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.StartDate, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*วันที่สิ้นสุดเสด็จ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.EndDate, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">หมายกำหนดการ</label>
+                                                <div class="col-md-9">
+                                                    <input type="file" name="file" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">&nbsp;</label>
+                                                <div class="col-md-9">
+                                                    @if(Model != null && Model.Scheduled != null)
+                                                    {
+                                                        <a target="_blank" href="@Model.Scheduled">หมายกำหนดการ</a>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*ที่มา</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("SourceID", ViewBag.Source as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">เป็นพระราชกรณียกิจ</label>
+                                                <div class="col-md-9">
+                                                    @Html.CheckBoxFor(m => m.Active)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @if (Model != null)
+                                    {
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-3">มีพระราชดำริ</label>
+                                                    <div class="col-md-9">
+                                                        @{
+                                                            var hasSpeech = speech.Count != 0 ? true : false;
+                                                        }
+                                                        @Html.CheckBox("hasSpeech", hasSpeech, new { onclick = "return false" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;">รายละเอียด</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.TextAreaFor(m => m.Detail, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <table style="width:80%;margin-left:auto;margin-right:auto;" class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    วันที่
+                                                </th>
+                                                <th>
+                                                    สถานที่
+                                                </th>
+                                                <th width="300px" style="text-align:center">
+                                                    <button type="button" class="btn  btn-sm blue" data-toggle="modal" data-target="#modal-addr" id="addAddr">เพิ่มที่อยู่</button>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bodyAddr">
+                                            <tr style="display:none" id="tmpAddr">
+                                                <td>
+                                                    <date>
+                                                </td>
+                                                <td>
+                                                    <addr>
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <a href="javascript:void()" attr data-toggle="modal" data-target="#modal-addr" onclick="edit(this)" class="btn btn-sm btn-info addrData">แก้ไข</a>
+                                                    <a href="javascript:void()" onclick="del(this,true)" class="btn btn-sm btn-danger">ลบ</a>
+                                                </td>
+                                            </tr>
+
+                                            @if (Model != null)
+                                            {
+                                                foreach (var item in Model.DutyAddresses)
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @item.Date.ToDate()
+                                                        </td>
+                                                        <td>
+                                                            @item.AddressText()
+                                                        </td>
+                                                        <td style="text-align:center">
+                                                            <a href="javascript:void()" data-id="@item.ID" data-date="@item.Date.ToDate()" data-location="@item.Location" data-province="@item.ProvinceID" data-amphur="@item.AmphurID" data-tambon="@item.Tambon" data-postcode="@item.Postcode" data-toggle="modal" data-target="#modal-addr" onclick="edit(this)" class="btn btn-sm btn-info addrData">แก้ไข</a>
+                                                            <a href="javascript:void()" data-id="@item.ID" onclick="del(this,true)" class="btn btn-sm btn-danger">ลบ</a>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+
+                                        </tbody>
+                                    </table>
+
+
+
+                                    <div style="width: 80%; margin-left: auto; margin-right: auto;margin-bottom:20px;" id="elfinder"></div>
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+
+                                            @Html.HiddenFor(m => m.ID)
+                                            @Html.HiddenFor(m => m.Files)
+                                            @Html.HiddenFor(m => m.Images)
+                                            @Html.HiddenFor(m=> m.Scheduled)
+
+                                            @Html.Hidden("date")
+                                            @Html.Hidden("location")
+                                            @Html.Hidden("postcode")
+                                            @Html.Hidden("province")
+                                            @Html.Hidden("amphur")
+                                            @Html.Hidden("tambon")
+
+                                            <a href="/Petition" class="btn default">ย้อนกลับ</a>
+
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        @if (Model != null)
+                        {
+                            <div class="tab-pane" id="tab-2">
+
+                                <div class="form-body">
+
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="nodrop nodrag">
+                                                <th width="15px">
+                                                    ลำดับ
+                                                </th>
+                                                <th>
+                                                    พระองค์
+                                                </th>
+                                                <th>
+                                                    วันที่
+                                                </th>
+                                                <th>
+                                                    ประเภท
+                                                </th>
+                                                <th>
+                                                    สถานที่
+                                                </th>
+                                                <th>
+                                                    พระราชดำริตรง
+                                                </th>
+                                                <th>
+                                                    โครงการที่เกี่ยวข้อง
+                                                </th>
+                                                <th>
+                                                    เกิดโครงการ
+                                                </th>
+                                                <th class="command" width="150px">
+                                                    คำสั่ง
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ var no = 0; }
+                                            @foreach (var obj in speech)
+                                            {
+                                                no++;
+                                                var sideList = obj.SpeechSides.ToList();
+                                                var sideName = string.Join(",", sideList.Select(s => s.Side.Name).ToList());
+                                                var sideId = "[" + string.Join(",", sideList.Select(s => s.SideID).ToList()) + "]";
+
+                                                var projectList = obj.SpeechProjects.ToList();
+                                                var projectName = string.Join(",", projectList.Select(s => s.AllProject.Name).ToList());
+                                                var projectId =  string.Join(",", projectList.Select(s=> s.ProjectID).ToList()) ;
+
+                                            <tr>
+                                                <td class="no">
+                                                    @no
+                                                </td>
+                                                <td>
+                                                    @obj.Royalty.Name
+                                                </td>
+                                                <td>
+                                                    @(obj.DutyAddressID.HasValue ? obj.DutyAddress.Date.ToDate() : "")
+                                                </td>
+                                                <td>
+                                                    @sideName
+                                                </td>
+                                                <td>
+                                                    @(obj.DutyAddressID.HasValue ? obj.DutyAddress.AddressText() : "")
+                                                </td>
+                                                <td>
+                                                    @obj.Detail
+                                                </td>
+                                                <td>
+                                                    @projectName
+                                                </td>
+                                                <td>
+                                                    <input type="checkbox" disabled @(obj.IsProject ? "checked" : null) />
+                                                </td>
+                                                <td class="center command">
+                                                    <a data-id="@obj.ID" data-royal="@obj.RoyalID" data-side="@sideId" data-pid="@projectId" data-pname="@projectName" data-address="@obj.DutyAddressID" class="sedit btn btn-sm blue" data-toggle="modal" href="#modal-speech">
+                                                        แก้ไข
+                                                    </a>
+                                                    <a data-text="คุณต้องการลบข้อมูลนี้" class="confirm btn btn-sm red" href="/Duty/DeleteSpeech/@obj.ID?dutyID=@obj.DutyID">ลบ</a>
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <button id="sadd" type="button" value="เพิ่มข้อมูล" class="btn blue" data-toggle="modal" href="#modal-speech">เพิ่มข้อมูล</button>
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!--<div class="tab-pane" id="tab-3">
+                                <form method="post" action="/Project/SubProjectSaveObjectiveList" class="form-horizontal">
+                                    <div class="form-body">
+                                        <table class="table table-striped table-bordered table-hover">
+                                            <thead>
+                                                <tr class="nodrop nodrag">
+                                                    <th width="15px">
+                                                        ลำดับ
+                                                    </th>
+                                                    <th>
+                                                        โครงการที่เกี่ยวข้อง
+                                                    </th>
+                                                    <th>
+                                                        จังหวัด
+                                                    </th>
+                                                    <th class="command" width="100px">
+                                                        คำสั่ง
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>-->
+                                                @*@{ no = 0; }
+                                                @foreach (var obj in project)
+                                                {
+                                                    no++;
+                                                    <tr>
+                                                        <td class="no">
+                                                            @no
+                                                        </td>
+                                                        <td>
+                                                            @obj.AllProject.Name
+                                                        </td>
+                                                        <td>
+                                                            @(obj.AllProject.ProvinceID.HasValue ? obj.AllProject.Province.Name : "")
+                                                        </td>
+                                                        <td class="center command">
+
+                                                            <a data-text="คุณต้องการลบข้อมูลนี้" class="confirm btn red" href="/Duty/RemoveProject/@obj.ID">ลบ</a>
+                                                        </td>
+                                                    </tr>
+                                                }*@
+                                            <!--</tbody>
+                                        </table>
+                                    </div>
+                                    <div class="form-actions">
+                                        <div class="row">
+                                            <div class="col-md-12" style="text-align:center;">
+                                                <button id="oadd" type="button" value="เพิ่มข้อมูล" class="btn blue" data-toggle="modal" href="#modal-project">เพิ่มข้อมูล</button>
+                                                <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+
+                            </div>-->
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-speech" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" autocomplete="off" method="post" id="save-speech" action="/Duty/SaveSpeech">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>พระองค์</label>
+                        @Html.DropDownList("RoyalID", ViewBag.Royal as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                    </div>
+                    <div class="form-group">
+                        <label>วันที่</label>
+                        <input type="text" class="form-control" id="speech-date" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>สถานที่</label>
+                        <select id="DutyAddressID" name="DutyAddressID" class="select2" style="width:100%">
+                            @if (Model != null)
+                            {
+                                foreach (var item in Model.DutyAddresses.ToList())
+                                {
+                                    <option data-date="@item.Date.ToDate()" value="@item.ID">@item.AddressText()</option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+                    <div class="form-group">
+                        <label>ด้าน</label>
+                        @Html.DropDownList("SideList", ViewBag.Side as List<SelectListItem>, new { @class = "select2", style = "width:100%", multiple = true })
+                    </div>
+                    <div class="form-group">
+                        <label>พระราชดำริ</label>
+                        <textarea name="sDetail" id="sDetail" style="height:150px" class="form-control"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display:block">โครงการที่เกี่ยวข้อง</label>
+                        
+                        <input name="ProjectList" id="ProjectList"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>เกิดโครงการ</label>
+                        <input name="IsProject" id="IsProject" type="checkbox" value="True" />
+                    </div>
+
+                    <input type="hidden" id="sID" name="sID" value="" />
+                    <input type="hidden" name="DutyID" value="@(Model != null ? Model.ID : 0)" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" id="speech-submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-project" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+            </div>
+            <div class="modal-body">
+
+                @*<div class="form-group">
+                    <label>โครงการ</label>
+                    <div id="project"></div>
+                </div>*@
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                <button type="submit" id="sproject" class="btn blue">ตกลง</button>
+            </div>
+        </div>
+
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-addr" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" autocomplete="off" method="post" id="save-addr" action="/Duty/SaveAddress">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>วันที่</label>
+                        <input type="text" class="form-control" data-provide="datepicker" , data-date-language="th-th" name="Date" id="Date">
+                    </div>
+                    <div class="form-group">
+                        <label>สถานที่</label>
+                        <input type="text" class="form-control" id="Location" name="Location">
+                    </div>
+                    <div class="form-group">
+                        <label>จังหวัด</label>
+                        @Html.DropDownList("ProvinceId", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                    </div>
+                    <div class="form-group">
+                        <label>อำเภอ</label>
+                        @Html.DropDownList("AmphurId", new List<SelectListItem>(), new { @class = "select2", style = "width:100%" })
+                    </div>
+                    <div class="form-group">
+                        <label>ตำบล</label>
+                        <input type="text" class="form-control" id="Tambon" name="Tambon">
+                    </div>
+                    <div class="form-group">
+                        <label>รหัสไปรษณีย์</label>
+                        <input type="text" maxlength="5" class="form-control form-control-sm m-input" id="Postcode" name="Postcode">
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="button" id="submit-address" class="btn blue">บันทึกข้อมูล</button>
+                </div>
+            </div>
+            <input type="hidden" id="AddressID" name="ID" value="" />
+            <input type="hidden" name="DutyID" value="@(Model != null ? Model.ID : 0)" />
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+@section Head{
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/smoothness-1.8.23/jquery-ui-1.8.23.custom.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/elfinder.min.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/theme.css" />
+    <link href="~/Content/plugins/bootstrap-datepicker/css/datepicker.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 20px;
+        }
+
+        #bodyFiles tr td, #bodyImages tr td {
+            vertical-align: middle;
+        }
+    </style>
+}
+
+@section Script {
+    <script type="text/javascript" src="~/Content/elfinder/js/jquery-ui-1.11.4.min.js"></script>
+    <script type="text/javascript" src="~/Content/elfinder/js/elfinder.min.js"></script>
+
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script type="text/javascript">
+
+        var $date;
+        var $amphur;
+        var $tambon;
+        var $province;
+        var $location;
+        var $postcode;
+        var $link = undefined;
+
+        $(document).ready(function () {
+
+            $.fn.datepicker.defaults.format = "dd/mm/yyyy";
+            $.fn.datepicker.defaults.autoclose = true;
+            $.fn.datepicker.defaults.todayHighlight = true;
+
+            var imageTR =1;
+            var fileTR =1;
+
+            $date = $('#Date');
+            $amphur = $('#AmphurId');
+            $tambon = $('#Tambon');
+            $province = $('#ProvinceId');
+            $location = $('#Location');
+            $postcode = $("#Postcode");
+
+            var mode = '@(Model == null ? "add" : "edit")';
+            var id = '@(Model != null ? Model.ID.ToString() : "")';
+
+            var royal = [@ViewBag.RoyalValue];
+            if (royal != []) {
+                $('#RoyalList').val(royal);
+            }
+
+            $('#sadd').click(function () {
+                $("#RoyalID").select2("val", "");
+                $("#FeildList").select2("val", "");
+                $("#DutyAddressID").select2("val", "");
+                $("#Detail").val('');
+                $("#sID").val('0');
+                $('#speech-date').val('');
+
+                $('#ProjectList').select2("val", "");
+                
+                vSpeech.resetForm();
+            });
+
+            $('.sedit').click(function () {
+                var obj = $(this);
+                var check = obj.parent().prev().find('input').prop('checked');
+                var txt = $.trim(obj.parent().prev().prev().prev().text());
+                var date = $.trim(obj.parent().prev().prev().prev().prev().prev().prev().text());
+                
+                $("#sDetail").val(txt);
+                $("#sID").val(obj.data('id'));
+                $("#RoyalID").select2("val", obj.data('royal'));
+
+                var royalList = $('#RoyalList').val();
+                $("#RoyalID option").each(function () {
+                    if (royalList.indexOf(this.value) == -1) {
+                        $(this).attr('disabled', 'disabled');
+                    }
+                });
+
+                $("#SideList").select2("val", obj.data('side'));
+                $("#DutyAddressID").select2("val", obj.data('address'));
+                $("#speech-date").val(date);
+
+                $('#IsProject').prop('checked', check);
+
+                var pid = obj.data('pid').toString().split(',');
+                var pname = obj.data('pname').split(',');
+
+                var defaultData = [];
+                for (var i = 0; i < pid.length; i++){
+                    if (pid[i] != "") {
+                        defaultData.push({ id: pid[i], text: pname[i] });
+                    }
+                    
+                }
+
+                $('#ProjectList').select2("val", '');
+                if (defaultData.length > 0) {
+                    $('#ProjectList').data().select2.updateSelection(defaultData);
+                }
+  
+
+                vSpeech.resetForm();
+            });
+
+
+            $("#ProjectList").select2({
+                width: "100%",
+                multiple: true,
+                minimumInputLength: 3,
+                formatInputTooShort: function () {
+                    return "กรุณากรอกชื่อโครงการ 3 ตัวอักษร";
+                },
+                ajax: {
+                    url: "/Duty/Project",
+                    dataType: 'json',
+                    type: "GET",
+                    quietMillis: 100,
+                    data: function (term) {
+                        return {
+                            term: term
+                        };
+                    },
+                    results: function (data) {
+                        return {
+                            results: $.map(data, function (item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
+                        };
+                    }
+                }
+            });
+
+            
+
+
+            $('#sproject').click(function () {
+                var id = $('#project').val();
+                window.location.href = "/Duty/AddProject/" + id + "?dutyID=" + $('#ID').val();
+            });
+
+            $('a[data-toggle="tab"]').on('click', function (e) {
+                $.cookie('last_tab', $(e.target).attr('href'));
+            });
+
+            var lastTab = $.cookie('last_tab');
+            if (lastTab && mode == 'edit') {
+                $('ul.nav-tabs').children().removeClass('active');
+                $('a[href=' + lastTab + ']').parents('li:first').addClass('active');
+                $('div.tab-content').children().removeClass('active');
+                $(lastTab).addClass('active');
+            }
+
+            $('.select2').select2({ placeholder: "กรุณาเลือก", allowClear: true });
+
+            $("input[data-provide='datepicker']").each(function () {
+                this.value = this.value.replace(' 0:00:00', '');
+            });
+
+            $('#delfile').click(function () {
+                if (confirm('คุณต้องการลบ file นี้')) {
+                    $.get("/Duty/DeleteFile/" + id, function () {
+                        $('#hasfile').remove();
+                    });
+                }
+            });
+
+            $('#addFile').click(function () {
+                var html = $("#tmpFile").html();
+                $('#bodyFiles').append(`<tr id="f${fileTR}">` + html + '</tr>');
+                $(`#f${fileTR} select`).select2({ placeholder: "กรุณาเลือก", allowClear: true });
+                fileTR++;
+            });
+
+            $('#addImage').click(function () {
+                var html = $("#tmpImage").html();
+                $('#bodyImages').append(`<tr id="i${imageTR}">` + html + '</tr>');
+                $(`#i${imageTR} select`).select2({ placeholder: "กรุณาเลือก", allowClear: true });
+                imageTR++;
+            });
+
+            $province.change(function () {
+                if (this.value != '') {
+                    $amphur.empty();
+                    $amphur.select2("val", "");
+                    $.getJSON('/Project/Amphur/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            $amphur.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#addAddr').click(function () {
+
+                $date.val('');
+                $tambon.val('');
+                $amphur.empty();
+                $amphur.select2("val", '');
+                $province.select2("val", '');
+                $location.val('');
+                $postcode.val('');
+
+                $link = undefined;
+                vAddress.resetForm();
+            });
+
+            $('#submit-address').click(function () {
+                if (!vAddress.form()) {
+                    return false;
+                }
+                else {
+                    $("#modal-addr").modal('hide');
+                }
+
+                if (mode == "add") {
+                    var addr = $location.val() + " " + $tambon.val();
+                    addr += " " + $amphur.find(':selected').text();
+                    addr += " " + $province.find(':selected').text();
+                    addr += " " + $postcode.val();
+
+                    if ($link == undefined) {
+                        var attr = `data-date="${$date.val()}" data-location="${$location.val()}" data-province="${$province.val()}" data-amphur="${$amphur.val()}" data-tambon="${$tambon.val()}" data-postcode="${$postcode.val()}"`;
+                        var html = $("#tmpAddr").html();
+                        html = html.replace("<addr>", addr);
+                        html = html.replace("<date>", $date.val());
+                        html = html.replace("attr", attr);
+                        $('#bodyAddr').append('<tr>' + html + '</tr>');
+                    }
+                    else {
+                        $link.data('date', $date.val());
+                        $link.data('location', $location.val());
+                        $link.data('province', $province.val());
+                        $link.data('amphur', $amphur.val());
+                        $link.data('tambon', $tambon.val());
+                        $link.data('postcode', $postcode.val());
+
+                        $link.parent().prev().html(addr);
+                    }
+                }
+                else {
+                    $("#save-addr").submit();
+                }
+            });
+
+            $('.address').change(function () {
+                var $this = $(this);
+                window.location = `/Duty/UpdateAddress/${$('#ID').val()}?url=${$this.data('url')}&type=${$this.data('type')}&addressID=${this.value}`;
+            });
+
+
+            $("#submit").click(function (e) {
+                var date = '';
+                var location = '';
+                var postcode = '';
+                var amphur = '';
+                var tambon = '';
+                var province = '';
+
+                $('.addrData').each(function (i, d) {
+                    var $obj = $(d);
+                    if ($obj.data("date") != undefined) {
+                        date += $obj.data("date") + ",";
+                        location += $obj.data("location") + ",";
+                        postcode += $obj.data('postcode') + ",";
+                        tambon += $obj.data('tambon') + ",";
+                        amphur += ($obj.data('amphur') != null ? $obj.data('amphur') : "") + ",";
+                        province += ($obj.data('province') != null ? $obj.data('province') : "") + ",";
+                    }
+
+                });
+
+                $('#date').val(date);
+                $('#location').val(location);
+                $('#postcode').val(postcode);
+                $('#amphur').val(amphur);
+                $('#tambon').val(tambon);
+                $('#province').val(province);
+            });
+
+            $('#DutyAddressID').select2({ placeholder: "กรุณาเลือก", allowClear: true }).on("select2-selecting", function (e)
+            {
+                $('#DutyAddressID').val(e.val)
+                $("#speech-date").val($(e.object.element[0]).data('date'));
+            });
+
+            $('#save-duty').validate({
+                rules: {
+                    RoyalList: "required",
+                    StartDate: "required",
+                    EndDate: "required",
+                    SourceID: "required",
+                    Detail: "required",
+                },
+                messages: {
+                    RoyalList: "* กรูณาใส่ข้อมูล",
+                    StartDate: "* กรูณาใส่ข้อมูล",
+                    EndDate: "* กรูณาใส่ข้อมูล",
+                    SourceID: "* กรูณาใส่ข้อมูล",
+                    Detail: "* กรูณาใส่ข้อมูล",
+                }
+            });
+
+            var vSpeech = $('#save-speech').validate({
+                rules: {
+                    RoyalID: "required",
+                    sDetail: "required",
+                    DutyAddressID: "required"
+                },
+                messages: {
+                    RoyalID: "* กรูณาใส่ข้อมูล",
+                    sDetail: "* กรูณาใส่ข้อมูล",
+                    DutyAddressID: "* กรูณาใส่ข้อมูล"
+                }
+            });
+
+            var vAddress = $('#save-addr').validate({
+                rules: {
+                    Date: "required",
+                    ProvinceId: "required"
+                },
+                messages: {
+                    Date: "* กรูณาใส่ข้อมูล",
+                    ProvinceId: "* กรูณาใส่ข้อมูล"
+                }
+            });
+
+            if (id != "") {
+               var hash = 'elf_v1_' + "@ViewBag.ElfinderHash";
+               window.location.hash = hash;
+
+                var options = {
+                    width: '80%',
+                    url: '/ElFinder',
+                    uiOptions: {
+                        toolbar: [
+                            ['up'],
+                            ['upload', 'mkdir'],
+                            ['open', 'download'],
+                            ['info'],
+                            ['quicklook'],
+                            ['rm'],
+                            ['duplicate', 'rename', 'edit', 'resize'],
+                            ['view', 'sort']
+                        ],
+                        cwd: {
+                            oldSchool: false
+                        }
+                    },
+                    ui: ['toolbar', 'path', 'stat']
+                };
+
+                $('#elfinder').elfinder(options).elfinder('instance');
+            }
+
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+        });
+
+        function edit(btn) {
+            var $btn = $(btn);
+            $link = $btn;
+            $location.val($btn.data('location'));
+            $tambon.val($btn.data('tambon'));
+            $postcode.val($btn.data('postcode'));
+            $date.val($btn.data('date'));
+            $province.select2("val", $btn.data('province'));
+            var id = $btn.data('id');
+            if (id != undefined) {
+                $('#AddressID').val(id);
+            }
+
+
+            $.getJSON('/Project/Amphur/' + $province.val(), function (result) {
+                $amphur.empty();
+                var html = '';
+                $.each(result, function (i, d) {
+                    html += `<option value=${d.value}>${d.text}</option>`;
+                });
+                $amphur.append(html).select2("val", $btn.data('amphur'));
+            });
+        }
+
+        function del(obj, confirm) {
+            var $obj = $(obj);
+            if (confirm) {
+                if (confirm('คุณต้องการลบที่อยู่นี้')) {
+                    var id = $obj.data('id');
+                    if (id != undefined) {
+                        $.get("/Duty/DeleteAddress/" + id + "?dutyID=" + $('#ID').val(), function () {
+                            $obj.parent().parent().remove();
+                        });
+                    }
+                    else {
+
+                    }
+                }
+            }
+            else {
+                $obj.parent().parent().remove();
+            }
+
+        }
+    </script>
+}
+
+

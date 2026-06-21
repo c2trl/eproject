@@ -1,0 +1,131 @@
+﻿@model List<eProject.Models.Office>
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ฐานข้อมูลหน่วยงานรับผิดชอบ
+
+                    </span>
+                </div>
+                <div class="pull-right" style="padding:10px 0">
+                    <a class="add btn btn-primary" data-toggle="modal" href="#modal-form">เพิ่มข้อมูล</a>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <div class="table-scrollable">
+                    <table id="data" class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th width="70%">
+                                    หน่วยงาน
+                                </th>
+                                <th>
+                                    คำสั่ง
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var obj in Model)
+                            {
+                                var child = obj.Parent != null ? "child-of-node-" + obj.Parent.Value : "";
+                                <tr id="node-@obj.ID" class="@child">
+                                    <td>
+                                        <span class="folder">@obj.Name</span>
+                                    </td>
+                                    <td class="center">
+                                        <a data-toggle="modal" href="#modal-form" data-parent="@obj.ID" class="add btn btn-sm btn-primary">เพิ่ม</a>
+                                        <a data-toggle="modal" href="#modal-form" id="@obj.ID" data-address="@obj.Address" data-parent="@obj.ID" class="edit btn btn-sm btn-success">แก้ไข</a>
+                                        <a data-text="คุณต้องการลบ @obj.Name" class="confirm btn btn-sm btn-danger" href="/Setup/OfficeDelete/@obj.ID">ลบ</a>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="modal fade" id="modal-form" tabindex="-1" role="basic" aria-hidden="true">
+            <div class="modal-dialog">
+                <form role="form" method="post">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                            <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                        </div>
+                        <div class="modal-body">
+
+                            <div class="form-group">
+                                <label>ชื่อหน่วยงานรับผิดชอบ</label>
+                                <input type="text" id="Name" name="Name" placeholder="ชื่อหน่วยงานรับผิดชอบ" class="form-control" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>ที่อยู่</label>
+                                <textarea type="text" id="Address" name="Address" placeholder="ที่อยู่" class="form-control"></textarea>
+                            </div>
+                            <input type="hidden" name="ID" id="ID" value="0" />
+                            <input type="hidden" id="Parent" name="Parent" value="" />
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                            <button type="submit" class="btn blue">ตกลง</button>
+                        </div>
+                    </div>
+                </form>
+                <!-- /.modal-content -->
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+
+    </div>
+</div>
+
+@section Head{
+<link href="~/Content/plugins/jquery-treetable/css/jquery.treetable.css" rel="stylesheet" />
+    <style>
+        #data td{
+            padding-left:20px;
+        }
+    </style>
+}
+
+@section Script {
+
+<script src="~/Content/plugins/jquery-treetable/jquery.treeTable.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $("#data").treeTable({ initialState: 'expanded' });
+
+            $('.add').click(function () {
+                var obj = $(this);
+                $('#ID').val('0');
+                if (obj.data('parent') != undefined) {
+                    $('#Parent').val(obj.data('parent'));
+                }
+                else {
+                    $('#Parent').val('');
+                }
+                
+                $('#Name').val('');
+                $('#Address').val('');
+            });
+
+            $('.edit').click(function () {
+                var obj = $(this);
+                $('#ID').val(this.id);
+                $('#Name').val($.trim(obj.parent().prev().text()));
+                $('#Address').val(obj.data('address'));
+            });
+
+        });
+    </script>
+}
+
+

@@ -1,0 +1,445 @@
+﻿@model eProject.Models.Plan
+@if (UserEngine.ReadOnly == true)
+{
+    <style>
+        .command {
+            display: none;
+        }
+
+        .form-actions {
+            display: none;
+        }
+    </style>
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ข้อมูลแผนงาน
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <div class="tabbable-custom ">
+                    <ul class="nav nav-tabs ">
+                        <li class="active">
+                            <a href="#tab-1" data-toggle="tab" aria-expanded="true">
+                                ข้อมูลทั่วไป
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab-1">
+                            <form id="plan" method="post" enctype="multipart/form-data" action="/Project/PlanSave" class="form-horizontal">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;">*ชื่อแผนงาน</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="control-label col" style="width:12.5%;">โครงการ</label>
+                                                    <div class="col" style="width:87.5%;">
+                                                        <label class="control-label">@(Model != null && Model.SubProjectID.HasValue ? Model.SubProject.Name : "-")</label>
+                                                        @Html.HiddenFor(m=>m.SubProjectID)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*หน่วยงาน</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("OfficeID", ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*ปีงบประมาณ</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("Year", ViewBag.ListYear as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;">*พื้นที่ดำเนินการ</label>
+                                                <div class="col" style="width:87.5%;">
+
+                                                        @Html.DropDownList("ProvinceID", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%;margin-buttom:10px;" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;"></label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.TextAreaFor(m => m.Location, new { @class = "form-control", style = "width:100%;height:100px;" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วงเงินที่กรมขอ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.DepBudget, new { @class = "form-control float" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">เลขที่หนังสือกรม</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.DepNumber, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ถึงสารบรรณ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.DepArchive, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ถึง กผง.</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.DepPlan, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ถึงกองพื้นที่</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.DepArea, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*วงเงินที่กระทรวงขอ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.MinBudget, new { @class = "form-control float" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">เลขที่หนังสือกระทรวง</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.MinNumber, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ถึงสารบรรณ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.MinArchive, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ถึง กผง.</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.MinPlan, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ถึงกองพื้นที่</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.MinArea, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ผู้บริหารสายงานลงนาม</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.StateExecutive, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่หนังสือถึง กผง.</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.StatePlan, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่เสนอ ลปร. </label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.StateSecretary, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ส่ง นรม.</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.StatePresident, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ นรม. อนุมัติ </label>
+                                                <div class="col-md-9">
+                                                    <label class="control-label">@(Model != null && Model.SubProjectID.HasValue ? Model.SubProject.DateRDPBApprove.ToDate() : "-")</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">งบประมาณที่ กปร อนุมัติ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.RDPBBudget, new { @class = "form-control float" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่ สงป. อนุมัติ (การแก้ไขข้อมูลจุดนี้จะทำให้ข้อมูลการรายงานผลถูกลบ)</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.BBApprove, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">งบประมาณจาก สงป.</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.BBBudget, new { @class = "form-control float" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่หนังสือ สงป. อนุมัติ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.StateRefuse, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">เลขที่หนังสือ สงป. อนุมัติ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.RefuseNumber, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                      
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">หนังสือ สงป. อนุมัติ</label>
+                                                <div class="col-md-9">
+                                                    @if (Model != null && !string.IsNullOrEmpty(Model.RefuseFileURL))
+                                                    {
+
+                                                        <div id="hasfile">
+                                                            <a style="color:blue" href="@Model.RefuseFileURL" target="_blank">เอกสาร</a>
+                                                            <div class="fa-hover command"><a id="delfile" style="color:red"><i class="fa fa-close"></i></a></div>
+                                                            <br><br>
+
+                                                          
+                                                        </div>
+                                                    }
+                                                    <input type="file" id="fileupload" name="fileupload" value="" class="form-control">
+                                                </div>                                          
+                                                    @Html.HiddenFor(m => m.RefuseFileURL)
+                                                </div>
+                                        </div>
+                                    
+
+                                    </div>
+
+
+                                    <hr />
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;">หมายเหตุ</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.TextAreaFor(m => m.Comment, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                    <div class="form-actions">
+                                        <div class="row">
+                                            <div class="col-md-12" style="text-align:center;">
+                                                <a href="/Project/Plan" class="btn default">ยกเลิก</a>
+                                                <button type="submit" id="submit" class="btn green">ตกลง</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @Html.HiddenFor(m=>m.ID)
+                            </form>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Head{
+        <link href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 20px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script src="~/Content/plugins/jquery-number/jquery.number.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('input.float').number(true, 2);
+
+            $('#plan').submit(function () {
+                $('input.float').each(function () {
+                    this.value = this.value.replace(/,/g, '');
+                });
+            });
+
+
+            $('#delfile').click(function () {
+                var id = '@(Model != null ? Model.ID : 0)';
+
+                if (confirm('คุณต้องการลบ file นี้')) {
+                    $.get("/Project/PlanDelFile/" + id, function () {
+                        $('#hasfile').remove();
+                    });
+                }
+            });
+
+            $("input[data-provide='datepicker']").each(function () {
+                this.value = this.value.replace(' 0:00:00', '');
+            });
+
+            $('.select2').select2();
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+           
+
+            $('#plan').validate({
+                rules: {
+                    Name: "required",
+                    OfficeID: "required",
+                    Year: "required",
+                    ProvinceID: "required",
+                    MinBudget: "required",
+                },
+                messages: {
+                    Name: "* กรูณากรอก",
+                    OfficeID: "* กรูณาเลือก",
+                    Year: "* กรูณาเลือก",
+                    ProvinceID: "* กรูณาเลือก",
+                    MinBudget: "* กรูณากรอก"
+                }
+            });
+
+        });
+    </script>
+}
+

@@ -1,0 +1,278 @@
+﻿<div class="row">
+    <div class="col-md-4">
+        <div class="portlet light">
+            <div class="portlet-title tabbable-line">
+                <div class="caption caption-md">
+                    <i class="icon-globe theme-font-color hide"></i>
+                    <span class="caption-subject theme-font-color bold uppercase">รายละเอียด</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <ul class="feeds">
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            จำนวนครั้งที่มีพระราชดำริ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.DutySpeech ครั้ง
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            มีพระราชดำริ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:100px;margin-left:-100px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.SpeechTotal เรื่อง
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            ด้านองค์ความรู้
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:100px;margin-left:-100px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.SpeechInfo  เรื่อง
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            ด้านโครงการ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:100px;margin-left:-100px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.SpeechProject  เรื่อง
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            &nbsp;&nbsp;&nbsp;- สนองพระราชดำริแล้ว
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:100px;margin-left:-100px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.SpeechRespond  เรื่อง
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            &nbsp;&nbsp;&nbsp;- คงเหลือ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:100px;margin-left:-100px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.SpeechRemain เรื่อง
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+
+
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div id="speech-region"></div>
+    </div>
+    <div class="col-md-4">
+        <div id="speech-royal"></div>
+    </div>
+</div>
+
+<script>
+    Highcharts.chart('speech-region', {
+                credits: false,
+                chart: {
+                    plotBackgroundColor: null,
+                    plotBorderWidth: null,
+                    plotShadow: false,
+                    type: 'pie'
+                },
+                title: {
+                    text: 'พระราชดำริแยกรายภาค',
+                    style: {
+                        color: '#666'
+                    }
+                },
+                tooltip: {
+                    pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                },
+                accessibility: {
+                    point: {
+                        valueSuffix: '%'
+                    }
+                },
+                plotOptions: {
+                    pie: {
+                        allowPointSelect: true,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            format: '<b>{point.name}</b>: {point.y}',
+                            connectorColor: 'silver',
+                            style: {
+                                color: '#666'
+                            }
+                        },
+                        showInLegend: true,
+                        point: {
+                            events: {
+                                click: function () {
+                                    var start = $('#SpeechStart').val();
+                                    var end = $('#SpeechEnd').val();
+                                    window.open(`/Report/Speech?Region=${this.name}&StartYear=${start}&EndYear=${end}`, "_blank");
+                                }
+                            }
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Share',
+                    data: [@Html.Raw(ViewBag.SpeechRegion)]
+                }]
+            });
+
+            Highcharts.chart('speech-royal', {
+                colors: colorsRoyal,
+                chart: {
+                    type: 'bar'
+                },
+                title: {
+                    text: 'พระราชดำริแยกรายพระองค์',
+                    style: {
+                        color: '#666'
+                    }
+                },
+
+                accessibility: {
+                    announceNewData: {
+                        enabled: true
+                    }
+                },
+                xAxis: {
+                    type: 'category'
+                },
+                yAxis: {
+                    title: {
+                        text: 'จำนวนพระราชดำริ'
+                    }
+
+                },
+                legend: {
+                    enabled: false
+                },
+                plotOptions: {
+                    series: {
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true,
+                            format: '{point.y}'
+                        },
+                        point: {
+                            events: {
+                                click: function () {
+                                    var start = $('#SpeechStart').val();
+                                    var end = $('#SpeechEnd').val();
+                                    window.open(`/Report/Speech?Royal=${this.name}&StartYear=${start}&EndYear=${end}`, "_blank");
+                                }
+                            }
+                        }
+                    }
+                },
+
+                tooltip: {
+
+                    pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b><br/>'
+                },
+
+                series: [
+                    {
+                        colorByPoint: true,
+                        data: [@Html.Raw(ViewBag.SpeechRoyal)]
+                    }
+                ]
+            });
+</script>

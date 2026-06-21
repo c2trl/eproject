@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 12, 21.375" name="ePetition">
+  <DataContextMoniker Name="/ePetitionDataContext" />
+  <nestedChildShapes>
+    <classShape Id="475a165c-5d8b-481c-979c-3ab98f0d9523" absoluteBounds="1.5, 19.75, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/ePetitionDataContext/AdminDistrict" />
+      <nestedChildShapes>
+        <elementListCompartment Id="388e3ca9-abc1-4f96-91dc-0cac21bb0b2b" absoluteBounds="1.5150000000000001, 20.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6a785cd2-a0b4-4415-acfe-6d79e4def212" absoluteBounds="3.5, 9, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/ePetitionDataContext/User" />
+      <nestedChildShapes>
+        <elementListCompartment Id="945c1f1a-c53b-4d6b-a6bc-c16d32432935" absoluteBounds="3.515, 9.46, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cdb6d937-fc04-4c60-9bbb-f8dd66843eeb" absoluteBounds="9, 1.875, 2, 2.3478011067708331">
+      <DataClassMoniker Name="/ePetitionDataContext/Attachment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bcd89ba3-a20e-4574-990f-ad2aec77253c" absoluteBounds="9.015, 2.335, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="950c7821-ab06-4982-b990-f0935fd96178" absoluteBounds="0.75, 11.875, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/ePetitionDataContext/Category" />
+      <nestedChildShapes>
+        <elementListCompartment Id="663fcb45-8b08-42f3-8fad-5cb48ebe4913" absoluteBounds="0.765, 12.335, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fc3a5055-5ef0-44ea-8006-23c02e99283e" absoluteBounds="8.75, 5.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ePetitionDataContext/Holiday" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5298e76d-d99c-484c-9138-61a07be0064c" absoluteBounds="8.765, 6.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="46180a67-d69d-4734-8d05-ec90621c27a3" absoluteBounds="6.75, 8.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ePetitionDataContext/Log" />
+      <nestedChildShapes>
+        <elementListCompartment Id="823c23cb-dd8c-4924-84b8-2dd09b3bc6d1" absoluteBounds="6.765, 9.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5d835edb-3729-498f-a370-1e6c8477c125" absoluteBounds="3.5, 12.375, 2, 4.2708154296874987">
+      <DataClassMoniker Name="/ePetitionDataContext/Petition" />
+      <nestedChildShapes>
+        <elementListCompartment Id="85c53b6f-3437-4a53-9e7f-dfb944d2b20d" absoluteBounds="3.515, 12.835, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b240c3ce-bd00-440c-b3ca-055a5b5a156b" absoluteBounds="6.25, 5.625, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ePetitionDataContext/PetitionSLA" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6f4d541a-d28e-464c-a55f-fc31ae4fcf2f" absoluteBounds="6.265, 6.085, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4be2f924-ab54-42fd-89c5-91505c7b7cc5" absoluteBounds="6.25, 1.25, 2, 3.6939111328125">
+      <DataClassMoniker Name="/ePetitionDataContext/PetitionStep" />
+      <nestedChildShapes>
+        <elementListCompartment Id="25f16c2b-aa04-4df3-9d2d-ba4138cbd38d" absoluteBounds="6.265, 1.71, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ef14ae2e-a83f-4649-aea0-6823cdd6b969" absoluteBounds="0.75, 14.625, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ePetitionDataContext/Province" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0c477271-0e7a-4357-be1e-10751bc2d7ec" absoluteBounds="0.765, 15.085, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d7a0c8c6-1927-4dd6-87fd-520e38f6cac3" absoluteBounds="1.5, 17.75, 2, 1.1939925130208309">
+      <DataClassMoniker Name="/ePetitionDataContext/Region" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e79e03cd-dbf1-485e-81d6-f85a53218b2a" absoluteBounds="1.5150000000000001, 18.21, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="36e2c555-6dcd-4357-a0b8-632ab0e80596" absoluteBounds="0.75, 9.375, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/ePetitionDataContext/Role" />
+      <nestedChildShapes>
+        <elementListCompartment Id="952e9a93-4ed0-4d90-abf3-a18e6c4f6812" absoluteBounds="0.765, 9.835, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="37a30338-647e-4cea-9b03-1f79e4282952" absoluteBounds="9.75, 8.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ePetitionDataContext/SearchWord" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1cf6e202-8944-45c5-8419-7c84f553a5ce" absoluteBounds="9.765, 9.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5d35fb91-602f-4531-8784-3fbdd60103ee" absoluteBounds="3.5, 5, 2, 2.9247054036458326">
+      <DataClassMoniker Name="/ePetitionDataContext/SLA" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0332f3c6-2398-4b32-bde2-56f5bde8dd7d" absoluteBounds="3.515, 5.46, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="88720df8-2fd4-4d75-85b4-4bb15032df2a" absoluteBounds="0.75, 4, 2, 1.7708968098958327">
+      <DataClassMoniker Name="/ePetitionDataContext/StepGroup" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d790b818-bd28-4c95-99cb-8fcabc9b3c7f" absoluteBounds="0.765, 4.46, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="eca885d5-32f9-4687-9068-cef6bdc1095e" absoluteBounds="3.5, 1.875, 2, 2.3478011067708331">
+      <DataClassMoniker Name="/ePetitionDataContext/Step" />
+      <nestedChildShapes>
+        <elementListCompartment Id="91e932c5-8f71-45cf-a77e-e8f67ac4c084" absoluteBounds="3.515, 2.335, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 12.7219962565104); (3.5 : 12.7219962565104)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/Category/Category_Petition" />
+      <nodes>
+        <classShapeMoniker Id="950c7821-ab06-4982-b990-f0935fd96178" />
+        <classShapeMoniker Id="5d835edb-3729-498f-a370-1e6c8477c125" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 14.5104077148437); (6.46875 : 14.5104077148437); (6.46875 : 7.20359537760417)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/Petition/Petition_PetitionSLA" />
+      <nodes>
+        <classShapeMoniker Id="5d835edb-3729-498f-a370-1e6c8477c125" />
+        <classShapeMoniker Id="b240c3ce-bd00-440c-b3ca-055a5b5a156b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 3.04890055338542); (9 : 3.04890055338542)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/PetitionStep/PetitionStep_Attachment" />
+      <nodes>
+        <classShapeMoniker Id="4be2f924-ab54-42fd-89c5-91505c7b7cc5" />
+        <classShapeMoniker Id="cdb6d937-fc04-4c60-9bbb-f8dd66843eeb" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.375); (5.875 : 12); (5.875 : 3.09695556640625); (6.25 : 3.09695556640625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/Petition/Petition_PetitionStep" />
+      <nodes>
+        <classShapeMoniker Id="5d835edb-3729-498f-a370-1e6c8477c125" />
+        <classShapeMoniker Id="4be2f924-ab54-42fd-89c5-91505c7b7cc5" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 9.06153746153846); (6.0625 : 8.49903746153846); (6.0625 : 4.05168534960938); (6.25 : 4.05168534960938)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/User/User_PetitionStep" />
+      <nodes>
+        <classShapeMoniker Id="6a785cd2-a0b4-4415-acfe-6d79e4def212" />
+        <classShapeMoniker Id="4be2f924-ab54-42fd-89c5-91505c7b7cc5" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 15.4142976888021); (3.5 : 15.4142976888021)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/Province/Province_Petition" />
+      <nodes>
+        <classShapeMoniker Id="ef14ae2e-a83f-4649-aea0-6823cdd6b969" />
+        <classShapeMoniker Id="5d835edb-3729-498f-a370-1e6c8477c125" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.5 : 20.4431469726563); (1.1249995 : 20.4431469726563); (1.1249995 : 16.2035953776042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/AdminDistrict/AdminDistrict_Province" />
+      <nodes>
+        <classShapeMoniker Id="475a165c-5d8b-481c-979c-3ab98f0d9523" />
+        <classShapeMoniker Id="ef14ae2e-a83f-4649-aea0-6823cdd6b969" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.125 : 17.75); (2.125 : 16.2035953776042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/Region/Region_Province" />
+      <nodes>
+        <classShapeMoniker Id="d7a0c8c6-1927-4dd6-87fd-520e38f6cac3" />
+        <classShapeMoniker Id="ef14ae2e-a83f-4649-aea0-6823cdd6b969" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 9.97199625651042); (3.5 : 9.97199625651042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/Role/Role_User" />
+      <nodes>
+        <classShapeMoniker Id="36e2c555-6dcd-4357-a0b8-632ab0e80596" />
+        <classShapeMoniker Id="6a785cd2-a0b4-4415-acfe-6d79e4def212" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 6.41429768880208); (6.25 : 6.41429768880208)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/SLA/SLA_PetitionSLA" />
+      <nodes>
+        <classShapeMoniker Id="5d35fb91-602f-4531-8784-3fbdd60103ee" />
+        <classShapeMoniker Id="b240c3ce-bd00-440c-b3ca-055a5b5a156b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 5.38544840494792); (3.5 : 5.38544840494792)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/StepGroup/StepGroup_SLA" />
+      <nodes>
+        <classShapeMoniker Id="88720df8-2fd4-4d75-85b4-4bb15032df2a" />
+        <classShapeMoniker Id="5d35fb91-602f-4531-8784-3fbdd60103ee" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 2.42347778320313); (6.25 : 2.42347778320313)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/Step/Step_PetitionStep" />
+      <nodes>
+        <classShapeMoniker Id="eca885d5-32f9-4687-9068-cef6bdc1095e" />
+        <classShapeMoniker Id="4be2f924-ab54-42fd-89c5-91505c7b7cc5" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 4); (1.75 : 2.9374995); (3.5 : 2.9374995)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ePetitionDataContext/StepGroup/StepGroup_Step" />
+      <nodes>
+        <classShapeMoniker Id="88720df8-2fd4-4d75-85b4-4bb15032df2a" />
+        <classShapeMoniker Id="eca885d5-32f9-4687-9068-cef6bdc1095e" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

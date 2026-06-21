@@ -1,0 +1,350 @@
+﻿@model eProject.Models.Question
+@{
+    var part2 = Model != null ? Model.Part2.Split(',') : new string[13];
+    if (part2.Length != 13)
+    {
+        part2 = new string[13];
+    }
+}
+<div class="row">
+    <div class="col-md-10 col-md-offset-1">
+        <div class="table-scrollable">
+
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th rowspan="2">
+                            การได้รับประโยชน์จากโครงการฯ ด้านสวัสดิการสังคม/การศึกษา
+                        </th>
+                        <th rowspan="2">
+                            ไม่ได้รับประโยชน์
+                        </th>
+                        <th colspan="4">
+                            ได้รับประโยชน์
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            มากที่สุด(5)
+                        </th>
+                        <th>
+                            มาก(4)
+                        </th>
+                        <th>
+                            ปานกลาง(3)
+                        </th>
+                        <th>
+                            น้อย(2)
+                        </th>
+                        <th>
+                            น้อยที่สุด(1)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <tr>
+                        <td>
+                            1. มีโอกาสในการเข้ารับการศึกษา
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "0" ? "checked" : null) name="Part21" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "5" ? "checked" : null) name="Part21" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "4" ? "checked" : null) name="Part21" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "3" ? "checked" : null) name="Part21" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "2" ? "checked" : null) name="Part21" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "1" ? "checked" : null) name="Part21" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            2. มีสถานศึกษาในชุมชน
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "0" ? "checked" : null) name="Part22" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "5" ? "checked" : null) name="Part22" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "4" ? "checked" : null) name="Part22" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "3" ? "checked" : null) name="Part22" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "2" ? "checked" : null) name="Part22" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "1" ? "checked" : null) name="Part22" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            3. สมาชิกในครัวเรือนได้รับการศึกษาทุกคน
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "0" ? "checked" : null) name="Part23" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "5" ? "checked" : null) name="Part23" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "4" ? "checked" : null) name="Part23" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "3" ? "checked" : null) name="Part23" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "2" ? "checked" : null) name="Part23" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "1" ? "checked" : null) name="Part23" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            4. ครัวเรือนได้รับการจัดสรรที่อยู่อาศัย/ที่ทำกิน
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "0" ? "checked" : null) name="Part24" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "5" ? "checked" : null) name="Part24" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "4" ? "checked" : null) name="Part24" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "3" ? "checked" : null) name="Part24" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "2" ? "checked" : null) name="Part24" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "1" ? "checked" : null) name="Part24" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            5. ครัวเรือนได้รับการสนับสนุนการศึกษา
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "0" ? "checked" : null) name="Part25" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "5" ? "checked" : null) name="Part25" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "4" ? "checked" : null) name="Part25" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "3" ? "checked" : null) name="Part25" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "2" ? "checked" : null) name="Part25" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "1" ? "checked" : null) name="Part25" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            6. ชุมชนได้รับสาธารณูปโภคพื้นฐาน (ถนน)
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "0" ? "checked" : null) name="Part26" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "5" ? "checked" : null) name="Part26" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "4" ? "checked" : null) name="Part26" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "3" ? "checked" : null) name="Part26" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "2" ? "checked" : null) name="Part26" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "1" ? "checked" : null) name="Part26" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            7. ชุมชนได้รับสาธารณูปโภคพื้นฐาน (ไฟฟ้า)
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "0" ? "checked" : null) name="Part27" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "5" ? "checked" : null) name="Part27" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "4" ? "checked" : null) name="Part27" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "3" ? "checked" : null) name="Part27" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "2" ? "checked" : null) name="Part27" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "1" ? "checked" : null) name="Part27" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            8. ชุมชนได้รับสาธารณูปโภคพื้นฐาน (ประปา)
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "0" ? "checked" : null) name="Part28" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "5" ? "checked" : null) name="Part28" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "4" ? "checked" : null) name="Part28" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "3" ? "checked" : null) name="Part28" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "2" ? "checked" : null) name="Part28" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "1" ? "checked" : null) name="Part28" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            9. ชุมชนมีสถานที่พักผ่อนหย่อนใจ
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "0" ? "checked" : null) name="Part29" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "5" ? "checked" : null) name="Part29" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "4" ? "checked" : null) name="Part29" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "3" ? "checked" : null) name="Part29" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "2" ? "checked" : null) name="Part29" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "1" ? "checked" : null) name="Part29" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            10. ครัวเรือนมีงานทำทุกคน (เฉพาะผู้ที่มีสุขภาพแข็งแรง)
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "0" ? "checked" : null) name="Part210" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "5" ? "checked" : null) name="Part210" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "4" ? "checked" : null) name="Part210" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "3" ? "checked" : null) name="Part210" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "2" ? "checked" : null) name="Part210" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "1" ? "checked" : null) name="Part210" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            11. ครัวเรือนได้รับการอบรมเสริมสร้างความรู้ในการประกอบอาชีพ
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[10] == "0" ? "checked" : null) name="Part211" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[10] == "5" ? "checked" : null) name="Part211" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[10] == "4" ? "checked" : null) name="Part211" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[10] == "3" ? "checked" : null) name="Part211" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[10] == "2" ? "checked" : null) name="Part211" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[10] == "1" ? "checked" : null) name="Part211" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            12. ครัวเรือนได้รับการอบรมเสริมสร้างความรู้ในการดำรงชีวิต ตามหลักปรัชญาของเศรษฐกิจพอเพียง)
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[11] == "0" ? "checked" : null) name="Part212" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[11] == "5" ? "checked" : null) name="Part212" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[11] == "4" ? "checked" : null) name="Part212" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[11] == "3" ? "checked" : null) name="Part212" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[11] == "2" ? "checked" : null) name="Part212" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[11] == "1" ? "checked" : null) name="Part212" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            13. ครัวเรือนได้รับการปรึกษา/คำแนะนำจากหน่วยราชการ
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[12] == "0" ? "checked" : null) name="Part213" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[12] == "5" ? "checked" : null) name="Part213" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[12] == "4" ? "checked" : null) name="Part213" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[12] == "3" ? "checked" : null) name="Part213" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[12] == "2" ? "checked" : null) name="Part213" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[12] == "1" ? "checked" : null) name="Part213" value="1" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+

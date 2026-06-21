@@ -1,0 +1,111 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <div id="project-region"></div>
+    </div>
+    <div class="col-md-6">
+        <div id="project-report"></div>
+    </div>
+</div>
+
+<script>
+Highcharts.chart('project-region', {
+                credits: false,
+                chart: {
+                    plotBackgroundColor: null,
+                    plotBorderWidth: null,
+                    plotShadow: false,
+                    type: 'pie'
+                },
+                title: {
+                    text: 'ประมวลโครงการอันเนื่องฯ  @ViewBag.ProjectTotal',
+                    style: {
+                        color: '#666'
+                    }
+                },
+                tooltip: {
+                    pointFormat: '{series.name}: <b>{point.y}</b>'
+                },
+                accessibility: {
+                    point: {
+                        valueSuffix: '%'
+                    }
+                },
+                plotOptions: {
+                    pie: {
+                        allowPointSelect: true,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            format: '<b>{point.name}</b>: {point.y}',
+                            connectorColor: 'silver',
+                            style: {
+                                color: '#666'
+                            }
+                        },
+                        showInLegend: true
+                    }
+                },
+                series: [{
+                    name: 'Share',
+                    data: [@Html.Raw(ViewBag.ProjectRegion)]
+                }]
+            });
+
+            Highcharts.chart('project-report', {
+                credits: false,
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'การรายงานการติดตามการใช้ประโยชน์โครงการ'
+                },
+                accessibility: {
+                    announceNewData: {
+                        enabled: true
+                    }
+                },
+                xAxis: {
+                    type: 'category'
+                },
+                yAxis: {
+                    title: {
+                        text: 'จำนวนโครงการที่รายงาน'
+                    }
+
+                },
+                legend: {
+                    enabled: false
+                },
+                plotOptions: {
+                    series: {
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true,
+                            format: '{point.y}'
+                        },
+                        point: {
+                            events: {
+                                click: function () {
+                                    var start = $('#ProjectStart').val();
+                                    var end = $('#ProjectEnd').val();
+                                    window.open(`/Report/Track?Region=${this.name}&StartYear=${start}&EndYear=${end}`, "_blank");
+                                }
+                            }
+                        }
+                    }
+                },
+
+                tooltip: {
+                    headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
+                    pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b><br/>'
+                },
+
+                series: [
+                    {
+                        colorByPoint: true,
+                        data: [@Html.Raw(ViewBag.ProjectReport)]
+                    }]
+            });
+
+
+</script>

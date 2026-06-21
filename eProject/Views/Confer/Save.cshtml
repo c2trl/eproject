@@ -1,0 +1,332 @@
+﻿@model eProject.Models.Confer
+
+@{
+    var images = Model != null && !string.IsNullOrEmpty(Model.Images) ? Model.Images.Remove(0, 1).Split(',') : new string[0];
+    var files = Model != null && !string.IsNullOrEmpty(Model.Files) ? Model.Files.Remove(0, 1).Split(',') : new string[0];
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        <a href="/Confer/">ระบบทูลเกล้าฯ /</a> ทูลเกล้าฯ
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="save-confer" method="post" enctype="multipart/form-data" action="" class="form-horizontal">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*หัวเรื่องหนังสือ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*เลขหนังสือสำนักพระราชวัง</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.PetitionNumber, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*พระองค์</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("RoyalID", ViewBag.Royal as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*วันที่ทรงรับเป็นโครงการ/หนังสือลงวันที่</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.ProjectDate, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*จังหวัด</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("ProvinceID", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">*รายละเอียด</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Idear, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="width: 80%; margin-left: auto; margin-right: auto;margin-bottom:20px;" id="elfinder"></div>
+
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+
+                                @Html.HiddenFor(m => m.ID)
+                                @Html.HiddenFor(m => m.Files)
+                                @Html.HiddenFor(m => m.Images)
+                                <a href="/Confer" class="btn default">ย้อนกลับ</a>
+                                <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-speech" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" method="post" id="save-speech" action="/Duty/SaveSpeech">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>พระราชดำริ</label>
+                        <textarea name="sDetail" id="sDetail" class="form-control"></textarea>
+                    </div>
+
+                    <input type="hidden" id="sID" name="sID" value="" />
+                    <input type="hidden" name="DutyID" value="@(Model != null ? Model.ID : 0)" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-project" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+            </div>
+            <div class="modal-body">
+
+                <div class="form-group">
+                    <label>โครงการ</label>
+                    <div id="project"></div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn default" data-dismiss="modal">ย้อนกลับ</button>
+                <button type="submit" id="sproject" class="btn blue">บันทึกข้อมูล</button>
+            </div>
+        </div>
+
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+@section Head{
+    <link href="~/Content/plugins/bootstrap-datepicker/css/datepicker.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 20px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $.fn.datepicker.defaults.autoclose = true;
+
+            var mode = '@(Model == null ? "add" : "edit")';
+
+            $("input[data-provide='datepicker']").each(function () {
+                this.value = this.value.replace(' 0:00:00', '');
+            });
+
+            $('#sadd').click(function () {
+                $("#Detail").val('');
+                $("#sID").val('0');
+            });
+
+            $('.sedit').click(function () {
+                var obj = $(this);
+                var txt = $.trim(obj.parent().prev().text());
+                $("#sDetail").val(txt);
+                $("#sID").val(obj.data('id'));
+
+            });
+
+            $("#project").select2({
+                width: "90%",
+                minimumInputLength: 3,
+                ajax: {
+                    url: "/Duty/Project",
+                    dataType: 'json',
+                    type: "GET",
+                    quietMillis: 100,
+                    data: function (term) {
+                        return {
+                            term: term
+                        };
+                    },
+                    results: function (data) {
+                        return {
+                            results: $.map(data, function (item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
+                        };
+                    }
+                }
+            });
+
+            $('#sproject').click(function () {
+                var id = $('#project').val();
+                window.location.href = "/Duty/UpdateProject/" + id + "?dutyID=" + $('#ID').val();
+            });
+
+
+            $('.select2').select2();
+
+            $('#ProvinceID').change(function () {
+                if (this.value != '') {
+                    var amphur = $('#AmphurID');
+                    amphur.empty();
+                    amphur.select2("val", "");;
+                    $.getJSON('/Project/Amphur/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            amphur.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#delfile').click(function () {
+
+
+                if (confirm('คุณต้องการลบ file นี้')) {
+                    $.get("/Project/SubProjectDelFile/" + id, function () {
+                        $('#hasfile').remove();
+                    });
+                }
+            });
+
+            $('#addFile').click(function () {
+                var html = $("#tmpFile").html();
+                $('#bodyFiles').append('<tr>' + html + '</tr>');
+            });
+
+            $('#addImage').click(function () {
+                var html = $("#tmpImage").html();
+                $('#bodyImages').append('<tr>' + html + '</tr>');
+            });
+
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+            var vconfer = $("#save-confer").validate({
+                rules: {
+                    Name: "required",
+                    PetitionNumber: "required",
+                    RoyalID: "required",
+                    ProjectDate: "required",
+                    ProvinceID: "required"
+                },
+                messages: {
+                    Name: "* กรูณาใส่ข้อมูล",
+                    PetitionNumber: "* กรูณาใส่ข้อมูล",
+                    RoyalID: "* กรูณาใส่ข้อมูล",
+                    ProjectDate: "* กรูณาใส่ข้อมูล",
+                    ProvinceID: "* กรูณาใส่ข้อมูล"
+                },
+                ignore: "input[type='file']"
+            });
+
+
+            if (mode == "edit") {
+               var hash = 'elf_v1_' + "@ViewBag.ElfinderHash";
+               window.location.hash = hash;
+
+                var options = {
+                    width: '80%',
+                    url: '/ElFinder',
+                    uiOptions: {
+                        toolbar: [
+                            ['up'],
+                            ['upload', 'mkdir'],
+                            ['open', 'download'],
+                            ['info'],
+                            ['quicklook'],
+                            ['rm'],
+                            ['duplicate', 'rename', 'edit', 'resize'],
+                            ['view', 'sort']
+                        ],
+                        cwd: {
+                            oldSchool: false
+                        }
+                    },
+                    ui: ['toolbar', 'path', 'stat']
+                };
+
+                $('#elfinder').elfinder(options).elfinder('instance');
+            }
+
+
+
+        });
+
+        function del(obj) {
+            $(obj).parent().parent().remove();
+        }
+    </script>
+}
+
+
+

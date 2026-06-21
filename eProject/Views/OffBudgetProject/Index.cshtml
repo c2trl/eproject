@@ -1,0 +1,204 @@
+﻿
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ฐานข้อมูลโครงการนอกงบประมาณ กปร.
+
+                    </span>
+                </div>
+                <div class="pull-right" style="padding:10px 0">
+
+                    <a class="add btn blue" data-toggle="modal" href="/OffBudgetProject/Save">เพิ่มข้อมูล</a>
+
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form method="post" class="form-horizontal" id="search">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ชื่อโครงการ</label>
+                                    <div class="col-md-9">
+                                        <input type="text" id="FName" name="FName" value="@ViewBag.FName" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">พระองค์</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRoyalty", ViewBag.Royalty as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <input type="hidden" name="Page" id="Page" value="" />
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <button style="width:100px;margin-right:15px" type="button" id="all" class="btn">แสดงทั้งหมด</button>
+                                <button style="width:100px" type="submit" id="submit" class="btn green">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <hr style="margin-bottom:40px;" />
+
+                <div class="table-scrollable">
+
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    ชื่อโครงการ
+                                </th>
+                                <th>
+                                    พระองค์
+                                </th>
+                                <th>
+                                    ที่มา
+                                </th>
+                                <th>
+                                    ประเภท
+                                </th>
+                                <th>
+                                    ปี
+                                </th>
+                                <th>
+                                    สภานะ
+                                </th>
+                                <th width="200px">
+                                    คำสั่ง
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var obj in Model as List<eProject.Models.OffBudgetProject>)
+                            {
+                                var p = obj.InitProjects.FirstOrDefault();
+                                var royal = "";
+                                var source = "";
+                                var type = "";
+                                if(p != null)
+                                {
+                                    source = p.Source.Name;
+                                    type = p.ProjectType.Name;
+                                    if (p.ConferID.HasValue)
+                                    {
+                                        royal = p.Confer.Royalty.Name;
+                                    }
+                                    else if (p.InitProjectSpeeches.Count != 0)
+                                    {
+                                        royal = string.Join(",", p.InitProjectSpeeches.Select(s => s.Speech.Royalty.Name).ToList().Distinct());
+                                    }
+                                }
+
+
+
+                            <tr>
+
+                                <td>
+                                    @obj.Name
+                                </td>
+                                <td>
+                                    @royal
+                                </td>
+                                <td>
+                                    @source
+                                </td>
+                                <td>
+                                    @type
+                                </td>
+                                <td>
+                                    @obj.Year
+                                </td>
+                                <td>
+                                    @(obj.State == 0 ? "อยู่ระหว่างการดำเนินการ" : "แล้วเสร็จ")
+                                </td>
+                                <td>
+                                    <a class="btn btn-sm blue" href="/OffBudgetProject/Save/@(obj.ID)">รายละเอียด</a>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+@section Script {
+    <script type="text/javascript">
+        function deleteP(){
+            return confirm('คุณต้องการลบข้อมูลนี้')
+        }
+
+        $(document).ready(function () {
+
+            $('.select2').select2({ allowClear: true });
+
+
+
+            $('#add').click(function () {
+                $('#ID').val('');
+                $('#Name').val('');
+                $('#Show')[0].checked = true;
+                $('#ProvinceID').select2('val', obj.data(''));
+                $('#ProjectTypeID').select2('val', obj.data(''));
+                $('#RoyaltyID').select2('val', obj.data(''));
+
+            });
+
+            $('.edit').click(function () {
+                $('#ID').val(this.id);
+
+                var obj = $(this);
+                $("#Show")[0].checked = obj.data('show') == 'True' ? true : false;
+                $('#RoyaltyID').select2('val', obj.data('royalty'));
+                $('#ProjectTypeID').select2('val', obj.data('type'));
+                $('#ProvinceID').select2('val', obj.data('province'));
+                $('#Name').val($.trim(obj.parent().prev().prev().prev().prev().prev().text()));
+            });
+
+            $('#FRegion').change(function () {
+                if (this.value != '') {
+                    var province = $('#FProvince');
+                    province.empty();
+                    province.append("<option value=''>ทั้งหมด</option>");
+                    province.val("").trigger("change");
+                    $.getJSON('/Project/Province/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            province.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('ul.pagination a').click(function (e) {
+                e.preventDefault();
+                $('#Page').val($(this).data('page'));
+                $('#submit').click();
+            });
+
+            $('#all').click(function () {
+                window.location = "/Project";
+            });
+
+        });
+    </script>
+}
+
+
+
+

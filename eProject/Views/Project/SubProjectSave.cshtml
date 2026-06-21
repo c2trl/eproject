@@ -1,0 +1,1108 @@
+﻿@model eProject.Models.SubProject
+@if (UserEngine.ReadOnly == true)
+{
+   
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ข้อมูลโครงการย่อย
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <div class="tabbable-custom ">
+                    <ul class="nav nav-tabs ">
+                        <li class="active">
+                            <a href="#tab-1" data-toggle="tab" aria-expanded="true">
+                                ข้อมูลทั่วไป
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab-2" data-toggle="tab" aria-expanded="true">
+                                รายละเอียดแผนงาน
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab-4" data-toggle="tab" aria-expanded="true">
+                                วัตถุประสงค์
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab-5" data-toggle="tab" aria-expanded="true">
+                                การได้รับประโยชน์
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab-6" data-toggle="tab" aria-expanded="true">
+                                ความคิดเห็นสำนักงาน กปร.
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab-1">
+                            <form id="save-gen" method="post" enctype="multipart/form-data" action="/Project/SubProjectSaveGen" class="form-horizontal">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">ชื่อโครงการย่อย</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*จังหวัด</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("ProvinceID", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*โครงการหลัก</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("ProjectID", ViewBag.Project as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">ประเภทโครงการ</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("ProjectTypeID", ViewBag.Type as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*ปีงบประมาณ</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("Year", ViewBag.ListYear as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*ระยะเวลาดำเนินงาน (เดือน)</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.Duration, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*พระราชดำริใน</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("RoyaltyID", ViewBag.Royalty as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*ที่มาของโครงการ</label>
+                                                <div class="col-md-9">
+                                                    @Html.DropDownList("IdeaTypeID", ViewBag.IdeaType as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="petition" class="row" style="display:none">
+                                        <div class="col-md-6  col-md-offset-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*เลขที่หนังสือฎีกา</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.PetitionNumber, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">*วันที่ กปร.อนุมัติโครงการ</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.DateRDPBApprove, new { @class = "form-control", name = "DateRDPBApprove", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">วันที่แจ้ง สงป.</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBoxFor(m => m.DateSendBB, new { @class = "form-control", name = "DateRDPBApprove", data_provide = "datepicker", data_date_language = "th-th" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;">พืนที่</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.TextBoxFor(m => m.Location, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;"> *พระราชดำริ / ฎีกา</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.TextAreaFor(m => m.Idea, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col" style="width:12.5%;">หมายเหตุ</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @Html.TextAreaFor(m => m.Comment, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+
+                                                <label class="control-label col" style="width:12.5%;">ไฟล์แนบ (ตัววิเคราะห์โครงการ)</label>
+                                                <div class="col" style="width:87.5%;">
+                                                    @if (Model != null && !string.IsNullOrEmpty(Model.File))
+                                                    {
+                                                        <div id="hasfile">
+                                                            <a style="color:blue" href="@Model.File" target="_blank">เอกสาร</a>
+                                                            <div class="fa-hover command"><a id="delfile" style="color:red"><i class="fa fa-close"></i></a></div>
+                                                            <br><br>
+                                                        </div>
+                                                    }
+                                                    <input type="file" id="fileupload" name="fileupload" value="" class="form-control">
+                                                    @Html.HiddenFor(m => m.File)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+                                </div>
+                                    <div class="form-actions">
+                                        <div class="row">
+                                            <div class="col-md-12" style="text-align:center;">
+                                                @Html.HiddenFor(m => m.State)
+                                                @Html.HiddenFor(m => m.ID)
+                                                @Html.HiddenFor(m => m.CreDate)
+                                                @Html.HiddenFor(m => m.CreBy)
+                                                <button type="submit" id="submit" class="btn green">ตกลง</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </form>
+                        </div>
+                        <div class="tab-pane" id="tab-2">
+                            <form method="post" enctype="multipart/form-data" action="/Project/SubProjectSaveGen" class="form-horizontal">
+                                <div class="form-body">
+                                    <table width="100%" style="margin: 20px">
+                                        <tr>
+                                            <td align="center" width="33%">
+                                                <label>
+                                                    งบประมาณที่ขอสนับสนุน : @Razor.Number(ViewBag.ReqBudget, "0") บาท
+                                                </label>
+                                            </td>
+                                            <td align="center" width="33%">
+                                                <label>
+                                                    งบประมาณที่ กปร อนุมัติ : @Razor.Number(ViewBag.RDPBBudget, "0") บาท
+                                                </label>
+                                            </td>
+                                            <td align="center" width="33%">
+                                                <label>
+                                                    งบประมาณ สงป. อนุมัติ : @Razor.Number(ViewBag.BBBudget, "0") บาท
+                                                </label>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="nodrop nodrag">
+                                                <th width="15px">
+                                                    ลำดับ
+                                                </th>
+                                                <th>
+                                                    แผนงาน
+                                                </th>
+                                                <th>
+                                                    หน่วยงานรับผิดชอบ
+                                                </th>
+                                                <th>
+                                                    จังหวัด
+                                                </th>
+                                                <th>
+                                                    งบประมาณที่ขอสนับสนุน
+                                                </th>
+                                                <th>
+                                                    งบประมาณที่ กปร อนุมัติ
+                                                </th>
+                                                <th>
+                                                    งบประมาณที่ สงป. อนุมัติ
+                                                </th>
+                                                <th class="command" width="150px">
+                                                    คำสั่ง
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ var no = 0; }
+                                            @foreach (var obj in ViewBag.Plans)
+                                            {
+                                                no++;
+                                                <tr>
+                                                    <td class="no">
+                                                        @no
+                                                    </td>
+                                                    <td>
+                                                        @obj.Name
+                                                    </td>
+                                                    <td>
+                                                        @obj.Office
+                                                    </td>
+                                                    <td>
+                                                        @obj.Province
+                                                    </td>
+                                                    <td>
+                                                        @Razor.Number(obj.ReqBudget, "-")
+                                                    </td>
+                                                    <td>
+                                                        @Razor.Number(obj.RDPBBudget, "-")
+                                                    </td>
+                                                    <td>
+                                                        @Razor.Number(obj.BBBudget, "-")
+                                                    </td>
+                                                    <td class="center command">
+                                                        <a href="#" data-id="@obj.ID" class="pedit">
+                                                            แก้ไข
+                                                        </a> |
+                                                        <a data-text="คุณต้องการลบข้อมูลนี้" class="confirm" href="/Project/SubProjectRemovePlan/@obj.ID">ลบ</a>
+                                                        
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <button id="padd" type="button" value="เพิ่มข้อมูล" class="btn blue" data-toggle="modal" href="#modal-plan">เพิ่มข้อมูล</button>
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane" id="tab-4">
+                            <form method="post" action="/Project/SubProjectSaveObjectiveList" class="form-horizontal">
+                                <div class="form-body">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="nodrop nodrag">
+                                                <th width="15px">
+                                                    ลำดับ
+                                                </th>
+                                                <th>
+                                                    วัตถุประสงค์
+                                                </th>
+                                                <th class="command" width="150px">
+                                                    คำสั่ง
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ no = 0; }
+                                            @foreach (var obj in ViewBag.Objective)
+                                            {
+                                                no++;
+                                            <tr>
+                                                <td class="no">
+                                                    @no
+                                                </td>
+                                                <td>
+                                                    @obj.Description
+                                                </td>
+                                                <td class="center command">
+                                                    <a data-toggle="modal" href="#modal-objective" data-id="@obj.ID" data-no="@obj.No" class="oedit">แก้ไข</a>
+                                                    |
+                                                    <a data-text="คุณต้องการลบข้อมูลนี้" class="confirm" href="/Project/SubProjectDelObjective/@obj.ID">ลบ</a>
+                                                    @Html.Hidden("oid[]", (int)obj.ID)
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <button id="oadd" type="button" value="เพิ่มข้อมูล" class="btn blue" data-toggle="modal" href="#modal-objective">เพิ่มข้อมูล</button>
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+                        <div class="tab-pane" id="tab-5">
+                            <form method="post" action="/Project/SubProjectSaveBenefit" class="form-horizontal">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">พื้นทีที่ได้รับประโยชน์</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBox("BenefitArea", ViewBag.Benefit != null ? (int)ViewBag.Benefit.BenefitArea : 0, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">พื้นทีที่ได้รับประโยชน์ในฤดูแล้ง</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBox("BenefitDry", ViewBag.Benefit != null ? (int)ViewBag.Benefit.BenefitDry : 0, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">พื้นทีที่ได้รับประโยชน์ในฤดูฝน</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBox("BenefitRain", ViewBag.Benefit != null ? (int)ViewBag.Benefit.BenefitRain : 0, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">จำนวนหมู่บ้าน</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBox("BenefitHouseHold", ViewBag.Benefit != null ? (int)ViewBag.Benefit.BenefitHouseHold : 0, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">จำนวนครัวเรือน</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBox("BenefitVillage", ViewBag.Benefit != null ? (int)ViewBag.Benefit.BenefitVillage : 0, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">จำนวนประชากร</label>
+                                                <div class="col-md-9">
+                                                    @Html.TextBox("BenefitCitizen", ViewBag.Benefit != null ? (int)ViewBag.Benefit.BenefitCitizen : 0, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="SubProjectID" value="@Model.ID" />
+                                    <input type="hidden" name="ID" value="@( ViewBag.Benefit != null ? ((int)ViewBag.Benefit.ID).ToString() : "")" />
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <hr />
+
+                            <form method="post" action="/Project/SubProjectSaveUsefulList" class="form-horizontal">
+                                <div class="form-body">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="nodrop nodrag">
+                                                <th width="15px">
+                                                    ลำดับ
+                                                </th>
+                                                <th>
+                                                    ประโยชน์
+                                                </th>
+                                                <th class="command" width="150px">
+                                                    คำสั่ง
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ no = 0; }
+                                            @foreach (var obj in ViewBag.Useful)
+                                            {
+                                                no++;
+                                            <tr>
+                                                <td class="no">
+                                                    @no
+                                                </td>
+                                                <td>
+                                                    @obj.Description
+                                                </td>
+                                                <td class="center command">
+                                                    <a data-toggle="modal" href="#modal-useful" data-id="@obj.ID" data-no="@obj.No" class="uedit">แก้ไข</a>
+                                                    |
+                                                    <a data-text="คุณต้องการลบข้อมูลนี้" class="confirm" href="/Project/SubProjectDelUseful/@obj.ID">ลบ</a>
+                                                    
+                                                    @Html.Hidden("uid[]", (int)obj.ID)
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <button id="uadd" type="button" value="เพิ่มข้อมูล" class="btn blue" data-toggle="modal" href="#modal-useful">เพิ่มข้อมูล</button>
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="tab-pane" id="tab-6">
+                            <form method="post" action="/Project/SubProjectSaveObjectiveList" class="form-horizontal">
+                                <div class="form-body">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="nodrop nodrag">
+                                                <th width="15px">
+                                                    ลำดับ
+                                                </th>
+                                                <th>
+                                                    ความคิดเห็นสำนักงาน กปร.
+                                                </th>
+                                                <th class="command" width="150px">
+                                                    คำสั่ง
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ no = 0; }
+                                            @foreach (var obj in ViewBag.RDPB)
+                                            {
+                                                no++;
+                                            <tr>
+                                                <td class="no">
+                                                    @no
+                                                </td>
+                                                <td>
+                                                    @obj.Description
+                                                </td>
+                                                <td class="center command">
+                                                    <a data-toggle="modal" href="#modal-rdpb" data-id="@obj.ID" data-no="@obj.No" class="redit">แก้ไข</a>
+                                                    |
+                                                    <a data-text="คุณต้องการลบข้อมูลนี้" class="confirm" href="/Project/SubProjectDelRDPB/@obj.ID">ลบ</a>
+                                                   
+                                                    @Html.Hidden("rid[]", (int)obj.ID)
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <button type="button" value="เพิ่มข้อมูล" class="btn blue" id="radd" data-toggle="modal" href="#modal-rdpb">เพิ่มข้อมูล</button>
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-plan" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">หน่วยงาน</label>
+                                <div class="col-md-9">
+                                    @Html.DropDownList("FOffice", ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">จังหวัด</label>
+                                <div class="col-md-9">
+                                    @Html.DropDownList("FProvince", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <button id="search" type="button" class="btn blue">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr class="nodrop nodrag">
+                                        <th>
+                                            แผนงาน
+                                        </th>
+                                        <th>
+                                            หน่วยงานรับผิดชอบ
+                                        </th>
+                                        <th>
+                                            จังหวัด
+                                        </th>
+                                        <th width="150px" class="command">
+                                            คำสั่ง
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="result">
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                            <input type="hidden" id="pID" name="pID" value="" />
+                            <input type="hidden" id="pNo" name="pNo" value="" />
+                            <input type="hidden" name="pSubProjectID" value="@Model.ID" />
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                            <button id="addPlan" type="submit" class="btn blue">ตกลง</button>
+                        </div>
+                    </div>
+
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-area" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" method="post" id="save-area" action="/Project/SubProjectSaveArea">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>*จังหวัด</label>
+                        @Html.DropDownList("aProvinceID", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                    </div>
+                    <div class="form-group">
+                        <label>อำเภอ</label>
+                        @Html.DropDownList("aAmphurID", ViewBag.Amphur as IEnumerable<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                    </div>
+                    <div class="form-group">
+                        <label>ตำบล</label>
+                        @Html.TextBox("aDistrict", "", new { @class = "form-control" })
+                    </div>
+                    <div class="form-group">
+                        <label>หมู่บ้าน</label>
+                        @Html.TextBox("aVillage", "", new { @class = "form-control" })
+                    </div>
+                    <input type="hidden" id="aID" name="aID" value="" />
+                    <input type="hidden" name="SubProjectID" value="@Model.ID" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-objective" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" method="post" id="save-objective" action="/Project/SubProjectSaveObjective">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>วัตถุประสงค์</label>
+                        <input type="text" id="oDescription" name="oDescription" class="form-control" value="">
+                    </div>
+
+                    <input type="hidden" id="oID" name="oID" value="" />
+                    <input type="hidden" id="oNo" name="oNo" value="" />
+                    <input type="hidden" name="SubProjectID" value="@Model.ID" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-useful" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" method="post" id="save-useful" action="/Project/SubProjectSaveUseful">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>ประโยชน์</label>
+                        <input type="text" id="uDescription" name="uDescription" class="form-control" value="">
+                    </div>
+
+                    <input type="hidden" id="uID" name="uID" value="" />
+                    <input type="hidden" id="uNo" name="uNo" value="" />
+                    <input type="hidden" name="SubProjectID" value="@Model.ID" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-rdpb" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" method="post" id="save-rdpb" action="/Project/SubProjectSaveRDPB">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>ความคิดเห็นสำนักงาน กปร.</label>
+                        <input type="text" id="rDescription" name="rDescription" class="form-control" value="">
+                    </div>
+
+                    <input type="hidden" id="rID" name="rID" value="" />
+                    <input type="hidden" id="rNo" name="rNo" value="" />
+                    <input type="hidden" name="SubProjectID" value="@Model.ID" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+@section Head{
+    <link href="~/Content/plugins/bootstrap-datepicker/css/datepicker.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 20px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            if ($('#PetitionNumber').val() != '') {
+                $('#petition').show();
+            }
+
+            $('#IdeaTypeID').change(function () {
+                if (this.value == 1) {
+                    $('#petition').show();
+                } else {
+                    $('#petition').hide();
+                }
+            });
+
+            $('#delfile').click(function () {
+                var id = '@Model.ID';
+
+                if (confirm('คุณต้องการลบ file นี้')) {
+                    $.get("/Project/SubProjectDelFile/" + id, function () {
+                        $('#hasfile').remove();
+                    });
+                }
+            });
+
+            $('a[data-toggle="tab"]').on('click', function (e) {
+                $.cookie('last_tab', $(e.target).attr('href'));
+            });
+
+            var lastTab = $.cookie('last_tab');
+            if (lastTab) {
+                $('ul.nav-tabs').children().removeClass('active');
+                $('a[href=' + lastTab + ']').parents('li:first').addClass('active');
+                $('div.tab-content').children().removeClass('active');
+                $(lastTab).addClass('active');
+            }
+
+            $('.select2').select2();
+
+            $('#DateRDPBApprove').datepicker().on("changeDate", function () {
+                $('#DateRDPBApprove').datepicker('hide');
+            });
+
+            $('#DateSendBB').datepicker().on("changeDate", function () {
+                $('#DateSendBB').datepicker('hide');
+            });
+
+            $('#pDateTrancheBB').datepicker().on("changeDate", function () {
+                $('#pDateTrancheBB').datepicker('hide');
+            });
+
+            $('#pDateBBApprove').datepicker().on("changeDate", function () {
+                $('#pDateBBApprove').datepicker('hide');
+            });
+
+            $('#padd').click(function () {
+
+                $('#FProvince').select2('val', '');
+                $("#FOffice").select2('val', '');
+                $("#result").html('');
+
+            });
+
+            $('.pedit').click(function () {
+                var win = window.open('/Project/PlanSave/'+ $(this).data('id'), '_blank');
+                win.focus();
+            });
+
+            $('#search').click(function () {
+                var data = {
+                    'FOffice': $('#FOffice').val(),
+                    'FProvince': $('#FProvince').val(),
+                    'FYear': '@Model.Year'
+                };
+                $.ajax({
+                    type: "POST",
+                    dataType: "json",
+                    url: "/Project/SubProjectPlanList",
+                    data: data,
+                    success: function (result) {
+                        console.log(result);
+                        if (result.length != 0) {
+                            var html = '';
+                            $.each(result, function (index, data) {
+                                html += "<tr><td>" + data.Name + "</td><td>" + data.Office + "</td><td>" + data.Province + "</td><td><input type='checkbox' name='PlanID[]' value='" + data.ID + "'/></td></tr>";
+                            });
+                            $('#result').html(html);
+                        }
+                    }
+                });
+            });
+
+            $('#addPlan').click(function () {
+                var plan = [];
+                $('#result input:checked').each(function () {
+                    plan.push(this.value);
+                });
+                if (plan.length != 0) {
+                    var data = {
+                        'plan': plan.join(),
+                        'id': '@Model.ID'
+                    };
+
+                    $.ajax({
+                        type: "POST",
+                        dataType: "json",
+                        url: "/Project/SubProjectAddPlan",
+                        data: data
+                    }).always(function () {
+                        window.location.reload();
+                    });
+                }
+                else {
+                    $('#modal-plan').modal('toggle');
+                }
+            });
+
+            $('#oadd').click(function () {
+                $('#oID').val('');
+                $('#oNo').val('');
+                $('#oDescription').val('');
+            });
+
+            $('.oedit').click(function () {
+                var obj = $(this);
+                $('#oID').val(obj.data('id'));
+                $('#oNo').val(obj.data('no'));
+                $('#oDescription').val($.trim(obj.parent().prev().html()));
+            });
+
+            $('#uadd').click(function () {
+                $('#uID').val('');
+                $('#uNo').val('');
+                $('#uDescription').val('');
+            });
+
+            $('.uedit').click(function () {
+                var obj = $(this);
+                $('#uID').val(obj.data('id'));
+                $('#uNo').val(obj.data('no'));
+                $('#uDescription').val($.trim(obj.parent().prev().html()));
+            });
+
+            $('#radd').click(function () {
+                popup();
+                $('#rID').val('');
+                $('#rNo').val('');
+                $('#rDescription').val('');
+            });
+
+            $('.redit').click(function () {
+                var obj = $(this);
+                $('#rID').val(obj.data('id'));
+                $('#rNo').val(obj.data('no'));
+                $('#rDescription').val($.trim(obj.parent().prev().html()));
+            });
+
+            $('#aadd').click(function () {
+                $('#aID').val('');
+                $("#aProvinceID").select2('val', '');
+                $('#aAmphur').empty();
+                $('#aAmphur').select2('val', '');
+                $('#aVillage').val('');
+                $('#aDistrict').val('');
+
+            });
+
+            $('.aedit').click(function () {
+                var obj = $(this);
+                $('#aID').val(obj.data('id'));
+                $("#aProvinceID").select2('val', obj.data('province'));
+
+                if (obj.data('province') != '') {
+                    var amphur = $('#aAmphurID');
+                    var aid = obj.data('amphur');
+                    amphur.empty();
+                    $.getJSON('/Project/Amphur/' + obj.data('province') , function (data) {
+                        $.each(data, function (i, item) {
+                            amphur.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                        amphur.select2('val', aid);
+
+                    });
+                }
+
+                obj = obj.parent().prev();
+                $('#aVillage').val($.trim(obj.html()));
+                obj = obj.prev();
+                $('#aDistrict').val($.trim(obj.html()));
+            });
+
+            $('#add').click(function () {
+                $('#ID').val('');
+                $('#Name').val('');
+                $('#Show')[0].checked = true;
+                $('#ProvinceID').select2('val', obj.data(''));
+                $('#ProjectTypeID').select2('val', obj.data(''));
+                $('#RoyaltyID').select2('val', obj.data(''));
+
+            });
+
+            $('.edit').click(function () {
+                $('#ID').val(this.id);
+
+                var obj = $(this);
+                $("#Show")[0].checked = obj.data('show') == 'True' ? true : false;
+                $('#RoyaltyID').select2('val', obj.data('royalty'));
+                $('#ProjectTypeID').select2('val', obj.data('type'));
+                $('#ProvinceID').select2('val', obj.data('province'));
+                $('#Name').val($.trim(obj.parent().prev().prev().prev().prev().prev().text()));
+            });
+
+            $('#pProvinceID').change(function () {
+                if (this.value != '') {
+                    var amphur = $('#pAmphurID');
+                    amphur.empty();
+                    $.getJSON('/Project/Amphur/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            amphur.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                    amphur.select2();
+                }
+            });
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+            var vgen = $("#save-gen").validate({
+                rules: {
+                    Name: "required",
+                    ProjectID: "required",
+                    ProjectTypeID: "required",
+                    RoyaltyID: "required",
+                    IdeaTypeID: "required",
+                    Idea: "required",
+                    Year: "required",
+                    Duration: { required: true, number: true },
+                    DateRDPBApprove: { required: true }
+                },
+                messages: {
+                    Name: "* กรุณากรอกชื่อโครงการย่อย",
+                    ProjectID: "* กรุณาเลือกโครงการ",
+                    ProjectTypeID: "* กรุณาเลือกประเภทโครงการ",
+                    RoyaltyID: "* กรูณาเลือกพระราชดำริใน",
+                    IdeaTypeID: "* กรุณาเลือกที่มาของโครงการ",
+                    Idea: "* กรูณากรอกพระราชดำริ / ฎีก",
+                    Year: "* กรูณาเลือกปีงบประมาณ",
+                    Duration: "* กรุณากรอกระยะเวลาดำเนินงาน (ตัวเลข)",
+                    DateRDPBApprove: "* กรุณาเลือกวันที่ กปร.อนุมัติโครงการ",
+                    DateSendBB: "* วันที่แจ้ง สงป.",
+                    DateTrancheBB: "* วันที่กรมขออนุมัติเงินงวดจาก สงป.",
+                    DateBBApprove: "* วันที่ สน.งบประมาณ อนุมัติ"
+                }
+            });
+
+            var vplan = $("#save-plan").validate({
+                rules: {
+                    pName: "required",
+                    pBudgetRequest: { required: true, number: true },
+                    pOfficeID: "required"
+                },
+                messages: {
+                    pName: "* กรุณากรอกชื่อแผนงาน",
+                    pBudgetRequest: "* กรุณากรอกวงเงินงบประมาณที่ขอสนับสนุน",
+                    pOfficeID: "* กรุณาเลือกหน่วยงานรับผิดชอบ"
+                },
+                submitHandler: function (form) {
+                    $(form).find('input,select').each(function () {
+                        var name = this.name;
+                        this.name = 'p.' + name.substr(1, name.length);
+                    });
+                    form.submit();
+                }
+            });
+
+            var vobjective= $("#save-objective").validate({
+                rules: {
+                    oDescription: "required"
+                },
+                messages: {
+                    oDescription: "* กรุณากรอกวัตถุประสงค์"
+                }
+            });
+
+            var varea= $("#save-area").validate({
+                rules: {
+                    aProvinceID: "required"
+                },
+                messages: {
+                    aProvinceID: "* กรุณาเลือกจังหวัด"
+                }
+            });
+
+            var vuseful= $("#save-useful").validate({
+                rules: {
+                    uDescription: "required"
+                },
+                messages: {
+                    uDescription: "* กรุณากรอกวัตถุประสงค์"
+                }
+            });
+
+            var vrdpb = $("#save-rdpb").validate({
+                rules: {
+                    rDescription: "required"
+                },
+                messages: {
+                    rDescription: "* กรุณากรอกวัตถุประสงค์"
+                }
+            });
+
+            $('#usefullistSave').validate({
+                rules: {
+                    BenefitArea: { number: true },
+                    BenefitCitizen: { number: true },
+                    BenefitDry: { number: true },
+                    BenefitHouseHold: { number: true },
+                    BenefitRain: { number: true },
+                    BenefitVillage: { number: true }
+                },
+                messages: {
+                    BenefitArea: "* กรูณากรอกพื้นทีที่ได้รับประโยชน์",
+                    BenefitCitizen: "* กรูณากรอกจำนวนประชากร",
+                    BenefitDry: "* กรูณากรอกพื้นทีที่ได้รับประโยชน์ในฤดูแล้ง",
+                    BenefitHouseHold: "* กรูณากรอกจำนวนหมู่บ้าน",
+                    BenefitRain: "* กรูณากรอกพื้นทีที่ได้รับประโยชน์ในฤดูฝน",
+                    BenefitVillage: "* กรูณากรอกจำนวนครัวเรือน"
+                }
+            });
+
+        });
+    </script>
+}
+

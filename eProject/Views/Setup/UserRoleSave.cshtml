@@ -1,0 +1,156 @@
+﻿@model eProject.Models.UserRole
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span id="type-name" class="caption-subject font-green-sharp bold">
+                        <a href="/Setup/UserRole/">ระบบฐานข้อมูลสิทธิการใช้งาน /</a>
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="form" method="post" enctype="multipart/form-data" class="form-horizontal">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ชื่อสิทธิ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ระบบ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.UserModuleID, ViewBag.Module as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">หน่วยงาน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.OfficeID, ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">สิทธิ</label>
+                                    <div class="col-md-9">
+                                        <div class="form-check form-check-inline" style="margin-top:5px;">
+                                            <span>
+                                                @Html.CheckBoxFor(m => m.AddEdit, new { @class = "form-check-input" })
+                                                <label class="form-check-label" for="inlineCheckbox1">เพิ่มข้อมูล/แก้ไข</label>
+                                            </span>
+                                            <span style="margin-left:10px">
+                                                @Html.CheckBoxFor(m => m.Delete, new { @class = "form-check-input" })
+                                                <label class="form-check-label" for="inlineCheckbox3">ลบข้อมูล</label>
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">จังหวัด</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.DropDownList("ProvinceList", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%", multiple = true })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                     
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <a href="/AllProject" class="btn default">ย้อนกลับ</a>
+                                <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                            </div>
+                        </div>
+                    </div>
+                    @Html.HiddenFor(m => m.ID)
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Head{
+    <link href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 15px;
+        }
+
+        #tbody tr td {
+            padding: 15px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script src="~/Content/plugins/jquery-number/jquery.number.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('#ProjectID').select2({
+                tags: [@Html.Raw(ViewBag.SubTypeTag as string)],
+                width: "100%"
+            });
+
+            $('.select2').select2({ allowClear: true });
+
+            var province = [@(Model != null ? Model.ProvinceList : "")];
+            if (province != []) {
+                $('#ProvinceList').val(province).trigger('change');;
+            }
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+            $('#form').validate({
+                rules: {
+                    Name: "required",
+                    UserModuleID: "required"
+
+                },
+                messages: {
+                    Name: "* กรูณากรอก",
+                    UserModuleID: "* กรูณาเลือก"
+                },
+                ignore: "input[type='file']"
+            });
+
+        });
+
+        function del(obj) {
+            $(obj).parent().parent().remove();
+        }
+    </script>
+}
+
+
+
+
+

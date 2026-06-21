@@ -1,0 +1,856 @@
+﻿@model eProject.Models.InitProject
+@using eProject.Models;
+
+@{
+
+    var files = Model != null && !string.IsNullOrEmpty(Model.Files) ? Model.Files.Remove(0, 1).Split(',') : new string[0];
+    var province = ViewBag.Province as List<SelectListItem>;
+
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        <a href="/InitProject/">ระบบฐานโครงการตั้งตั้น /</a> โครงการตั้งตั้น
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="save-gen" method="post" enctype="multipart/form-data" action="" class="form-horizontal">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ชื่อโครงการตั้งตั้น</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ประเภท</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("TypeID", ViewBag.Type as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ปีงบประมาณ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Year, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ที่มา</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("SourceID", ViewBag.Source as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                        <div id="duty" class="row">
+
+                            <table style="width:80%;margin-left:auto;margin-right:auto;" class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            พระองค์
+                                        </th>
+                                        <th>
+                                            พระราชดำริ
+                                        </th>
+                                        <th>
+                                            วันที่
+                                        </th>
+                                        <th width="300px" style="text-align:center">
+                                            <button type="button" class="btn  btn-sm blue" data-toggle="modal" data-target="#modal-speech" id="addSpeech">เพิ่มพระราชดำริ</button>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bodySpeech">
+                                    <tr style="display:none" id="tmpSpeech">
+                                        <td>
+                                            <royal>
+                                        </td>
+                                        <td>
+                                            <speech>
+                                        </td>
+                                        <td>
+                                            <date>
+                                        </td>
+                                        <td style="text-align:center">
+                                            <a href="javascript:void()" onclick="del(this)" class="btn btn-sm btn-danger">ลบ</a>
+                                            <id>
+                                        </td>
+                                    </tr>
+
+                                    @if (Model != null)
+                                    {
+                                        foreach (var item in Model.InitProjectSpeeches)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @item.Speech.Royalty.Name
+                                                </td>
+                                                <td>
+                                                    @item.Speech.Detail
+                                                </td>
+                                                <td>
+                                                    @(item.Speech.DutyAddressID.HasValue ? item.Speech.DutyAddress.Date.ToDate() : null)
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <a href="javascript:void()" onclick="del(this)" class="btn btn-sm btn-danger">ลบ</a>
+                                                    <input type="hidden" name="sid" value="@item.SpeechID" />
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+
+                                </tbody>
+                            </table>
+
+                            @*<div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-3">*พระราชดำริ</label>
+                    <div class="col-md-9">
+                        @Html.DropDownList("SpeechID", ViewBag.Speech as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                    </div>
+                </div>
+
+            </div>*@
+
+                        </div>
+
+                        <div id="confer" class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*เลขหนังสือสำนักพระราชวัง</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("ConferID", ViewBag.Confer as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="petition" class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ฎีกา</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("PetitionID", ViewBag.Petition as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*<div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*เลขหนังสือสำนักพระราชวัง</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.RoyalNumber, new { @class = "form-control" })
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6 col-md-offset-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*วันที่ทรงรับ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.ReceiveDate, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                    </div>
+                                </div>
+
+                            </div>*@
+
+                        </div>
+
+
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">จังหวัด</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.ProvinceID, province, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">อำเภอ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.AmphurID, ViewBag.Amphur as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ตำบล</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Tambon, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">รหัสไปรษณีย์</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Postcode, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">สถานที่ตั้ง</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Location, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*หน่วยงานรับผิดชอบ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("OfficeList", ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%", multiple = true })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*สถานะโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("State", ViewBag.StateList as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="other-div" class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*สถานะอื่นๆ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.StateOther, new { @class = "form-control" })
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">หัวหน้าผู้รับผิดชอบ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Head, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">เบอร์ติดต่อของหัวหน้า</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.HeadContact, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*ผู้ปฏิบัติรับผิดชอบ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Executor, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">*เบอร์ติดต่อของผู้ปฏิบัติ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.ExecutorContact, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">โครงการใหม่</label>
+                                    <div class="col-md-9">
+                                        @Html.CheckBoxFor(m => m.IsNewProject)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">ข้อมูลเพิ่มเติม</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Detail, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="project">
+                            @*<div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">ปีงบประมาณโครงการงบประมาณ กปร.</label>
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.SubProjectYear, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">จังหวัด</label>
+                        <div class="col-md-9">
+                            @{
+                                //province.Select(Model != null && Model.SubProjectProvinceID.HasValue ? Model.SubProjectProvinceID.ToString() : "");
+                                province.ClearSelect();
+                            }
+                            @Html.DropDownListFor(m => m.SubProjectProvinceID, province, new { @class = "select2", style = "width:100%" })
+                        </div>
+                    </div>
+                </div>
+
+            </div>*@
+
+                            @*<div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">โครงการงบประมาณ กปร.</label>
+                        <div class="col-md-9">
+                            @Html.DropDownListFor(m => m.SubProjectID, ViewBag.SubProject as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+
+                            <div class="row">
+                                <table style="width:80%;margin-left:auto;margin-right:auto;" class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                กิจกรรม
+                                            </th>
+                                            <th>
+                                                โครงการ
+                                            </th>
+                                            <th>
+                                                หน่วยงาน
+                                            </th>
+                                            <th width="300px" style="text-align:center">
+                                                <button type="button" class="btn  btn-sm blue" data-toggle="modal" data-target="#modal-plan" id="addPlan">เพิ่มกิจกรรม</button>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bodyPlan">
+                                        <tr style="display:none" id="tmpPlan">
+                                            <td>
+                                                <plan>
+                                            </td>
+                                            <td>
+                                                <project>
+                                            </td>
+                                            <td>
+                                                <office>
+                                            </td>
+                                            <td style="text-align:center">
+                                                <a href="javascript:void()" onclick="del(this)" class="btn btn-sm btn-danger">ลบ</a>
+                                                <id>
+                                            </td>
+                                        </tr>
+
+                                        @if (Model != null)
+                                        {
+                                            foreach (var item in Model.InitProjectPlans)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @item.Plan.Name
+                                                    </td>
+                                                    <td>
+                                                        @(item.Plan.SubProject != null ? item.Plan.SubProject.Name : null)
+                                                    </td>
+                                                    <td>
+                                                        @item.Plan.Office.Name
+                                                    </td>
+                                                    <td style="text-align:center">
+                                                        <a href="javascript:void()" onclick="del(this)" class="btn btn-sm btn-danger">ลบ</a>
+                                                        <input type="hidden" name="pid" value="@item.PlanID" />
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">ปีงบประมาณโครงการนอกงบประมาณ กปร.</label>
+                                        <div class="col-md-9">
+                                            @Html.TextBoxFor(m => m.OffBudgetYear, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">จังหวัด</label>
+                                        <div class="col-md-9">
+                                            @{
+                                                //province.Select(Model != null && Model.OffBudgetProjectProvinceID.HasValue ? Model.OffBudgetProjectProvinceID.ToString() : "");
+                                                province.ClearSelect();
+                                            }
+                                            @Html.DropDownListFor(m => m.OffBudgetProvinceID, province, new { @class = "select2", style = "width:100%" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">โครงการนอกงบประมาณ กปร.</label>
+                                        <div class="col-md-9">
+                                            @Html.DropDownListFor(m => m.OffBudgetProjectID, ViewBag.OffBudgetProject as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <table style="width:80%;margin-left:auto;margin-right:auto;" class="table table-striped table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        เอกสาร
+                                    </th>
+                                    <th width="300px" style="text-align:center">
+                                        <button type="button" class="btn blue" id="addImage">เพิ่มเอกสาร</button>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyImage">
+                                <tr style="display:none" id="tmpImage">
+                                    <td>
+                                        <label class="btn btn-default" style="width:80%">
+                                            <input type="file" name="files" />
+                                        </label>
+                                    </td>
+                                    <td style="text-align:center">
+
+                                        <a href="javascript:void()" onclick="del(this)" class="btn btn-danger">ลบ</a>
+                                    </td>
+                                </tr>
+                                @foreach (var obj in files)
+                                {
+
+                                    <tr>
+                                        <td style="text-align:center">
+                                            <a href="@obj" target="_blank"><img src="@Utility.Icon(obj)" width="200" /></a>
+                                        </td>
+                                        <td style="text-align:center;vertical-align: middle;">
+                                            <a href="/Confer/DeleteImage/@Model.ID?url=@obj" class="btn btn-danger confirm">ลบ</a>
+                                        </td>
+
+                                    </tr>
+                                }
+                                <tr>
+                                    <td>
+                                        <label class="btn btn-default" style="width:80%">
+                                            <input type="file" name="files" />
+                                        </label>
+                                    </td>
+                                    <td style="text-align:center">
+                                        <a style="width:90px" href="javascript:void()" onclick="del(this)" class="btn btn-danger">ลบ</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+
+                                @Html.HiddenFor(m => m.ID)
+                                @Html.HiddenFor(m => m.Files)
+                                @Html.HiddenFor(m=> m.IsCreateProject)
+                                <button type="button" class="btn danger">ยกเลิก</button>
+                                <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-speech" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" autocomplete="off" method="post" id="save-speech" action="/InitProject/SaveSpeech">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่มข้อมูล</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>วันที่</label>
+                        <input type="text" class="form-control" data-provide="datepicker" , data-date-language="th-th" name="Date" id="Date">
+                    </div>
+                    <div class="form-group">
+                        <label>พระองค์</label>
+                        @Html.DropDownList("RoyalID", ViewBag.Royalty as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                    </div>
+                    <div class="form-group">
+                        <label>พระดำริ</label>
+                        @Html.DropDownList("SpeechID", new List<SelectListItem>(), new { @class = "select2", style = "width:100%" })
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="InitProjectID" value="@(Model != null ? Model.ID : 0)" />
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="button" data-dismiss="modal" id="submit-speech" class="btn blue">เพิ่มข้อมูล</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-plan" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form role="form" autocomplete="off" method="post" id="save-speech" action="/InitProject/SaveSpeech">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่มข้อมูล</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>ปีงบประมาณ</label>
+                        <input type="text" class="form-control" name="YearPlan" id="YearPlan">
+                    </div>
+                    <div class="form-group">
+                        <label>หน่วยงาน</label>
+                        @Html.DropDownList("OfficeID", ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                    </div>
+                    <div class="form-group">
+                        <label>กิจกรรม</label>
+                        @Html.DropDownList("PlanID", new List<SelectListItem>(), new { @class = "select2", style = "width:100%" })
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="InitProjectID" value="@(Model != null ? Model.ID : 0)" />
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="button" data-dismiss="modal" id="submit-plan" class="btn blue">เพิ่มข้อมูล</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+
+
+@section Head{
+    <link href="~/Content/plugins/bootstrap-datepicker/css/datepicker.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 20px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $.fn.datepicker.defaults.format = "dd/mm/yyyy";
+            $.fn.datepicker.defaults.autoclose = true;
+            $.fn.datepicker.defaults.todayHighlight = true;
+
+            $("input[data-provide='datepicker']").each(function () {
+                this.value = this.value.replace(' 0:00:00', '');
+            });
+
+            var mode = '@(Model == null ? "add" : "edit")';
+
+            var office = [@ViewBag.OfficeValue]
+            if (office != []) {
+                $('#OfficeList').val(office);
+            }
+
+            showhide($('#SourceID').val());
+            showhideState($('#State').val());
+
+            $('.select2').select2({ placeholder: "กรุณาเลือก", allowClear: true });
+
+            $('#SourceID').change(function () {
+                showhide(this.value);
+            });
+
+            $('#State').change(function () {
+                showhideState(this.value);
+            });
+
+            $('#Year,#SourceID').change(function () {
+                var year = $('#Year').val();
+                var source = $('#SourceID').val(); 
+                $('#RoyalNumber').val('');
+                $('#ReceiveDate').val('');
+                if (source == "2" && year != "") {
+                    var confer = $('#ConferID');
+                    confer.empty();
+                    confer.select2("val", "");
+
+                    $.getJSON('/Confer/ListConfer/?year=' + year, function (data) {
+                        $.each(data, function (i, item) {
+                            confer.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+
+                else if (source == "3" && year != "") {
+                    var petition = $('#PetitionID');
+                    petition.empty();
+                    petition.select2("val", "");
+
+                    $.getJSON('/InitProject/ListPetition/?year=' + year, function (data) {
+                        $.each(data, function (i, item) {
+                            petition.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#ProvinceID').change(function () {
+                if (this.value != '') {
+                    var amphur = $('#AmphurID');
+                    amphur.empty();
+                    amphur.select2("val", "");;
+                    $.getJSON('/Project/Amphur/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            amphur.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#delfile').click(function () {
+                if (confirm('คุณต้องการลบ file นี้')) {
+                    $.get("/Project/SubProjectDelFile/" + id, function () {
+                        $('#hasfile').remove();
+                    });
+                }
+            });
+
+            $('#addImage').click(function () {
+                var html = $("#tmpImage").html();
+                $('#bodyImage').append('<tr>' + html + '</tr>');
+            });
+
+            $('#Date,#RoyalID').change(function () {
+                var date = $('#Date').val();
+                var royal = $('#RoyalID').val();
+                if (date != "" && royal != "") {
+                    var speech = $('#SpeechID');
+                    speech.empty();
+                    speech.select2("val", "");;
+                    $.getJSON('/Duty/ListSpeech/' + royal + '?date=' + date, function (data) {
+                        $.each(data, function (i, item) {
+                            speech.append("<option data-speech='" + item.speech + "' value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#addPlan').click(function () {
+                $('#PlanID').empty();
+                $('#PlanID').select2("val", "");
+                $('#OfficeID').select2("val", "");
+                $('#YearPlan').val('');
+            });
+
+            $('#YearPlan,#OfficeID').change(function () {
+                var year = $('#YearPlan').val();
+                var office = $('#OfficeID').val();
+                if (year != "" && office != "") {
+                    var plan = $('#PlanID');
+                    plan.empty();
+                    plan.select2("val", "");;
+                    $.getJSON('/InitProject/ListPlan/?officeID=' + office + '&year=' + year, function (data) {
+                        $.each(data, function (i, item) {
+                            plan.append("<option data-project='" + item.project + "' value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#submit-plan').click(function () {
+                var $o = $('#OfficeID');
+                var $p = $('#PlanID');
+                var html = $('#tmpPlan').html();
+                html = html.replace("<plan>", $p.find(':selected').text());
+                var project = $p.find(':selected').data('project');
+                html = html.replace("<project>", project != null ? project : "");
+                html = html.replace("<office>", $o.find(':selected').text());
+                html = html.replace("<id>", `<input type="hidden" name="pid" value="${$p.val()}" />`);
+                $('#bodyPlan').append('<tr>' + html + '</tr>');
+            });
+
+            $('#SubProjectYear,#SubProjectProvinceID').change(function () {
+                var year = $('#SubProjectYear').val();
+                var province = $('#SubProjectProvinceID').val();
+                if (year != "" && province != "") {
+                    var project = $('#SubProjectID');
+                    project.empty();
+                    project.select2("val", "");;
+                    $.getJSON('/InitProject/ListSubProject/?year=' + year + '&provinceID=' + province, function (data) {
+                        $.each(data, function (i, item) {
+                            project.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#OffBudgetYear,#OffBudgetProvinceID').change(function () {
+                var year = $('#OffBudgetYear').val();
+                var province = $('#OffBudgetProvinceID').val();
+                if (year != "" && province != "") {
+                    var project = $('#OffBudgetProjectID');
+                    project.empty();
+                    project.select2("val", "");;
+                    $.getJSON('/InitProject/ListOffBudgetProject/?year=' + year + '&provinceID=' + province, function (data) {
+                        $.each(data, function (i, item) {
+                            project.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#addSpeech').click(function () {
+                $('#SpeechID').empty();
+                $('#SpeechID').select2("val", "");
+                $('#RoyalID').select2("val", "");
+                $('#Date').val('');
+            });
+
+            $('#submit-speech').click(function () {
+                var $s = $('#SpeechID');
+                var $r = $('#RoyalID');
+                var html = $('#tmpSpeech').html();
+                html = html.replace("<royal>", $r.find(':selected').text());
+                html = html.replace("<speech>", $s.find(':selected').text());
+                html = html.replace("<date>", $('#Date').val());
+                html = html.replace("<id>", `<input type="hidden" name="sid" value="${$s.val()}" />`);
+                $('#bodySpeech').append('<tr>' + html + '</tr>');
+            });
+
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+
+
+
+
+        });
+
+        function showhideState(value) {
+            if (value == 2) {
+                $('#other-div').show();
+                $('#project').hide();
+            }
+            else if (value == 3) {
+                $('#other-div').hide();
+                $('#project').show();
+            }
+            else {
+                $('#other-div').hide();
+                $('#project').hide();
+            }
+        }
+
+        function showhide(value) {
+            if (value == 1) {
+                $('#duty').show();
+                $('#confer').hide();
+                $('#petition').hide();
+
+            }
+            else if (value == 2) {
+                $('#confer').show();
+                $('#duty').hide();
+                $('#petition').hide();
+            }
+            else if (value == 3) {
+                $('#petition').show();
+                $('#duty').hide();
+                $('#confer').hide();
+            }
+            else {
+                $('#petition').hide();
+                $('#duty').hide();
+                $('#confer').hide();
+            }
+        }
+
+        function del(obj) {
+            $(obj).parent().parent().remove();
+        }
+
+    </script>
+}
+
+
+
+

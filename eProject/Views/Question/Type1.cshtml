@@ -1,0 +1,280 @@
+﻿@model eProject.Models.Question
+@{
+    var part2 = Model != null ? Model.Part2.Split(',') : new string[10];
+    if (part2.Length != 10)
+    {
+        part2 = new string[10];
+    }
+}
+<div class="row">
+    <div class="col-md-10 col-md-offset-1">
+        <div class="table-scrollable">
+
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th rowspan="2">
+                            การได้รับประโยชน์จากโครงการฯ ด้านการเกษตร
+                        </th>
+                        <th rowspan="2">
+                            ไม่ได้รับประโยชน์
+                        </th>
+                        <th colspan="4">
+                            ได้รับประโยชน์
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            มากที่สุด(5)
+                        </th>
+                        <th>
+                            มาก(4)
+                        </th>
+                        <th>
+                            ปานกลาง(3)
+                        </th>
+                        <th>
+                            น้อย(2)
+                        </th>
+                        <th>
+                            น้อยที่สุด(1)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <tr>
+                        <td>
+                            1. โครงการฯ มีการส่งเสริมอาชีพ
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "0" ? "checked" : null) name="Part21" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "5" ? "checked" : null) name="Part21" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "4" ? "checked" : null) name="Part21" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "3" ? "checked" : null) name="Part21" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "2" ? "checked" : null) name="Part21" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[0] == "1" ? "checked" : null) name="Part21" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            2. ท่านได้รับการอบรมความรู้ในการประกอบอาชีพเกษตรจากโครงการฯ
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "0" ? "checked" : null) name="Part22" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "5" ? "checked" : null) name="Part22" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "4" ? "checked" : null) name="Part22" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "3" ? "checked" : null) name="Part22" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "2" ? "checked" : null) name="Part22" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[1] == "1" ? "checked" : null) name="Part22" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            3. ท่านได้รับความรู้การทำเกษตรทฤษฎีใหม่
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "0" ? "checked" : null) name="Part23" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "5" ? "checked" : null) name="Part23" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "4" ? "checked" : null) name="Part23" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "3" ? "checked" : null) name="Part23" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "2" ? "checked" : null) name="Part23" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[2] == "1" ? "checked" : null) name="Part23" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            4. ท่านได้รับความรู้ในการทำเกษตรผสมผสาน
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "0" ? "checked" : null) name="Part24" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "5" ? "checked" : null) name="Part24" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "4" ? "checked" : null) name="Part24" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "3" ? "checked" : null) name="Part24" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "2" ? "checked" : null) name="Part24" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[3] == "1" ? "checked" : null) name="Part24" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            5. ท่านได้รับความรู้อื่น ๆ (นอกเหนือจากเกษตร) จากโครงการฯ (อุปกรณ์ที่สนับสนุน ส่งเสริมการประกอบอาชีพต่าง ๆ)
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "0" ? "checked" : null) name="Part25" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "5" ? "checked" : null) name="Part25" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "4" ? "checked" : null) name="Part25" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "3" ? "checked" : null) name="Part25" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "2" ? "checked" : null) name="Part25" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[4] == "1" ? "checked" : null) name="Part25" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            6. ท่านได้รับปัจจัยการผลิต (อาทิ พันธุ์พืช พันธุ์สัตว์ ปุ๋ย วัสดุ/อุปกรณ์ทางการเกษตร ฯลฯ) จากโครงการฯ
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "0" ? "checked" : null) name="Part26" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "5" ? "checked" : null) name="Part26" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "4" ? "checked" : null) name="Part26" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "3" ? "checked" : null) name="Part26" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "2" ? "checked" : null) name="Part26" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[5] == "1" ? "checked" : null) name="Part26" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            7. ท่านได้รับคำปรึกษาแนะนำจากเจ้าหน้าที่โครงการฯ เมื่อมีปัญหาในการประกอบอาชีพ
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "0" ? "checked" : null) name="Part27" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "5" ? "checked" : null) name="Part27" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "4" ? "checked" : null) name="Part27" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "3" ? "checked" : null) name="Part27" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "2" ? "checked" : null) name="Part27" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[6] == "1" ? "checked" : null) name="Part27" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            8. โครงการฯ มีการพัฒนาแหล่งน้ำในพื้นที่
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "0" ? "checked" : null) name="Part28" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "5" ? "checked" : null) name="Part28" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "4" ? "checked" : null) name="Part28" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "3" ? "checked" : null) name="Part28" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "2" ? "checked" : null) name="Part28" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[7] == "1" ? "checked" : null) name="Part28" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            9. เจ้าหน้าที่โครงการฯ เข้ามาติดตามงานเป็นประจำ ปีละไม่น้อยกว่า 4 ครั้ง
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "0" ? "checked" : null) name="Part29" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "5" ? "checked" : null) name="Part29" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "4" ? "checked" : null) name="Part29" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "3" ? "checked" : null) name="Part29" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "2" ? "checked" : null) name="Part29" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[8] == "1" ? "checked" : null) name="Part29" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            10. โครงการฯ มีผลทำให้ประชาชนในพื้นที่มีคุณภาพชีวิตดีขึ้น
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "0" ? "checked" : null) name="Part210" value="0" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "5" ? "checked" : null) name="Part210" value="5" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "4" ? "checked" : null) name="Part210" value="4" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "3" ? "checked" : null) name="Part210" value="3" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "2" ? "checked" : null) name="Part210" value="2" />
+                        </td>
+                        <td style="text-align:center">
+                            <input type="radio" @(part2[9] == "1" ? "checked" : null) name="Part210" value="1" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

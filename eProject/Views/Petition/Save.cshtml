@@ -1,0 +1,1080 @@
+﻿@model eProject.Models.Petition
+@{
+    var data = Model.PetitionSteps.ToList();
+    var offices = ViewBag.Office as List<SelectListItem>;
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        <a href="/Petition/">ระบบฎีกา </a> <a href="#">@Model.Subject</a>
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="save-confer" method="post" enctype="multipart/form-data" action="" class="form-horizontal">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-2"><label class="control-label bold">เรื่อง</label></div>
+                            <div class="col-md-10"><label class="control-label">@Model.Subject</label></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 label-bold"><label class="control-label bold">ผู้ถวายฎีกา</label></div>
+                            <div class="col-md-10"><label class="control-label">@Model.Requester</label></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 label-bold"><label class="control-label bold">เลขที่หนังสือสำนักราช</label></div>
+                            <div class="col-md-10"><label class="control-label l">@Model.RoyalBookNumber</label></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 label-bold"><label class="control-label bold">หนังสือสำนักราชลงวันที่</label></div>
+                            <div class="col-md-10"><label class="control-label">@Model.RoyalBookDate.ToDate()</label></div>
+                        </div>
+                        <div style="margin-top:15px;margin-bottom:15px" class="accordion-group">
+                            <div class="accordion-heading">
+                                <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion2" href="#collapseTwo">
+                                    แสดงรายละเอียด
+                                </a>
+                            </div>
+                            <div id="collapseTwo" class="accordion-body collapse">
+                                <div class="accordion-inner">
+                                    <div class="row">
+                                        <div class="col-md-2 label-bold"><label class="control-label bold">รายละเอียด</label></div>
+                                        <div class="col-md-10"><label class="control-label text-left">@Model.Detail</label></div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-2 label-bold"><label class="control-label bold">ปีงบประมาณ</label></div>
+                                        <div class="col-md-10"><label class="control-label">@(Model.Year)</label></div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-2 label-bold"><label class="control-label bold">ประเภทฎีกา</label></div>
+                                        <div class="col-md-10"><label class="control-label">@Model.ProjectType.Name</label></div>
+
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-2 label-bold"><label class="control-label bold">จังหวัด</label></div>
+                                        <div class="col-md-10"><label class="control-label">@Model.Province.Name</label></div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <table style="width:95%;margin-left:auto;margin-right:auto" class="petition table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ลำดับ</th>
+                                    <th width="50%">ขั้นตอนฎีกา</th>
+                                    <th>จำนวนวัน</th>
+                                    <th>วันที่เสร็จ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    var step1 = data.Where(w => w.Step == 1).FirstOrDefault();
+                                    var step2 = data.Where(w => w.Step == 2).FirstOrDefault();
+                                    var step3 = data.Where(w => w.Step == 3).FirstOrDefault();
+                                    var step4 = data.Where(w => w.Step == 4).FirstOrDefault();
+                                    var step5 = data.Where(w => w.Step == 5).FirstOrDefault();
+                                }
+                                <tr>
+                                    <td>
+                                        <span class="badge info">1</span>
+                                    </td>
+                                    <td>
+                                        หนังสือถึงสารบรรณ <b class="text-primary">@step1.BookNumber</b>
+                                    </td>
+                                    <td><span class="badge badge-success">@(step1.Date.HasValue ? "1" : "")</span></td>
+                                    <td>
+                                        <a data-toggle="modal" href="#modal-form5" data-label="*เลขหนังสือ" data-title="หนังสือถึงสารบรรณ" data-step="1" data-data="@step1.Data" data-date="@step1.Date.ToDate()" data-id="@step1.ID" data-comment="@step1.Comment" data-book="@step1.BookNumber" class="edit5 btn btn-sm btn-success">@step1.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="badge">2</span>
+
+                                    </td>
+                                    <td>
+                                        <div>หนังสือถึงกองพื้นที่</div>
+                                    </td>
+                                    <td><span class="badge badge-success">@step1.Date.DiffDate(step2.Date)</span></td>
+                                    <td>
+                                        <a data-toggle="modal" href="#modal-form1" data-step="2" data-data="@step2.Data" data-date="@step2.Date.ToDate()" data-id="@step2.ID" data-comment="@step2.Comment" data-title="หนังสือถึงกองพื้นที่" class="edit1 btn btn-sm btn-success">@step2.Date.ToLongDate("เพิ่มข้อมูล")</a>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="badge">3</span>
+
+                                    </td>
+                                    <td>
+                                        <div>หนังสือตรวจสอบออกจากกองพื้นที่</div>
+                                    </td>
+                                    <td><span class="badge badge-success">@step1.Date.DiffDate(step3.Date)</span></td>
+                                    <td>
+                                        <a data-toggle="modal" href="#modal-form1" data-step="3" data-data="@step3.Data" data-date="@step3.Date.ToDate()" data-id="@step3.ID" data-comment="@step3.Comment" data-title="หนังสือถึงกองพื้นที่" class="edit1 btn btn-sm btn-success">@step3.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="badge">4</span>
+
+                                    </td>
+                                    <td>
+                                        ลงนามหนังสือส่งออก <b class="text-primary">@step4.Person</b>
+                                    </td>
+                                    <td><span class="badge badge-success">@step1.Date.DiffDate(step4.Date)</span></td>
+                                    <td>
+                                        <a data-toggle="modal" href="#modal-form4" data-step="4" data-data="@step4.Data" data-person="@step4.Person" data-date="@step4.Date.ToDate()" data-id="@step4.ID" data-comment="@step4.Comment" class="edit4 btn btn-sm btn-success">@step4.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="badge">5</span>
+                                    </td>
+                                    <td>
+                                        หนังสือตรวจสอบออกจากสารบรรณ <b class="text-primary">@step5.BookNumber</b>
+                                    </td>
+                                    <td><span class="badge badge-success">@step1.Date.DiffDate(step5.Date)</span></td>
+                                    <td>
+                                        <a data-toggle="modal" href="#modal-form5" data-title="หนังสือถึงสารบรรณ" data-label="*เลขหนังสือออก(กปร.)" data-step="5" data-data="@step5.Data" data-book="@step5.BookNumber" data-date="@step5.Date.ToDate()" data-id="@step5.ID" data-comment="@step5.Comment" class="edit5 btn btn-sm btn-success">@step5.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5">
+                                        <div style="width: 80%; margin-left: auto; margin-right: auto;margin-bottom:10px;" id="elfinder-g1"></div>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        @{ 
+                            var step6 = data.Where(w => w.Step == 6).OrderBy(o => o.Date).ToList();
+                        }
+                        @if (step5.Date.HasValue)
+                        {
+                            var books = step6.Where(s => s.OfficeID.HasValue).Count();
+                            var onsite = step6.Where(s => !s.OfficeID.HasValue && s.Data == "1").Count();
+                            var online = step6.Where(s => !s.OfficeID.HasValue && s.Data == "2").Count();
+                            <table style="width:95%;margin-left:auto;margin-right:auto" class="table petition table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ลำดับ</th>
+                                        <th width="50%">ขั้นตอนฎีกา</th>
+                                        <th>วันที่เสร็จ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="badge">6</span>
+
+                                        </td>
+                                        <td>
+                                            ขั้นตอนการรับหนังสือจากหน่วยงานภายนอก และการตรวจสอบพื้นที่<br />
+                                            รับหนังสือจากหน่วยงานภายนอก <b class="text-primary">@books</b> ฉบับ<br/>
+                                            ลงพื้นที่ On-Site <b class="text-primary">@onsite</b> ครั้ง<br />
+                                            ลงพื้นที่ On-Line <b class="text-primary">@online</b> ครั้ง
+                                        </td>
+                                        <td>
+                                            <a data-toggle="modal" href="#modal-form6" data-book="" data-id="0" data-office="" data-date="" data-area="" data-archive="" class="edit6 btn btn-sm btn-info">หนังสือจากหน่วยงานภายนอก</a>
+                                            <a data-toggle="modal" href="#modal-form61" data-id="0" data-date="" data-data="" data-comment="" class="edit61 btn btn-sm btn-info">ตรวจสอบพื้นที่</a>
+                                        </td>
+
+                                    </tr>
+                                    @{ int no = 0;}
+                                    @foreach (var s in step6)
+                                    {
+                                        no++;
+                                        if (s.OfficeID.HasValue)
+                                        {
+                                            var obj = Newtonsoft.Json.JsonConvert.DeserializeObject<PetitionStep6>(s.Data);
+
+                                            <tr>
+                                                <td>
+                                                    <span class="badge">6.@no</span>
+                                                </td>
+                                                <td>
+                                                    วันที่รับหนังสือจาก  <b class="text-primary">@s.Office.Name @s.BookNumber</b><br />
+                                                    วันที่สารบรรณรับหนังสือ <b class="text-primary">@obj.ArchiveDate.ToLongDate()</b><br />
+                                                    วันที่กองพื้นที่รับหนังสือ  <b class="text-primary">@obj.AreaDate.ToLongDate()</b>
+                                                </td>
+                                                <td><a data-toggle="modal" href="#modal-form6" data-id="@s.ID" data-book="@s.BookNumber" data-comment="@s.Comment" data-office="@obj.OfficeId" data-date="@obj.OficialDate.ToDate()" data-area="@obj.AreaDate.ToDate()" data-archive="@obj.ArchiveDate.ToDate()" class="edit6 btn btn-sm btn-success">@s.Date.ToLongDate()</a></td>
+                                            </tr>
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <span class="badge">6.@no</span>
+                                                </td>
+                                                <td>
+                                                    การตรวจสอบพื้นที่ <b class="text-primary"> @s.Person @(s.Data == "1" ? "On-Stite" : "On-Line") </b>
+                                                </td>
+                                                <td><a data-toggle="modal" href="#modal-form61" data-id="@s.ID" data-date="@s.Date.ToDate()" data-person="@s.Person" data-data="@s.Data" data-comment="@s.Comment" class="edit61 btn btn-sm btn-success">@s.Date.ToLongDate()</a></td>
+                                            </tr>
+                                        }
+
+                                    }
+                                    @if (step6.Count > 0)
+                                    {
+                                        <tr>
+                                            <td colspan="5">
+                                                <div style="width: 80%; margin-left: auto; margin-right: auto;margin-bottom:10px;" id="elfinder-g6"></div>
+                                            </td>
+
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+                        }
+
+                        @{
+                            var group7 = data.Where(w => w.Step >= 7 && w.Step <= 10).ToList();
+                            var g = 0;
+                            var i = 0;
+                        }
+                        @if (group7.Count > 0)
+                        {
+
+                            foreach (var item in group7.GroupBy(groupBy => groupBy.Group).ToList())
+                            {
+                                g++;
+                                <table style="width:95%;margin-left:auto;margin-right:auto" class="petition table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>ลำดับ</th>
+                                            <th width="50%">ขั้นตอนฎีกา ตอบเบื้องต้นครั้งที่ @g</th>
+                                            <th>จำนวนวัน</th>
+                                            <th>วันที่เสร็จ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            var step7 = item.Where(w => w.Step == 7).FirstOrDefault();
+                                            var step8 = item.Where(w => w.Step == 8).FirstOrDefault();
+                                            var step9 = item.Where(w => w.Step == 9).FirstOrDefault();
+                                            var step10 = item.Where(w => w.Step == 10).FirstOrDefault();
+                                        }
+                                        <tr>
+                                            <td>
+                                                <span class="badge info">7.@g</span>
+                                            </td>
+                                            <td>
+                                                <div>หนังสือตอบออกจากกองพื้นที่</div>
+                                            </td>
+                                            <td><span class="badge badge-success">@(step7.RefDate.HasValue ? step7.RefDate.DiffDate(step7.Date) : "")</span></td>
+                                            <td>
+                                                <a data-toggle="modal" href="#modal-form1" data-step="7" data-group="@step7.Group" data-data="@step7.Data" data-date="@step7.Date.ToDate()" data-id="@step7.ID" data-comment="@step7.Comment" data-title="หนังสือตอบออกจากกองพื้นที่" class="edit1 btn btn-sm btn-success">@step7.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="badge info">8.@g</span>
+                                            </td>
+                                            <td>
+                                                หนังสือตอบออกจากผู้บริหาร <b class="text-primary">@step8.Person</b>
+                                            </td>
+                                            <td><span class="badge badge-success">@(step7.RefDate.HasValue ? step7.RefDate.DiffDate(step8.Date) : "")</span></td>
+                                            <td>
+                                                @if (step7.Date != null)
+                                                {
+                                                    <a data-toggle="modal" href="#modal-form4" data-step="8" data-group="@step8.Group" data-data="@step8.Data" data-person="@step8.Person" data-date="@step8.Date.ToDate()" data-id="@step8.ID" data-comment="@step8.Comment" data-title="หนังสือตอบออกจากกองพื้นที่" class="edit4 btn btn-sm btn-success">@step8.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                                }
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="badge info">9.@g</span>
+                                            </td>
+                                            <td>
+                                                หนังสือตอบออกจากสารบรรณ <b class="text-primary">@step9.BookNumber</b>
+                                            </td>
+                                            <td><span class="badge badge-success">@(step7.RefDate.HasValue ? step7.RefDate.DiffDate(step9.Date) : "")</span></td>
+                                            <td>
+                                                @if (step8.Date != null)
+                                                {
+                                                    <a data-toggle="modal" href="#modal-form5" data-step="9" data-title="หนังสือตอบออกจากสารบรรณ" data-label="*เลขหนังสือออก(กปร.)" data-group="@step9.Group" data-data="@step9.Data" data-date="@step9.Date.ToDate()" data-id="@step9.ID" data-comment="@step9.Comment" data-book="@step9.BookNumber" class="edit5 btn btn-sm btn-success">@step9.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                                }
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="badge info">10.@g</span>
+                                            </td>
+                                            <td>
+                                                รับหนังสือจากสำนักราชฯ <b class="text-primary">@step10.BookNumber</b>
+                                            </td>
+                                            <td><span class="badge badge-success">@(step7.RefDate.HasValue ? step7.RefDate.DiffDate(step10.Date) : "")</span></td>
+                                            <td>
+                                                @if (step9.Date != null)
+                                                {
+                                                    <a data-toggle="modal" href="#modal-form10" data-step="10" data-book="@step10.BookNumber" data-group="@step10.Group" data-data="@step10.Data" data-date="@step10.Date.ToDate()" data-id="@step10.ID" data-comment="@step10.Comment" class="edit10 btn btn-sm btn-success">@step10.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                                }
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="5">
+                                                <div style="width: 80%; margin-left: auto; margin-right: auto;margin-bottom:10px;" class="elfinder-g7"></div>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            }
+
+                        }
+
+                        @{
+                            var group11 = data.Where(w => w.Step >= 11).ToList();
+                            var step11 = group11.Where(w => w.Step == 11).FirstOrDefault();
+                            var step12 = group11.Where(w => w.Step == 12).FirstOrDefault();
+                            var step13 = group11.Where(w => w.Step == 13).FirstOrDefault();
+                            var step14 = group11.Where(w => w.Step == 14).FirstOrDefault();
+                        }
+                        @if (group11.Count > 0)
+                        {
+                            <table style="width:95%;margin-left:auto;margin-right:auto" class="petition table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ลำดับ</th>
+                                        <th width="50%">ขั้นตอนฎีกา ตอบสำนักราชฯเพื่อปิดฏีกา </th>
+                                        <th>จำนวนวัน</th>
+                                        <th>วันที่เสร็จ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="badge info">11</span>
+                                        </td>
+                                        <td>
+                                            <div>หนังสือตอบออกจากกองพื้นที่</div>
+                                        </td>
+                                        <td><span class="badge badge-success">@(step11.RefDate.HasValue ? step11.RefDate.DiffDate(step11.Date) : "")</span></td>
+                                        <td>
+                                            <a data-toggle="modal" href="#modal-form1" data-step="11" data-data="@step11.Data" data-date="@step11.Date.ToDate()" data-id="@step11.ID" data-comment="@step11.Comment" data-title="หนังสือตอบออกจากกองพื้นที่" class="edit1 btn btn-sm btn-success">@step11.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge info">12</span>
+                                        </td>
+                                        <td>
+                                            <div>หนังสือตอบออกจากผู้บริหาร</div>
+                                        </td>
+                                        <td><span class="badge badge-success">@(step11.RefDate.HasValue ? step11.RefDate.DiffDate(step12.Date) : "")</span></td>
+                                        <td>
+                                            @if (step11.Date != null)
+                                            {
+                                                <a data-toggle="modal" href="#modal-form1" data-step="12" data-data="@step12.Data" data-date="@step12.Date.ToDate()" data-id="@step12.ID" data-comment="@step12.Comment" data-title="หนังสือตอบออกจากผู้บริหาร" class="edit1 btn btn-sm btn-success">@step12.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                            }
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge info">13</span>
+                                        </td>
+                                        <td>
+                                            หนังสือตอบออกจากสารบรรณ  <b class="text-primary">@step13.BookNumber</b>
+                                        </td>
+                                        <td><span class="badge badge-success">@(step11.RefDate.HasValue ? step11.RefDate.DiffDate(step13.Date) : "")</span></td>
+                                        <td>
+                                            @if (step12.Date != null)
+                                            {
+                                                <a data-toggle="modal" href="#modal-form5" data-step="13" data-title="หนังสือตอบออกจากสารบรรณ" data-label="*เลขหนังสือออก(กปร.)"  data-group="@step13.Group" data-data="@step13.Data" data-date="@step13.Date.ToDate()" data-id="@step13.ID" data-comment="@step13.Comment" data-book="@step13.BookNumber" class="edit5 btn btn-sm btn-success">@step13.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="badge info">14</span>
+                                        </td>
+                                        <td>
+                                            รับหนังสือจากสำนักราชฯ <b class="text-primary">>@step14.BookNumber</b>
+                                        </td>
+                                        <td><span class="badge badge-success">@(step11.RefDate.HasValue ? step11.RefDate.DiffDate(step14.Date) : "")</span></td>
+                                        <td>
+                                            @if (step13.Date != null)
+                                            {
+                                                <a data-toggle="modal" href="#modal-form10" data-step="14" data-group="@step14.Group" data-book="@step14.BookNumber" data-data="@step14.Data" data-date="@step14.Date.ToDate()" data-id="@step14.ID" data-comment="@step14.Comment" class="edit10 btn btn-sm btn-success">@step14.Date.ToLongDate("เพิ่มข้อมูล")</a>
+                                            }
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td colspan="5">
+                                            <div style="width: 80%; margin-left: auto; margin-right: auto;margin-bottom:10px;" id="elfinder-g11"></div>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+
+                        }
+
+                        @{
+                            var step15 = DB.Table.PetitionProjects.Where(w => w.PetitionID == Model.ID).ToList();
+                        }
+
+                        @if (step14 != null)
+                        {
+                            <table style="width:95%;margin-left:auto;margin-right:auto" class="table petition table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ลำดับ</th>
+                                        <th width="50%">ขั้นตอนฎีกา</th>
+
+                                        <th>วันที่เสร็จ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="badge">15</span>
+
+                                        </td>
+                                        <td>
+                                            แจ้งหน่วยงานให้ดำเนินการ
+                                        </td>
+                                        <td>
+                                            @if (step14 != null && step14.Date.HasValue)
+                                            {
+                                                <a data-toggle="modal" href="#modal-form15" data-id="0" data-office="" data-budget="" data-name="" data-type="" data-year="" class="edit5 btn btn-sm btn-info">เพิ่มโครงการ</a>
+                                            }
+                                        </td>
+
+                                    </tr>
+                                    @{ int no = 1;}
+                                    @foreach (var p in step15)
+                                    {
+
+                                        <tr>
+                                            <td>
+                                                <span class="badge">15.@(no++)</span>
+                                            </td>
+                                            <td>
+                                                <b class="text-primary">@(p.Type == 1 ? "ทรงรับ" : "ทรงทราบ")</b><br />
+                                                @p.Office.Name :  @p.Name @p.Year
+                                            </td>
+                                            <td><a data-toggle="modal" href="#modal-form15" data-id="@p.ID" data-office="@p.OfficeID" data-book="@p.BookNumber" data-budget="[@p.Budget]" data-name="@p.Name" data-type="@p.Type" data-year="@p.Year" data-date="@p.Date.ToDate()" class="edit15 btn btn-sm btn-success">@p.Date.ToLongDate()</a></td>
+                                        </tr>
+
+
+                                    }
+                                    @if (step15.Count > 0)
+                                    {
+                                        <tr>
+                                            <td colspan="5">
+                                                <div style="width: 80%; margin-left: auto; margin-right: auto;margin-bottom:10px;" id="elfinder-g15"></div>
+
+                                            </td>
+
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+                        }
+
+                        <div class="pull-left" style="padding:10px 0">
+                            @if (step6.Count > 0 && group11.Count == 0)
+                            {
+                                <a class="add btn btn-info" data-toggle="modal" href="/Petition/SaveG7/@Model.ID">ตอบสำนักราชฯ ตอบเบื้องต้นครั้งที่ @(g+1)</a>
+                                <a class="add btn btn-info" data-toggle="modal" href="/Petition/SaveG11/@Model.ID">ตอบสำนักราชฯ ตอบจบเพื่อปิดฎีกา </a>
+                            }
+
+                        </div>
+
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+
+                                <a href="/Petition" class="btn default">ย้อนกลับ</a>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modal-form1" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form role="form" method="post" action="/Petition/SaveG1">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp"><span id="title1">เพิ่ม/แก้ไข</span></h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>*ลงวันที่</label>
+                        <input type="text" required id="Date1" name="Date" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea style="width:100%" id="Comment1" name="Comment" rows="5"></textarea>
+                    </div>
+
+                    <input type="hidden" name="ID" id="ID1" value="0" />
+                    <input type="hidden" name="Step" id="Step1" value="0" />
+                    <input type="hidden" name="PetitionID" value="@Model.ID" />
+                    <input type="hidden" name="Data" id="Data1" value="" />
+                    <input type="hidden" name="Group" id="Group1" value="" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-form4" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form role="form" method="post" action="/Petition/SaveG1">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">ลงนามหนังสือส่งออก</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>*ลงวันที่</label>
+                        <input type="text" required id="Date4" name="Date" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>*ชื่อผู้บริหาร</label>
+                        <input type="text" required id="Person4" name="Person" class="form-control" value="">
+
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea style="width:100%" id="Comment4" name="Comment" rows="5"></textarea>
+                    </div>
+                    <input type="hidden" name="Data" id="Data4" />
+                    <input type="hidden" name="Group" id="Group4" value="" />
+                    <input type="hidden" name="ID" id="ID4" value="0" />
+                    <input type="hidden" name="Step" id="Step4" value="0" />
+                    <input type="hidden" name="PetitionID" value="@Model.ID" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-form5" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form role="form" method="post" action="/Petition/SaveG1">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 id="title5" class="modal-title bold font-green-sharp">หนังสือตรวจสอบออกจากสารบรรณ</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>*ลงวันที่</label>
+                        <input type="text" required id="Date5" name="Date" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label id="label5"></label>
+                        <input type="text" required id="BookNumber5" name="BookNumber" class="form-control" value="">
+
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea style="width:100%" id="Comment5" name="Comment" rows="5"></textarea>
+                    </div>
+
+                    <input type="hidden" name="Data" id="Data5" value="" />
+                    <input type="hidden" name="ID" id="ID5" value="0" />
+                    <input type="hidden" name="Group" id="Group5" value="" />
+                    <input type="hidden" name="Step" id="Step5" value="" />
+                    <input type="hidden" name="PetitionID" value="@Model.ID" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-form10" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form role="form" method="post" action="/Petition/SaveG1">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">รับหนังสือจากสำนักราชฯ</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>*ลงวันที่</label>
+                        <input type="text" id="Date10" required name="Date" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>*เลขหนังสือจากสำนักราชฯ</label>
+                        <input type="text" id="BookNumber10" required name="BookNumber" class="form-control" value="">
+
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea style="width:100%" id="Comment10" name="Comment" rows="5"></textarea>
+                    </div>
+
+                    <input type="hidden" name="ID" id="ID10" value="0" />
+                    <input type="hidden" name="Group" id="Group10" value="" />
+                    <input type="hidden" name="Step" id="Step10" value="" />
+                    <input type="hidden" name="Data" id="Data10" value="" />
+                    <input type="hidden" name="PetitionID" value="@Model.ID" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-form6" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form role="form" method="post" action="/Petition/SaveG6">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">รับหนังสือจากหน่วยงานภายนอก </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>*หน่วยงาน</label>
+                        @Html.DropDownList("OfficeID", ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%", required = "required" })
+                    </div>
+                    <div class="form-group">
+                        <label>*เลขหนังสือ</label>
+                        <input type="text" id="BookNumber6" required name="BookNumber" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>*วันที่ในหนังสือครุฑ</label>
+                        <input type="text" id="OficialDate" required name="OficialDate" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>*วันที่สารบรรณรับหนังสือ</label>
+                        <input type="text" id="ArchiveDate" required name="ArchiveDate" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+
+                    </div>
+                    <div class="form-group">
+                        <label>*วันที่กองพื้นที่รับหนังสือ</label>
+                        <input type="text" id="AreaDate" required name="AreaDate" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea style="width:100%" id="Comment6" name="Comment" rows="5"></textarea>
+                    </div>
+
+
+                    <input type="hidden" name="ID" id="ID6" value="0" />
+                    <input type="hidden" name="PetitionID" value="@Model.ID" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-form61" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form role="form" method="post" action="/Petition/SaveG61">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">การตรวจสอบพื้นที่ </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>*ชื่อเจ้าหน้าที่สำรวจพื้นที่</label>
+                        <input type="text" required id="Person61" name="Person" class="form-control" value="">
+
+                    </div>
+                    <div class="form-group">
+                        <label>*วันที่ตรวจสอบพื้นที่ </label>
+                        <input type="text" id="Date61" required name="Date" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>*รูปแบบการตรวจสอบพื้นที่ </label>
+                        <select required style="width:100%" class="select2" id="Data61" name="Data">
+                            <option></option>
+                            <option value="1">On-Site</option>
+                            <option value="2">On-Line</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea style="width:100%" id="Comment61" name="Comment" rows="5"></textarea>
+                    </div>
+                    <input type="hidden" name="ID" id="ID61" value="0" />
+                    <input type="hidden" name="PetitionID" value="@Model.ID" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-form15" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form role="form" method="post" action="/Petition/SaveProject">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">แจ้งหน่วยงานให้ดำเนินการ</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>*ทรงรับ/ทรงทราบ </label>
+                        <select required style="width:100%" class="select2" id="Type" name="Type">
+                            <option></option>
+                            <option value="1">ทรงรับ</option>
+                            <option value="2">ทรงทราบ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>*หน่วยงาน</label>
+                        @Html.DropDownList("OfficeID", ViewBag.Office as List<SelectListItem>, new { id = "OfficeID15", @class = "select2", style = "width:100%", required = "required" })
+                    </div>
+                    <div class="form-group">
+                        <label>*เลขที่ในหนังสือครุฑ</label>
+                        <input type="text" id="BookNumber15" required name="BookNumber" required class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>*วันที่ในหนังสือครุฑ</label>
+                        <input type="text" id="Date15" required name="Date" data-provide="datepicker" , data-date-language="th-th" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>*โครงการ</label>
+                        <input type="text" id="Name" required name="Name" class="form-control" value="">
+
+                    </div>
+                    <div class="form-group">
+                        <label>ปีงบประมาณ</label>
+                        <input type="text" id="Year" name="Year" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>ประเภทงบประมาณ</label>
+                        @Html.DropDownList("Budget", ViewBag.BudgetType as List<SelectListItem>, new { @class = "select2", style = "width:100%", multiple = true })
+                    </div>
+
+                    <input type="hidden" name="ID" id="ID15" value="0" />
+                    <input type="hidden" name="PetitionID" value="@Model.ID" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+
+@section Script {
+    <script type="text/javascript" src="~/Content/elfinder/js/jquery-ui-1.11.4.min.js"></script>
+    <script type="text/javascript" src="~/Content/elfinder/js/elfinder.min.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $.fn.datepicker.defaults.format = "dd/mm/yyyy";
+            $.fn.datepicker.defaults.autoclose = true;
+            $.fn.datepicker.defaults.todayHighlight = true;
+
+            $('.badge-success').each(function () {
+                if (this.innerText == "การคำนวนวันที่ผิดพลาด") {
+                    this.className = 'badge badge-danger';
+                }
+            });
+
+            $('.edit1').click(function () {
+                var obj = $(this);
+                $("#Date1").val(obj.data('date'));
+                $("#Comment1").val(obj.data('comment'));
+                $("#ID1").val(obj.data('id'));
+                $("#Step1").val(obj.data('step'));
+                $("#Data1").val(obj.data('data'));
+                $("#title1").text(obj.data('title'));
+                $("#Group1").val(obj.data('group'));
+            });
+
+            $('.edit4').click(function () {
+                var obj = $(this);
+                $("#Date4").val(obj.data('date'));
+                $("#Comment4").val(obj.data('comment'));
+                $("#ID4").val(obj.data('id'));
+                $("#Step4").val(obj.data('step'));
+                $("#Person4").val(obj.data('person'));
+                $("#Data4").val(obj.data('data'));
+                $("#Group4").val(obj.data('group'));
+            });
+
+            $('.edit5').click(function () {
+                var obj = $(this);
+                $("#Date5").val(obj.data('date'));
+                $("#Comment5").val(obj.data('comment'));
+                $("#ID5").val(obj.data('id'));
+                $("#Data5").val(obj.data('data'));
+                $("#Group5").val(obj.data('group'));
+                $("#Step5").val(obj.data('step'));
+                $("#BookNumber5").val(obj.data('book'));
+                $("#title5").text(obj.data('title'));
+                $("#label5").text(obj.data('label'));
+            });
+
+            $('.edit10').click(function () {
+                var obj = $(this);
+                $("#Date10").val(obj.data('date'));
+                $("#Comment10").val(obj.data('comment'));
+                $("#ID10").val(obj.data('id'));
+                $("#Data10").val(obj.data('data'));
+                $("#Group10").val(obj.data('group'));
+                $("#BookNumber10").val(obj.data('book'));
+                $("#Step10").val(obj.data('step'));
+            });
+
+            $('.edit6').click(function () {
+                var obj = $(this);
+                $("#ID6").val(obj.data('id'));
+                $('#OfficeID').select2("val", obj.data('office'));
+                $("#Comment6").val(obj.data('comment'));
+                $('#BookNumber6').val(obj.data('book'));
+                $("#OficialDate").val(obj.data('date'));
+                $("#ArchiveDate").val(obj.data('archive'));
+                $("#AreaDate").val(obj.data('area'));
+                
+            });
+
+            $('.edit61').click(function () {
+                var obj = $(this);
+                $("#ID61").val(obj.data('id'));
+                $("#Date61").val(obj.data('date'));
+                $('#Data61').select2("val", obj.data('data'));
+                $('#Comment61').val(obj.data('comment'));
+                $("#Person61").val(obj.data('person'));
+            });
+
+            $('.edit15').click(function () {
+                var obj = $(this);
+                $("#ID15").val(obj.data('id'));
+                $("#Type").select2("val", obj.data('type'));
+                $("#OfficeID15").select2("val", obj.data('office'));
+                $("#Date15").val(obj.data('date'));
+                $("#Name").val(obj.data('name'));
+                $("#Budget").select2("val", obj.data('budget'));
+                $("#Year").val(obj.data('year'));
+                $("#BookNumber15").val(obj.data('book'));
+            });
+
+            $('.select2').select2();
+
+             var options = {
+                    width: '90%',
+                    height: '200px',
+                    url: '/ElFinder',
+                    startPathHash: 'v1_' + "@ViewBag.ElfinderHashG1",
+                    uiOptions: {
+                        toolbar: [
+                            ['upload', 'mkdir'],
+                            ['open', 'download'],
+                            ['info'],
+                            ['quicklook'],
+                            ['rm'],
+                            ['duplicate', 'rename', 'edit', 'resize'],
+                            ['view', 'sort']
+                        ],
+                        cwd: {
+                            oldSchool: false
+                        }
+                    },
+                    ui: ['toolbar', 'path', 'stat']
+                };
+
+            $('#elfinder-g1').elfinder(options).elfinder('instance');
+
+            var options6 = {
+                width: '90%',
+                height: '200px',
+                url: '/ElFinder',
+                startPathHash: 'v1_' + "@ViewBag.ElfinderHashG1",
+                uiOptions: {
+                    toolbar: [
+                        ['upload', 'mkdir'],
+                        ['open', 'download'],
+                        ['info'],
+                        ['quicklook'],
+                        ['rm'],
+                        ['duplicate', 'rename', 'edit', 'resize'],
+                        ['view', 'sort']
+                    ],
+                    cwd: {
+                        oldSchool: false
+                    }
+                },
+                ui: ['toolbar', 'path', 'stat']
+            };
+            $('#elfinder-g6').elfinder(options6).elfinder('instance');
+
+             var options7 = {
+                width: '90%',
+                height: '200px',
+                url: '/ElFinder',
+                startPathHash: 'v1_' + "@ViewBag.ElfinderHashG1",
+                uiOptions: {
+                    toolbar: [
+                        ['upload', 'mkdir'],
+                        ['open', 'download'],
+                        ['info'],
+                        ['quicklook'],
+                        ['rm'],
+                        ['duplicate', 'rename', 'edit', 'resize'],
+                        ['view', 'sort']
+                    ],
+                    cwd: {
+                        oldSchool: false
+                    }
+                },
+                ui: ['toolbar', 'path', 'stat']
+            };
+            $('.elfinder-g7').elfinder(options7).elfinder('instance');
+
+            var options11 = {
+                width: '90%',
+                height: '200px',
+                url: '/ElFinder',
+                startPathHash: 'v1_' + "@ViewBag.ElfinderHashG1",
+                uiOptions: {
+                    toolbar: [
+                        ['upload', 'mkdir'],
+                        ['open', 'download'],
+                        ['info'],
+                        ['quicklook'],
+                        ['rm'],
+                        ['duplicate', 'rename', 'edit', 'resize'],
+                        ['view', 'sort']
+                    ],
+                    cwd: {
+                        oldSchool: false
+                    }
+                },
+                ui: ['toolbar', 'path', 'stat']
+            };
+            $('#elfinder-g11').elfinder(options11).elfinder('instance');
+
+            var options15 = {
+                width: '90%',
+                height: '200px',
+                url: '/ElFinder',
+                startPathHash: 'v1_' + "@ViewBag.ElfinderHashG1",
+                uiOptions: {
+                    toolbar: [
+                        ['upload', 'mkdir'],
+                        ['open', 'download'],
+                        ['info'],
+                        ['quicklook'],
+                        ['rm'],
+                        ['duplicate', 'rename', 'edit', 'resize'],
+                        ['view', 'sort']
+                    ],
+                    cwd: {
+                        oldSchool: false
+                    }
+                },
+                ui: ['toolbar', 'path', 'stat']
+            };
+            $('#elfinder-g15').elfinder(options15).elfinder('instance');
+        });
+    </script>
+}
+
+
+@section Head{
+    <style>
+        .petition tr {
+            text-align: left
+        }
+
+        .petition th {
+            text-align: left
+        }
+
+        .petition li {
+            list-style: none;
+        }
+
+        .badge {
+            margin-left: 7px;
+        }
+
+        .center {
+            text-align: center
+        }
+
+        .text-left {
+            text-align: left;
+            display: inline;
+        }
+    </style>
+    <link href="~/Content/plugins/bootstrap-datepicker/css/datepicker.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/smoothness-1.8.23/jquery-ui-1.8.23.custom.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/elfinder.min.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="~/Content/elfinder/css/theme.css" />
+    <style>
+        #bodyFiles tr td, #bodyImages tr td {
+            vertical-align: middle;
+        }
+    </style>
+}

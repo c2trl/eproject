@@ -1,0 +1,872 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="eProject" Class="eProjectDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.Activity" Member="Activities">
+    <Type Name="Activity">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PlanID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="BudgetRequest" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="BudgetAccept" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Parent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Start" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="[End]" Member="End" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="State" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Plan_Activity" Member="Plan" ThisKey="PlanID" OtherKey="ID" Type="Plan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserRole" Member="UserRoles">
+    <Type Name="UserRole">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="UserModuleID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AddEdit" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="[Delete]" Member="Delete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsDelete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion" CanBeNull="true" IsVersion="true" />
+      <Association Name="Office_UserRole" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+      <Association Name="UserModule_UserRole" Member="UserModule" ThisKey="UserModuleID" OtherKey="ID" Type="UserModule" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AllProject" Member="AllProjects">
+    <Type Name="AllProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Code4741" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Code4810" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(1000) NOT NULL" CanBeNull="false" />
+      <Column Name="RoyalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SourceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TypeID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SubType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReportOfficetID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MainOfficeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SupportOfficeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OfficeProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Amphur" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Tumbon" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="DateStart" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="YearStart" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="YearEnd" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="YearUsage" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Latitude" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Longitude" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="MapUrl" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Image" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Detail" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="DetailAbstract" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Idea" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="IdeaAbstract" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Objective" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Background" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="IsSingleArea" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Area" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="BenefitAreaRainy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitAreaSummer" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitVillage" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitHouseHold" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitCitizen" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Capacity" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="BenefitAbstract" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Benefit" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="BudgetReq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BudgetRdpb" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BudgetUsage" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BudgetDep" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="IsContinue" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Project" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Success" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Problem" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Suggestion" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Responsible" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Position" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Contact" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Files" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Images" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="State" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsDelete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Rowversion" Type="System.Data.Linq.Binary" DbType="rowversion" CanBeNull="true" IsVersion="true" />
+      <Column Name="FinishYear" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FinishReasonID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FinishDetail" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="AllProject_AllProjectEProject" Member="AllProjectEProjects" ThisKey="ID" OtherKey="AllProjectID" Type="AllProjectEProject" />
+      <Association Name="AllProject_AllProjectOffice" Member="AllProjectOffices" ThisKey="ID" OtherKey="ProjectID" Type="AllProjectOffice" />
+      <Association Name="AllProject_Question" Member="Questions" ThisKey="ID" OtherKey="ProjectID" Type="Question" />
+      <Association Name="AllProject_SpeechAllProject" Member="SpeechAllProjects" ThisKey="ID" OtherKey="ProjectID" Type="SpeechAllProject" />
+      <Association Name="AllProject_SpeechProject" Member="SpeechProjects" ThisKey="ID" OtherKey="ProjectID" Type="SpeechProject" />
+      <Association Name="AllProject_Survey" Member="Surveys" ThisKey="ID" OtherKey="ProjectID" Type="Survey" />
+      <Association Name="AllProject_Track" Member="Tracks" ThisKey="ID" OtherKey="ProjectID" Type="Track" />
+      <Association Name="Office_AllProject" Member="Office" ThisKey="ReportOfficetID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+      <Association Name="ProjectFinishReason_AllProject" Member="ProjectFinishReason" ThisKey="FinishReasonID" OtherKey="ID" Type="ProjectFinishReason" IsForeignKey="true" />
+      <Association Name="ProjectType_AllProject" Member="ProjectType" ThisKey="TypeID" OtherKey="ID" Type="ProjectType" IsForeignKey="true" />
+      <Association Name="Province_AllProject" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="Province_AllProject1" Member="Province1" ThisKey="OfficeProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="Royalty_AllProject" Member="Royalty" ThisKey="RoyalID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+      <Association Name="Source_AllProject" Member="Source" ThisKey="SourceID" OtherKey="ID" Type="Source" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AllProjectEProject" Member="AllProjectEProjects">
+    <Type Name="AllProjectEProject">
+      <Column Name="AllProjectID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="EProjectID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="AllProject_AllProjectEProject" Member="AllProject" ThisKey="AllProjectID" OtherKey="ID" Type="AllProject" IsForeignKey="true" />
+      <Association Name="Project_AllProjectEProject" Member="Project" ThisKey="EProjectID" OtherKey="ID" Type="Project" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AllProjectOffice" Member="AllProjectOffices">
+    <Type Name="AllProjectOffice">
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="AllProject_AllProjectOffice" Member="AllProject" ThisKey="ProjectID" OtherKey="ID" Type="AllProject" IsForeignKey="true" />
+      <Association Name="Office_AllProjectOffice" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Amphur" Member="Amphurs">
+    <Type Name="Amphur">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Amphur_DutyAddress" Member="DutyAddresses" ThisKey="ID" OtherKey="AmphurID" Type="DutyAddress" />
+      <Association Name="Amphur_InitProject" Member="InitProjects" ThisKey="ID" OtherKey="AmphurID" Type="InitProject" />
+      <Association Name="Amphur_OffBudgetProjectAddress" Member="OffBudgetProjectAddresses" ThisKey="ID" OtherKey="AmphurID" Type="OffBudgetProjectAddress" />
+      <Association Name="Amphur_Question" Member="Questions" ThisKey="ID" OtherKey="AmphurID" Type="Question" />
+      <Association Name="Amphur_SubProjectArea" Member="SubProjectAreas" ThisKey="ID" OtherKey="AmphurID" Type="SubProjectArea" />
+      <Association Name="Province_Amphur" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Benefit" Member="Benefits">
+    <Type Name="Benefit">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AllProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsUse" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="BenefitArea" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitVillage" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitHouseHold" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitCitizen" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Capacity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Benefit" Member="Benefit1" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Responsible" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Phone" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Images" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Confer" Member="Confers">
+    <Type Name="Confer">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RoyalID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="PetitionNumber" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ProjectDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Idear" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Files" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Images" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Confer_InitProject" Member="InitProjects" ThisKey="ID" OtherKey="ConferID" Type="InitProject" />
+      <Association Name="Province_Confer" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="Royalty_Confer" Member="Royalty" ThisKey="RoyalID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Duty" Member="Duties">
+    <Type Name="Duty">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SourceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Scheduled" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="EndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Detail" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Files" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Images" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsDelete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Duty_DutyAddress" Member="DutyAddresses" ThisKey="ID" OtherKey="DutyID" Type="DutyAddress" />
+      <Association Name="Duty_DutyRoyal" Member="DutyRoyals" ThisKey="ID" OtherKey="DutyID" Type="DutyRoyal" />
+      <Association Name="Duty_Speech" Member="Speeches" ThisKey="ID" OtherKey="DutyID" Type="Speech" />
+      <Association Name="Duty_SpeechProject" Member="SpeechProjects" ThisKey="ID" OtherKey="DutyID" Type="SpeechProject" />
+      <Association Name="DutySource_Duty" Member="DutySource" ThisKey="SourceID" OtherKey="ID" Type="DutySource" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DutyAddress" Member="DutyAddresses">
+    <Type Name="DutyAddress">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DutyID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AmphurID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Tambon" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Postcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="DutyAddress_Speech" Member="Speeches" ThisKey="ID" OtherKey="DutyAddressID" Type="Speech" />
+      <Association Name="Amphur_DutyAddress" Member="Amphur" ThisKey="AmphurID" OtherKey="ID" Type="Amphur" IsForeignKey="true" />
+      <Association Name="Duty_DutyAddress" Member="Duty" ThisKey="DutyID" OtherKey="ID" Type="Duty" IsForeignKey="true" />
+      <Association Name="Province_DutyAddress" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DutyAllProject" Member="DutyAllProjects">
+    <Type Name="DutyAllProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DutyID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AllProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsDelete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Rowversion" Type="System.Data.Linq.Binary" DbType="rowversion" CanBeNull="true" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DutyRoyal" Member="DutyRoyals">
+    <Type Name="DutyRoyal">
+      <Column Name="DutyID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="RoyalID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Duty_DutyRoyal" Member="Duty" ThisKey="DutyID" OtherKey="ID" Type="Duty" IsForeignKey="true" />
+      <Association Name="Royalty_DutyRoyal" Member="Royalty" ThisKey="RoyalID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DutySource" Member="DutySources">
+    <Type Name="DutySource">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="DutySource_Duty" Member="Duties" ThisKey="ID" OtherKey="SourceID" Type="Duty" />
+    </Type>
+  </Table>
+  <Table Name="dbo.IdeaType" Member="IdeaTypes">
+    <Type Name="IdeaType">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="IdeaType_SubProject" Member="SubProjects" ThisKey="ID" OtherKey="IdeaTypeID" Type="SubProject" />
+    </Type>
+  </Table>
+  <Table Name="dbo.InitProject" Member="InitProjects">
+    <Type Name="InitProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TypeID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SourceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ConferID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PetitionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OffBudgetProjectID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RoyalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Year" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Files" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Detail" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Head" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="HeadContact" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Executor" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="ExecutorContact" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RoyalNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReceiveDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AmphurID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Tambon" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Postcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="StateOther" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="State" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OffBudgetProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OffBudgetYear" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsNewProject" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsCreateProject" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Column Name="Responsible" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Contact" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="InitProject_InitProjectOffice" Member="InitProjectOffices" ThisKey="ID" OtherKey="InitProjectID" Type="InitProjectOffice" />
+      <Association Name="InitProject_InitProjectPlan" Member="InitProjectPlans" ThisKey="ID" OtherKey="InitProjectID" Type="InitProjectPlan" />
+      <Association Name="InitProject_InitProjectSpeech" Member="InitProjectSpeeches" ThisKey="ID" OtherKey="InitProjectID" Type="InitProjectSpeech" />
+      <Association Name="Amphur_InitProject" Member="Amphur" ThisKey="AmphurID" OtherKey="ID" Type="Amphur" IsForeignKey="true" />
+      <Association Name="Confer_InitProject" Member="Confer" ThisKey="ConferID" OtherKey="ID" Type="Confer" IsForeignKey="true" />
+      <Association Name="OffBudgetProject_InitProject" Member="OffBudgetProject" ThisKey="OffBudgetProjectID" OtherKey="ID" Type="OffBudgetProject" IsForeignKey="true" />
+      <Association Name="ProjectType_InitProject" Member="ProjectType" ThisKey="TypeID" OtherKey="ID" Type="ProjectType" IsForeignKey="true" />
+      <Association Name="Province_InitProject" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="Province_InitProject1" Member="Province1" ThisKey="OffBudgetProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="Royalty_InitProject" Member="Royalty" ThisKey="RoyalID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+      <Association Name="Source_InitProject" Member="Source" ThisKey="SourceID" OtherKey="ID" Type="Source" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.InitProjectOffice" Member="InitProjectOffices">
+    <Type Name="InitProjectOffice">
+      <Column Name="InitProjectID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="InitProject_InitProjectOffice" Member="InitProject" ThisKey="InitProjectID" OtherKey="ID" Type="InitProject" IsForeignKey="true" />
+      <Association Name="Office_InitProjectOffice" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.InitProjectPlan" Member="InitProjectPlans">
+    <Type Name="InitProjectPlan">
+      <Column Name="InitProjectID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="PlanID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="InitProject_InitProjectPlan" Member="InitProject" ThisKey="InitProjectID" OtherKey="ID" Type="InitProject" IsForeignKey="true" />
+      <Association Name="Plan_InitProjectPlan" Member="Plan" ThisKey="PlanID" OtherKey="ID" Type="Plan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.InitProjectSpeech" Member="InitProjectSpeeches">
+    <Type Name="InitProjectSpeech">
+      <Column Name="InitProjectID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SpeechID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="InitProject_InitProjectSpeech" Member="InitProject" ThisKey="InitProjectID" OtherKey="ID" Type="InitProject" IsForeignKey="true" />
+      <Association Name="Speech_InitProjectSpeech" Member="Speech" ThisKey="SpeechID" OtherKey="ID" Type="Speech" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OffBudgetProject" Member="OffBudgetProjects">
+    <Type Name="OffBudgetProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Year" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Duration" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Detail" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="State" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Files" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Budget" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Start" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="BudgetSource" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Rowversion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="OffBudgetProject_InitProject" Member="InitProjects" ThisKey="ID" OtherKey="OffBudgetProjectID" Type="InitProject" />
+      <Association Name="OffBudgetProject_OffBudgetProjectAddress" Member="OffBudgetProjectAddresses" ThisKey="ID" OtherKey="ProjectID" Type="OffBudgetProjectAddress" />
+      <Association Name="Office_OffBudgetProject" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OffBudgetProjectAddress" Member="OffBudgetProjectAddresses">
+    <Type Name="OffBudgetProjectAddress">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AmphurID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Tambon" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Postcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="Amphur_OffBudgetProjectAddress" Member="Amphur" ThisKey="AmphurID" OtherKey="ID" Type="Amphur" IsForeignKey="true" />
+      <Association Name="OffBudgetProject_OffBudgetProjectAddress" Member="OffBudgetProject" ThisKey="ProjectID" OtherKey="ID" Type="OffBudgetProject" IsForeignKey="true" />
+      <Association Name="Province_OffBudgetProjectAddress" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Office" Member="Offices">
+    <Type Name="Office">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Parent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(1000) NOT NULL" CanBeNull="false" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Office_UserRole" Member="UserRoles" ThisKey="ID" OtherKey="OfficeID" Type="UserRole" />
+      <Association Name="Office_AllProject" Member="AllProjects" ThisKey="ID" OtherKey="ReportOfficetID" Type="AllProject" />
+      <Association Name="Office_AllProjectOffice" Member="AllProjectOffices" ThisKey="ID" OtherKey="OfficeID" Type="AllProjectOffice" />
+      <Association Name="Office_InitProjectOffice" Member="InitProjectOffices" ThisKey="ID" OtherKey="OfficeID" Type="InitProjectOffice" />
+      <Association Name="Office_OffBudgetProject" Member="OffBudgetProjects" ThisKey="ID" OtherKey="OfficeID" Type="OffBudgetProject" />
+      <Association Name="Office_PetitionProject" Member="PetitionProjects" ThisKey="ID" OtherKey="OfficeID" Type="PetitionProject" />
+      <Association Name="Office_PetitionStep" Member="PetitionSteps" ThisKey="ID" OtherKey="OfficeID" Type="PetitionStep" />
+      <Association Name="Office_Plan" Member="Plans" ThisKey="ID" OtherKey="OfficeID" Type="Plan" />
+      <Association Name="Office_Track" Member="Tracks" ThisKey="ID" OtherKey="OfficeID" Type="Track" />
+      <Association Name="Office_User" Member="Users" ThisKey="ID" OtherKey="OfficeID" Type="User" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Petition" Member="Petitions">
+    <Type Name="Petition">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RoyalID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TypeID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Person" Type="System.String" DbType="VarChar(5000) NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RoyalBookNumber" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="RoyalBookDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="LastStep" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Subject" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Detail" Type="System.String" DbType="VarChar(2048)" CanBeNull="true" />
+      <Column Name="Requester" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsFinish" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Petition_PetitionProject" Member="PetitionProjects" ThisKey="ID" OtherKey="PetitionID" Type="PetitionProject" />
+      <Association Name="Petition_PetitionStep" Member="PetitionSteps" ThisKey="ID" OtherKey="PetitionID" Type="PetitionStep" />
+      <Association Name="ProjectType_Petition" Member="ProjectType" ThisKey="TypeID" OtherKey="ID" Type="ProjectType" IsForeignKey="true" />
+      <Association Name="Province_Petition" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="Royalty_Petition" Member="Royalty" ThisKey="RoyalID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PetitionProject" Member="PetitionProjects">
+    <Type Name="PetitionProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BookNumber" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="PetitionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Type" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Year" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Budget" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Office_PetitionProject" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+      <Association Name="Petition_PetitionProject" Member="Petition" ThisKey="PetitionID" OtherKey="ID" Type="Petition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PetitionStep" Member="PetitionSteps">
+    <Type Name="PetitionStep">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PetitionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Person" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
+      <Column Name="Step" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="RefDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="BookNumber" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Data" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="[Group]" Member="Group" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Office_PetitionStep" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+      <Association Name="Petition_PetitionStep" Member="Petition" ThisKey="PetitionID" OtherKey="ID" Type="Petition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.[Plan]" Member="Plans">
+    <Type Name="Plan">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SubProjectID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Year" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="RDPBBudget" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="BBBudget" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Budget" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="DepBudget" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="DepNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DepArchive" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="DepPlan" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="DepArea" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="MinBudget" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="MinNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MinArchive" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="MinPlan" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="MinArea" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="StateExecutive" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="StatePlan" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="StateSecretary" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="StatePresident" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="StateRefuse" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="RefuseNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Complete" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="State" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Column Name="BBNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BBApprove" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="RefuseFileURL" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Action" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="Plan_Activity" Member="Activities" ThisKey="ID" OtherKey="PlanID" Type="Activity" />
+      <Association Name="Plan_InitProjectPlan" Member="InitProjectPlans" ThisKey="ID" OtherKey="PlanID" Type="InitProjectPlan" />
+      <Association Name="Plan_PlanQuarter" Member="PlanQuarters" ThisKey="ID" OtherKey="PlanID" Type="PlanQuarter" />
+      <Association Name="Plan_PlanQuarterFile" Member="PlanQuarterFiles" ThisKey="ID" OtherKey="PlanID" Type="PlanQuarterFile" />
+      <Association Name="Office_Plan" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+      <Association Name="Province_Plan" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="SubProject_Plan" Member="SubProject" ThisKey="SubProjectID" OtherKey="ID" Type="SubProject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PlanQuarter" Member="PlanQuarters">
+    <Type Name="PlanQuarter">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PlanID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Quarter" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="QuarterTime" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="Target" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="Complete" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="Detail" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Problem" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Time" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="PlanQuarter_PlanQuarterFile" Member="PlanQuarterFiles" ThisKey="ID" OtherKey="PlanQuarterID" Type="PlanQuarterFile" />
+      <Association Name="Plan_PlanQuarter" Member="Plan" ThisKey="PlanID" OtherKey="ID" Type="Plan" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PlanQuarterFile" Member="PlanQuarterFiles">
+    <Type Name="PlanQuarterFile">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PlanQuarterID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PlanID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Url" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Plan_PlanQuarterFile" Member="Plan" ThisKey="PlanID" OtherKey="ID" Type="Plan" IsForeignKey="true" />
+      <Association Name="PlanQuarter_PlanQuarterFile" Member="PlanQuarter" ThisKey="PlanQuarterID" OtherKey="ID" Type="PlanQuarter" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Project" Member="Projects">
+    <Type Name="Project">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RoyaltyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProjectTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Show" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="IsMap" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Project_AllProjectEProject" Member="AllProjectEProjects" ThisKey="ID" OtherKey="EProjectID" Type="AllProjectEProject" />
+      <Association Name="Project_SubProject" Member="SubProjects" ThisKey="ID" OtherKey="ProjectID" Type="SubProject" />
+      <Association Name="ProjectType_Project" Member="ProjectType" ThisKey="ProjectTypeID" OtherKey="ID" Type="ProjectType" IsForeignKey="true" />
+      <Association Name="Province_Project" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="Royalty_Project" Member="Royalty" ThisKey="RoyaltyID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ProjectFinishReason" Member="ProjectFinishReasons">
+    <Type Name="ProjectFinishReason">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="ProjectFinishReason_AllProject" Member="AllProjects" ThisKey="ID" OtherKey="FinishReasonID" Type="AllProject" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ProjectStatus" Member="ProjectStatus">
+    <Type Name="ProjectStatus">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ProjectType" Member="ProjectTypes">
+    <Type Name="ProjectType">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Question" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="ProjectType_AllProject" Member="AllProjects" ThisKey="ID" OtherKey="TypeID" Type="AllProject" />
+      <Association Name="ProjectType_InitProject" Member="InitProjects" ThisKey="ID" OtherKey="TypeID" Type="InitProject" />
+      <Association Name="ProjectType_Petition" Member="Petitions" ThisKey="ID" OtherKey="TypeID" Type="Petition" />
+      <Association Name="ProjectType_Project" Member="Projects" ThisKey="ID" OtherKey="ProjectTypeID" Type="Project" />
+      <Association Name="ProjectType_SubProject" Member="SubProjects" ThisKey="ID" OtherKey="ProjectTypeID" Type="SubProject" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Province" Member="Provinces">
+    <Type Name="Province">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RegionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Province_AllProject" Member="AllProjects" ThisKey="ID" OtherKey="ProvinceID" Type="AllProject" />
+      <Association Name="Province_AllProject1" Member="AllProjects1" ThisKey="ID" OtherKey="OfficeProvinceID" Type="AllProject" />
+      <Association Name="Province_Amphur" Member="Amphurs" ThisKey="ID" OtherKey="ProvinceID" Type="Amphur" />
+      <Association Name="Province_Confer" Member="Confers" ThisKey="ID" OtherKey="ProvinceID" Type="Confer" />
+      <Association Name="Province_DutyAddress" Member="DutyAddresses" ThisKey="ID" OtherKey="ProvinceID" Type="DutyAddress" />
+      <Association Name="Province_InitProject" Member="InitProjects" ThisKey="ID" OtherKey="ProvinceID" Type="InitProject" />
+      <Association Name="Province_InitProject1" Member="InitProjects1" ThisKey="ID" OtherKey="OffBudgetProvinceID" Type="InitProject" />
+      <Association Name="Province_OffBudgetProjectAddress" Member="OffBudgetProjectAddresses" ThisKey="ID" OtherKey="ProvinceID" Type="OffBudgetProjectAddress" />
+      <Association Name="Province_Petition" Member="Petitions" ThisKey="ID" OtherKey="ProvinceID" Type="Petition" />
+      <Association Name="Province_Plan" Member="Plans" ThisKey="ID" OtherKey="ProvinceID" Type="Plan" />
+      <Association Name="Province_Project" Member="Projects" ThisKey="ID" OtherKey="ProvinceID" Type="Project" />
+      <Association Name="Province_Question" Member="Questions" ThisKey="ID" OtherKey="ProvinceID" Type="Question" />
+      <Association Name="Province_SubProject" Member="SubProjects" ThisKey="ID" OtherKey="ProvinceID" Type="SubProject" />
+      <Association Name="Province_SubProjectArea" Member="SubProjectAreas" ThisKey="ID" OtherKey="ProvinceID" Type="SubProjectArea" />
+      <Association Name="Region_Province" Member="Region" ThisKey="RegionID" OtherKey="ID" Type="Region" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Question" Member="Questions">
+    <Type Name="Question">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AmphurID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Type" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Phone" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Position" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="AddressNo" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Moo" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="HomeName" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="District" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Postcode" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Part1" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Part2" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Part3" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Suggestion" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="AllProject_Question" Member="AllProject" ThisKey="ProjectID" OtherKey="ID" Type="AllProject" IsForeignKey="true" />
+      <Association Name="Amphur_Question" Member="Amphur" ThisKey="AmphurID" OtherKey="ID" Type="Amphur" IsForeignKey="true" />
+      <Association Name="Province_Question" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Region" Member="Regions">
+    <Type Name="Region">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Priority" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Region_Province" Member="Provinces" ThisKey="ID" OtherKey="RegionID" Type="Province" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Royalty" Member="Royalties">
+    <Type Name="Royalty">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Code" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Royalty_AllProject" Member="AllProjects" ThisKey="ID" OtherKey="RoyalID" Type="AllProject" />
+      <Association Name="Royalty_Confer" Member="Confers" ThisKey="ID" OtherKey="RoyalID" Type="Confer" />
+      <Association Name="Royalty_DutyRoyal" Member="DutyRoyals" ThisKey="ID" OtherKey="RoyalID" Type="DutyRoyal" />
+      <Association Name="Royalty_InitProject" Member="InitProjects" ThisKey="ID" OtherKey="RoyalID" Type="InitProject" />
+      <Association Name="Royalty_Petition" Member="Petitions" ThisKey="ID" OtherKey="RoyalID" Type="Petition" />
+      <Association Name="Royalty_Project" Member="Projects" ThisKey="ID" OtherKey="RoyaltyID" Type="Project" />
+      <Association Name="Royalty_Speech" Member="Speeches" ThisKey="ID" OtherKey="RoyalID" Type="Speech" />
+      <Association Name="Royalty_SubProject" Member="SubProjects" ThisKey="ID" OtherKey="RoyaltyID" Type="SubProject" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Side" Member="Sides">
+    <Type Name="Side">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Side_SpeechSide" Member="SpeechSides" ThisKey="ID" OtherKey="SideID" Type="SpeechSide" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Source" Member="Sources">
+    <Type Name="Source">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Association Name="Source_AllProject" Member="AllProjects" ThisKey="ID" OtherKey="SourceID" Type="AllProject" />
+      <Association Name="Source_InitProject" Member="InitProjects" ThisKey="ID" OtherKey="SourceID" Type="InitProject" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Speech" Member="Speeches">
+    <Type Name="Speech">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DutyID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DutyAddressID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RoyalID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Detail" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="IsProject" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Speech_InitProjectSpeech" Member="InitProjectSpeeches" ThisKey="ID" OtherKey="SpeechID" Type="InitProjectSpeech" />
+      <Association Name="Speech_SpeechAllProject" Member="SpeechAllProjects" ThisKey="ID" OtherKey="SpeechID" Type="SpeechAllProject" />
+      <Association Name="Speech_SpeechProject" Member="SpeechProjects" ThisKey="ID" OtherKey="SpeechID" Type="SpeechProject" />
+      <Association Name="Speech_SpeechSide" Member="SpeechSides" ThisKey="ID" OtherKey="SpeechID" Type="SpeechSide" />
+      <Association Name="Duty_Speech" Member="Duty" ThisKey="DutyID" OtherKey="ID" Type="Duty" IsForeignKey="true" />
+      <Association Name="DutyAddress_Speech" Member="DutyAddress" ThisKey="DutyAddressID" OtherKey="ID" Type="DutyAddress" IsForeignKey="true" />
+      <Association Name="Royalty_Speech" Member="Royalty" ThisKey="RoyalID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SpeechAllProject" Member="SpeechAllProjects">
+    <Type Name="SpeechAllProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SpeechID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="AllProject_SpeechAllProject" Member="AllProject" ThisKey="ProjectID" OtherKey="ID" Type="AllProject" IsForeignKey="true" />
+      <Association Name="Speech_SpeechAllProject" Member="Speech" ThisKey="SpeechID" OtherKey="ID" Type="Speech" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SpeechProject" Member="SpeechProjects">
+    <Type Name="SpeechProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DutyID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SpeechID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="AllProject_SpeechProject" Member="AllProject" ThisKey="ProjectID" OtherKey="ID" Type="AllProject" IsForeignKey="true" />
+      <Association Name="Duty_SpeechProject" Member="Duty" ThisKey="DutyID" OtherKey="ID" Type="Duty" IsForeignKey="true" />
+      <Association Name="Speech_SpeechProject" Member="Speech" ThisKey="SpeechID" OtherKey="ID" Type="Speech" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SpeechSide" Member="SpeechSides">
+    <Type Name="SpeechSide">
+      <Column Name="SpeechID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SideID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Side_SpeechSide" Member="Side" ThisKey="SideID" OtherKey="ID" Type="Side" IsForeignKey="true" />
+      <Association Name="Speech_SpeechSide" Member="Speech" ThisKey="SpeechID" OtherKey="ID" Type="Speech" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SubProject" Member="SubProjects">
+    <Type Name="SubProject">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProjectTypeID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RoyaltyID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IdeaTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Idea" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Year" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Duration" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DateRDPBApprove" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="DateSendBB" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="PetitionNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="[File]" Member="File" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="State" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="SubProject_Plan" Member="Plans" ThisKey="ID" OtherKey="SubProjectID" Type="Plan" />
+      <Association Name="SubProject_SubProjectArea" Member="SubProjectAreas" ThisKey="ID" OtherKey="SubProjectID" Type="SubProjectArea" />
+      <Association Name="SubProject_SubProjectBenefit" Member="SubProjectBenefits" ThisKey="ID" OtherKey="SubProjectID" Type="SubProjectBenefit" />
+      <Association Name="SubProject_SubProjectObjective" Member="SubProjectObjectives" ThisKey="ID" OtherKey="SubProjectID" Type="SubProjectObjective" />
+      <Association Name="SubProject_SubProjectRDPB" Member="SubProjectRDPBs" ThisKey="ID" OtherKey="SubProjectID" Type="SubProjectRDPB" />
+      <Association Name="SubProject_SubProjectUseful" Member="SubProjectUsefuls" ThisKey="ID" OtherKey="SubProjectID" Type="SubProjectUseful" />
+      <Association Name="Province_SubProject" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="IdeaType_SubProject" Member="IdeaType" ThisKey="IdeaTypeID" OtherKey="ID" Type="IdeaType" IsForeignKey="true" />
+      <Association Name="Project_SubProject" Member="Project" ThisKey="ProjectID" OtherKey="ID" Type="Project" IsForeignKey="true" />
+      <Association Name="ProjectType_SubProject" Member="ProjectType" ThisKey="ProjectTypeID" OtherKey="ID" Type="ProjectType" IsForeignKey="true" />
+      <Association Name="Royalty_SubProject" Member="Royalty" ThisKey="RoyaltyID" OtherKey="ID" Type="Royalty" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SubProjectArea" Member="SubProjectAreas">
+    <Type Name="SubProjectArea">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SubProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AmphurID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="District" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Village" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Amphur_SubProjectArea" Member="Amphur" ThisKey="AmphurID" OtherKey="ID" Type="Amphur" IsForeignKey="true" />
+      <Association Name="Province_SubProjectArea" Member="Province" ThisKey="ProvinceID" OtherKey="ID" Type="Province" IsForeignKey="true" />
+      <Association Name="SubProject_SubProjectArea" Member="SubProject" ThisKey="SubProjectID" OtherKey="ID" Type="SubProject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SubProjectBenefit" Member="SubProjectBenefits">
+    <Type Name="SubProjectBenefit">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SubProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BenefitArea" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BenefitCitizen" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BenefitDry" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BenefitHouseHold" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BenefitRain" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BenefitVillage" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="SubProject_SubProjectBenefit" Member="SubProject" ThisKey="SubProjectID" OtherKey="ID" Type="SubProject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SubProjectObjective" Member="SubProjectObjectives">
+    <Type Name="SubProjectObjective">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SubProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="SubProject_SubProjectObjective" Member="SubProject" ThisKey="SubProjectID" OtherKey="ID" Type="SubProject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SubProjectRDPB" Member="SubProjectRDPBs">
+    <Type Name="SubProjectRDPB">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SubProjectID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="SubProject_SubProjectRDPB" Member="SubProject" ThisKey="SubProjectID" OtherKey="ID" Type="SubProject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SubProjectUseful" Member="SubProjectUsefuls">
+    <Type Name="SubProjectUseful">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SubProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Comment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="SubProject_SubProjectUseful" Member="SubProject" ThisKey="SubProjectID" OtherKey="ID" Type="SubProject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Survey" Member="Surveys">
+    <Type Name="Survey">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Project" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Success" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Problem" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Suggestion" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Contact" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="AllProject_Survey" Member="AllProject" ThisKey="ProjectID" OtherKey="ID" Type="AllProject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Track" Member="Tracks">
+    <Type Name="Track">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProjectID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Year" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="YearEnd" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Report" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Phone" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Position" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Office" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="Benefit" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="BenefitAbstract" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="BenefitAreaSummer" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitAreaRainy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitVillage" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitHouseHold" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BenefitCitizen" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Capacity" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="Image" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Images" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Files" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Problem" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
+      <Column Name="ImageProblem" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="FileManager" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Rowversion" Type="System.Data.Linq.Binary" DbType="rowversion" CanBeNull="true" IsVersion="true" />
+      <Column Name="Achieve1" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Achieve2" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Achieve3" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Achieve4" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Achieve5" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="AllProject_Track" Member="AllProject" ThisKey="ProjectID" OtherKey="ID" Type="AllProject" IsForeignKey="true" />
+      <Association Name="Office_Track" Member="Office1" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.[User]" Member="Users">
+    <Type Name="User">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OfficeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ReadOnly" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Association Name="Office_User" Member="Office" ThisKey="OfficeID" OtherKey="ID" Type="Office" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserCenter" Member="UserCenters">
+    <Type Name="UserCenter">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="UserRole" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="[Add]" Member="Add" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Edit" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="[Delete]" Member="Delete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Admin" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsDelete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserModule" Member="UserModules">
+    <Type Name="UserModule">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Display" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Url" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RowVersion" Type="System.Data.Linq.Binary" DbType="rowversion" CanBeNull="true" IsVersion="true" />
+      <Association Name="UserModule_UserRole" Member="UserRoles" ThisKey="ID" OtherKey="UserModuleID" Type="UserRole" />
+    </Type>
+  </Table>
+</Database>

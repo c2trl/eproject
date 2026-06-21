@@ -1,0 +1,170 @@
+﻿
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ฐานข้อมูลผู้ใช้
+
+                    </span>
+                </div>
+                <div class="pull-right" style="padding:10px 0">
+                    <a class="add btn btn-primary" href="/Setup/UserRoleSave">เพิ่มข้อมูล</a>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <div class="table-scrollable">
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th width="10">
+                                    ลำดับ
+                                </th>
+                                <th>
+                                    ชื่อสิทธิ
+                                </th>
+                                <th>
+                                    หน่วยงาน
+                                </th>
+                                <th>
+                                    ระบบ
+                                </th>
+                                <th>
+                                    จังหวัด
+                                </th>
+                                <th>
+                                    เพิ่มข้อมูล
+                                </th>
+                                <th>
+                                    ลบข้อมูล
+                                </th>
+                                <th>
+                                    #
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{int index = 1;}
+                            @foreach (var item in Model)
+                            {
+
+                            <tr>
+                                <td>
+                                    @index
+                                </td>
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>
+                                    @item.Office
+                                </td>
+                                <td>
+                                    @item.UserModule
+                                </td>
+                                <td>
+                                    @item.Province
+                                </td>
+                                <td>
+                                    @Html.CheckBox("ae" + index, (bool)item.AddEdit , new { @readonly = true })
+                                </td>
+                                <td>
+                                    @Html.CheckBox("d" + index, (bool)item.Delete, new { @readonly = true })
+                                </td>
+                                <td><a data-toggle="modal" href="/Setup/UserRoleSave/@item.ID" class="edit btn btn-sm btn-success m-r-sm">แก้ไข</a> <a data-id="@item.ID" data-text="คุณต้องการลบ @item.Name" class="confirm btn btn-sm btn-danger" href="/Setup/UserDelete/@item.ID">ลบ</a></td>
+                            </tr>
+                                index++;
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Script {
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.select2').select2();
+
+            $('#add').click(function () {
+                var vadd = $("#modal-form").validate({
+                    rules: {
+                        Name: "required",
+                        Password: {
+                            required: true,
+                            minlength: 4
+                        }
+                    },
+                    messages: {
+                        Name: "* กรุณากรอกชื่อผู้ใช้",
+                        Password: "* กรุณากรอกรหัสผ่านอย่างน้อย 4 ตัว"
+                    }
+                });
+                vadd.resetForm();
+                $('#ID').val('');
+                $('#Name').val('');
+                $('#Password').val('');
+                $('#Add').attr('checked', false);
+                $('#Edit').attr('checked', false);
+                $('#Delete').attr('checked', false);
+                $('#Admin').attr('checked', false);
+            });
+
+            $('.edit').click(function () {
+                var vedit = $("#modal-form").validate({
+                    rules: {
+                        Name: "required",
+                        Password: {
+                            minlength: 4
+                        }
+                    },
+                    messages: {
+                        Name: "* กรุณากรอกภาค",
+                        Password: "* กรุณากรอกรหัสผ่านอย่างน้อย 4 ตัว"
+                    }
+                });
+                vedit.resetForm();
+                var obj = $(this);
+                $('#ID').val(this.id);
+                if (obj.data('add') == "True") {
+                    $('#Add').attr('checked', true);
+                }
+                else {
+                    $('#Add').attr('checked', false);
+                }
+                if (obj.data('edit') == "True") {
+                    $('#Edit').attr('checked', true);
+                }
+                else {
+                    $('#Edit').attr('checked', false);
+                }
+                if (obj.data('del') == "True") {
+                    $('#Delete').attr('checked', true);
+                }
+                else {
+                    $('#Delete').attr('checked', false);
+                }
+                if (obj.data('admin') == "True") {
+                    $('#Admin').attr('checked', true);
+                }
+                else {
+                    $('#Admin').attr('checked', false);
+                }
+                $('#Name').val($.trim(obj.parent().prev().prev().prev().prev().prev().text()));
+
+            });
+
+
+
+        });
+    </script>
+}
+
+

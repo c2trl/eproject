@@ -1,0 +1,637 @@
+﻿@if (UserEngine.ReadOnly == true)
+{
+    <style>
+        .command {
+            display: none;
+        }
+
+        .form-actions{
+            display: none;
+        }
+    </style>
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        @Model.Project &raquo; @Model.SubProject &raquo; @Model.Name
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <div class="tabbable-custom ">
+                    <ul class="nav nav-tabs ">
+                        <li class="active">
+                            <a href="#tab-1" data-toggle="tab" aria-expanded="true">
+                                ข้อมูลภาพรวม
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab-2" data-toggle="tab" aria-expanded="true">
+                                กิจกรรม
+                            </a>
+                        </li>
+
+                        @if (Model.State != 1 || UserEngine.ReadOnly)
+                        {
+                            <li><a href="#tab-3" data-toggle="tab" aria-expanded="true">รายงานผล</a></li>
+                        }
+                        <li>
+                            <a href="#tab-4" data-toggle="tab" aria-expanded="true">
+                                เอกสาร
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab-1">
+                            <form id="target" action="/Emon/PlanSaveTarget" method="post">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">แผนงาน</label>
+                                                <div class="col-md-9">
+                                                    @Model.Name
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">โครงการ</label>
+                                                <div class="col-md-9">
+                                                    @Model.SubProject
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">งบประมาณที่ขอ</label>
+                                                <div class="col-md-9">
+                                                    @((Model.BudgetRequest as double?).ToNumber() + " บาท")
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">งบประมาณที่ กปร อนุมัติ</label>
+                                                <div class="col-md-9">
+                                                    @((Model.BudgetRDPB as double?).ToNumber() + " บาท")
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">งบประมาณที่ สงป. อนุมัติ</label>
+                                                <div class="col-md-9">
+                                                    @((Model.BudgetBB as double?).ToNumber() + " บาท")
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">ระยะเวลาดำเนินงาน</label>
+                                                <div class="col-md-9">
+                                                    @Model.Duration เดือน
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <table class="table table-striped table-bordered table-hover center">
+                                        <thead>
+                                            <tr class="nodrop nodrag">
+                                                <th width="15px">
+                                                    ไตรมาส
+                                                </th>
+                                                <th>
+                                                    ช่วงเวลา
+                                                </th>
+                                                <th>
+                                                    แผนการดำเนินงานสะสม (%)
+                                                </th>
+                                                <th>
+                                                    ผลดำเนินงานสะสม (%)
+                                                </th>
+                                                <th width="150px">
+                                                    รายงาน
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var q in (ViewBag.Quarter as List<eProject.Models.PlanQuarter>).Where(q => q.Quarter != null || q.Time != null))
+                                            {
+                                                var text = "";
+                                                if (q.Quarter == 1)
+                                                {
+                                                    text = "1 ต.ค. - 31 ธ.ค. ";
+                                                }
+                                                else if (q.Quarter == 2)
+                                                {
+                                                    text = "1 ม.ค. - 31 มี.ค. ";
+                                                }
+                                                else if (q.Quarter == 3)
+                                                {
+                                                    text = "1 เม.ย. - 30 มิ.ย. ";
+                                                }
+                                                else if (q.Quarter == 4)
+                                                {
+                                                    text = "1 ก.ค. - 30 ก.ย. ";
+                                                }
+
+                                                <tr>
+                                                    <td>
+                                                        @q.Quarter
+                                                    </td>
+                                                    <td>
+                                                        @text @(q.QuarterTime.HasValue ? (q.QuarterTime.Value.Year + 543).ToString() : "")
+                                                    </td>
+                                                    @if (Model.State != 1)
+                                                    {
+                                                        <td>
+                                                            @Html.TextBox("q" + q.ID.ToString(), q.Target.ToString(), new { @class = "text required number", title = "กรุณากรอกเป้าหมายที่ต้องการ (%)", max = "100" })
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>
+                                                            @q.Target
+                                                        </td>
+                                                    }
+                                                    <td>
+                                                        @(q.Complete.HasValue ? q.Complete.ToString() + "%" : "-")
+                                                    </td>
+
+                                                    <td>
+                                                        @(q.Time.HasValue ? Html.ActionLink(q.Time.Value.ToDate(), "ReportEdit", new { id = q.ID }, new { @class = "action" }) : MvcHtmlString.Create("-"))
+                                                    </td>
+
+
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                    <hr />
+                                    @Html.Hidden("PlanID", (int)Model.ID)
+                                </div>
+                                    <div class="form-actions">
+                                        <div class="row">
+                                            <div class="col-md-12" style="text-align:center;">
+
+                                                <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </form>
+                        </div>
+                        <div class="tab-pane" id="tab-2">
+                            <form id="act" action="" method="post">
+                                <table width="100%" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto"
+                                       class="tree">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                ชื่อกิจกรรม
+                                            </th>
+                                            <th width="100px">
+                                                งบประมาณ(บาท)
+                                            </th>
+                                            <th width="240px">
+                                                @(EMonLib.Header(Model.Start.Year + 543))
+                                            </th>
+                                            @if ((bool)ViewBag.Next)
+                                            {
+                                            <th width="240px">
+                                                @(EMonLib.Header(Model.Start.Year + 544))
+                                            </th>
+                                            }
+                                            @if (Model.State != 1)
+                                            {
+                                            <th class="command" width="140px">
+                                                คำสั่ง
+                                            </th>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var obj in Model.Activity as List<eProject.Models.Activity>)
+                                        {
+                                            var child = obj.Parent != null ? "child-of-node-" + obj.Parent : "";
+                                            var color = obj.State == 0 ? "bg_green" :
+                                                        obj.State == 1 ? "bg_blue" : "bg_red";
+                                        <tr id="node-@obj.ID" class="@child @color" data-state="@obj.State">
+                                            <td>
+                                                @obj.Name
+                                            </td>
+                                            <td>
+                                                @Razor.Number(obj.BudgetAccept, "-")
+                                            </td>
+                                            <td>
+                                                @(EMonLib.row(obj.Start, obj.End, Model.Start.Year, 1))
+                                            </td>
+                                            @if ((bool)ViewBag.Next)
+                                                {
+                                            <td>
+                                                @(EMonLib.row(obj.Start, obj.End, Model.Start.Year, 2))
+                                            </td>
+                                                }
+                                            @if (Model.State != 1)
+                                                {
+                                            <td class="center command">
+                                                <a data-toggle="modal" href="#modal-form" data-parent="@obj.ID" class="insert">เพิ่ม</a> | <a data-toggle="modal" href="#modal-form" id="@obj.ID" data-req="@obj.BudgetRequest.ToNumber()" data-acc="@obj.BudgetAccept.ToNumber()" data-start="@(((DateTime)obj.Start).ToDate())" data-end="@(((DateTime)obj.End).ToDate())" data-status="@obj.State" data-parent="@obj.Parent" class="edit">
+                                                    แก้ไข
+                                                </a> |
+                                                <a data-text="คุณต้องการลบข้อมูลนี้" class="confirm" href="/Emon/ActDelte/@obj.ID">ลบ</a>
+                                            </td>
+                                                }
+                                        </tr>
+                                        }
+                                    </tbody>
+                                </table>
+
+                                    <hr />
+                                    <p align="center" class="command">
+                                        <button type="button" id="add" class="btn green" data-toggle="modal" href="#modal-form">เพิ่มกิจกรรม</button>
+                                    </p>
+
+                                @Html.Hidden("PlanID", (int)Model.ID)
+                            </form>
+                        </div>
+                        <div class="tab-pane" id="tab-3">
+                            <form id="report" method="post" action="/Emon/PlanReport" enctype="multipart/form-data">
+                                <div class="form-body">
+                                    <table width="100%" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto"
+                                           class="tree">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    ชื่อกิจกรรม
+                                                </th>
+                                                <th width="100px">
+                                                    งบประมาณ
+                                                </th>
+                                                <th width="240px">
+                                                    @(EMonLib.Header(Model.Start.Year + 543))
+                                                </th>
+                                                @if ((bool)ViewBag.Next)
+                                                {
+                                                <th width="240px">
+                                                    @(EMonLib.Header(Model.Start.Year + 544))
+                                                </th>
+                                                }
+                                                @if (Model.State != 1)
+                                                {
+                                                <th width="140px" class="command">
+                                                    คำสั่ง
+                                                </th>
+                                                }
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var obj in Model.Activity)
+                                            {
+                                                var child = obj.Parent != null ? "child-of-node-" + obj.Parent : "";
+                                                var color = obj.State == 0 ? "bg_green" :
+                                                            obj.State == 1 ? "bg_blue" : "bg_red";
+                                            <tr id="node-@obj.ID" class="@child @color" data-state="@obj.State">
+                                                <td>
+                                                    @obj.Name
+                                                </td>
+                                                <td>
+                                                    @Razor.Number(obj.BudgetAccept, "-")
+                                                </td>
+                                                <td>
+                                                    @(EMonLib.row(obj.Start, obj.End, Model.Start.Year, 1))
+                                                </td>
+                                                @if ((bool)ViewBag.Next)
+                                                    {
+                                                    <td>
+                                                        @(EMonLib.row(obj.Start, obj.End, Model.Start.Year, 2))
+                                                    </td>
+                                                    }
+                                                @if (Model.State != 1)
+                                                    {
+                                                    <td class="center command">
+                                                        <select class="change select2" data-id="@obj.ID">
+                                                            <option @(obj.State == 0 ? "selected='selected'" : "") value="0">ผลตามแผน</option>
+                                                            <option @(obj.State == -1 ? "selected='selected'" : "") value="-1">ปัญหา/อุปสรรค</option>
+                                                            <option @(obj.State == 1 ? "selected='selected'" : "") value="1">แล้วเสร็จ</option>
+                                                        </select>
+                                                    </td>
+                                                    }
+                                            </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                    <hr />
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label style="width:12.5%;" class="control-label col">@ViewBag.QReport</label>
+                                                <div style="width:87.5%;" class="col">
+                                                    @if (ViewBag.Late == null)
+                                                    {
+                                                    <input type="text" id="Complete" name="Complete" class="form-control" />
+                                                    }
+                                                    else
+                                                    {
+                                                    <input type="text" id="Complete" name="Complete" value="100" readonly="readonly" class="form-control" />
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label style="width:12.5%;" class="control-label col">ความคืบหน้า</label>
+                                                <div style="width:87.5%;" class="col">
+                                                    <textarea style="width:100%" id="Detail" name="Detail" rows="5"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label style="width:12.5%;" class="control-label col">อุปสรรค/แนวทางแก้ปัญหา</label>
+                                                <div style="width:87.5%;" class="col">
+                                                    <textarea style="width:100%" id="Problem" name="Problem" rows="5"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+
+                                                <label class="control-label col" style="width:12.5%;">เอกสาร</label>
+                                                <div id="files" class="col" style="width:87.5%;">
+                                                    <div class="row">
+                                                        <div class="col-md-10"><input type="file" name="fileupload" value="" class="form-control"></div>
+                                                        <div class="col-md-2"><a class="btn blue" id="add-file">เพิ่มไพล์</a></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @Html.Hidden("QID", ViewBag.QID as string)
+                                </div>
+                                <div class="form-actions">
+                                    <div class="row">
+                                        <div class="col-md-12" style="text-align:center;">
+                                            <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                        </div>
+                                    </div>
+                                </div>
+                               
+                            </form>
+                        </div>
+                        <div class="tab-pane" id="tab-4">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <td>เอกสาร</td>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Files as List<eProject.Models.PlanQuarterFile>)
+                                    {
+                                        <tr>
+                                            <td  style="text-align:center">
+                                                <a href="@item.Url" target="_blank">
+                                                    @if (item.Url.IndexOf(".jpg" , StringComparison.CurrentCultureIgnoreCase) > -1 || item.Url.IndexOf(".png", StringComparison.CurrentCultureIgnoreCase) > -1 || item.Url.IndexOf(".bmp", StringComparison.CurrentCultureIgnoreCase) > -1)
+                                                    {
+                                                        <img src="@item.Url" width="150px" />
+                                                    }
+                                                    else
+                                                    {
+                                                        @item.Url
+                                                    }
+                                                </a>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-form" tabindex="-1" role="basic" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="action" method="post" action="/Emon/PlanSaveActivity">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label>ชื่อกิจกรรม</label>
+                        <input type="text" id="Name" name="Name" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>งบประมาณที่ขอสนับสนุน</label>
+                        <input type="text" id="BudgetRequest" name="BudgetRequest" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>งบประมาณที่ได้รับสนับสนุน</label>
+                        <input type="text" id="BudgetAccept" name="BudgetAccept" class="form-control" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>วันที่เริ่มดำเนินการ</label>
+                        <input type="text" id="Start" name="Start" class="form-control" value="" data-provide="datepicker" data-date-language="th-th" data-date-format="dd/mm/yyyy">
+                    </div>
+                    <div class="form-group">
+                        <label>วันที่คาดว่าจะแล้วเสร็จ</label>
+                        <input type="text" id="End" name="End" class="form-control" value="" data-provide="datepicker" data-date-language="th-th" data-date-format="dd/mm/yyyy">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            สถานะ
+                        </label>
+                        <select name="State" id="State" class="select2" style="width:100%">
+                            <option value=""></option>
+                            <option value="0">ผลตามแผน</option>
+                            <option value="-1">ปัญหา/อุปสรรค</option>
+                            <option value="1">แล้วเสร็จ</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="ID" name="ID" value="" />
+                    <input type="hidden" id="Parent" name="Parent" value="" />
+                    @Html.Hidden("PlanID", (int)Model.ID)
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn blue">ตกลง</button>
+                </div>
+            </div>
+        </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+@section Head{
+    <link href="~/Content/plugins/bootstrap-datepicker/css/datepicker.css" rel="stylesheet" />
+    <link href="~/Content/css/grant.css" rel="stylesheet" />
+    <link href="~/Content/plugins/jquery-treetable/css/jquery.treetable.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 20px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script src="~/Content/plugins/jquery-treetable/jquery.treeTable.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var start = '@ViewBag.Start';
+            var end = '@ViewBag.End';
+
+            $('#add-file').click(function () {
+                $('#files').append('<div class="row"><div class="col-md-10"><input type="file" name="fileupload" value="" class="form-control"></div><div class="col-md-2"><a class="btn red del-file">ลบ</a></div></div>');
+                return false;
+            });
+
+            $('#files').on("click", ".del-file", function () {
+                $(this).closest('.row').remove();
+            });
+
+            $('.select2').select2();
+
+            $('#Start').datepicker().on("changeDate", function () {
+                $('#Start').datepicker('hide');
+            });
+            $('#Start').datepicker('setStartDate', '@ViewBag.Start');
+
+            $('#End').datepicker().on("changeDate", function () {
+                $('#End').datepicker('hide');
+            });
+            $('#End').datepicker('setEndDate', '@ViewBag.End');
+
+            $(".tree").treeTable({ initialState: 'expanded' });
+
+            $('.change').change(function () {
+                var obj = $(this);
+                if (this.value == '1') {
+                    obj.parent().parent().css('background-color', '#A7D2FA');
+                    $('#node-' + obj.data('id')).css('background-color', '#A7D2FA');
+                }
+
+                else if (this.value == '-1') {
+                    obj.parent().parent().css('background-color', '#F3A7A7');
+                    $('#node-' + obj.data('id')).css('background-color', '#F3A7A7');
+                }
+                else {
+                    obj.parent().parent().css('background-color', '#D3EBB7');
+                    $('#node-' + obj.data('id')).css('background-color', '#D3EBB7');
+                }
+
+                $.get("/Emon/ActStatus?id=" + obj.data('id') + '&value=' + this.value);
+            });
+
+            $('#add').click(function () {
+                validator.resetForm();
+                $('#ID').val('');
+                $('#Parent').val('');
+                $('#Name').val('');
+                $('#BudgetRequest').val('');
+                $('#BudgetAccept').val('');
+                $('#Start').val(start);
+                $('#End').val(end);
+                $("#Status").select2('val', '');
+            });
+
+            $('.edit').click(function () {
+                validator.resetForm();
+                var obj = $(this);
+                $('#ID').val(this.id);
+                $('#Parent').val(obj.data('parent'));
+                $('#Name').val($.trim(obj.parent().prev().prev().prev().prev().text()));
+                $('#BudgetRequest').val(obj.data('req'));
+                $('#BudgetAccept').val(obj.data('acc'));
+                $('#Start').val(obj.data('start'));
+                $('#Start').trigger("change");
+                $('#End').val(obj.data('end'));
+                $('#End').trigger("change");
+                $("#State").select2('val', obj.data('status'));
+            });
+
+            $('.insert').click(function () {
+                validator.resetForm();
+                $('#ID').val('');
+                $('#Parent').val($(this).data('parent'));
+                $('#Name').val('');
+                $('#BudgetRequest').val('');
+                $('#BudgetAccept').val('');
+                $('#Start').val(start);
+                $('#End').val(end);
+                $("#Status").select2('val', '');
+            });
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+
+            var validator = $("#action").validate({
+                rules: {
+                    Name: "required",
+                    Start: "required",
+                    End: { required: true, date_greater: "Start" },
+                    Status: "required",
+                    BudgetRequest: "number",
+                    BudgetAccept: "number"
+                },
+                messages: {
+                    Name: "* กรุณากรอกชื่อกิจกรรม",
+                    Start: "* กรุณาเลือกวันที่เริ่ม",
+                    End: "* กรุณาเลือกวันที่เสร็จ ( ต้องมากกว่าวันที่เริ่ม)",
+                    Status: "* กรุณากรอกสถานะกิจกรรม",
+                    BudgetRequest: "* กรุณากรอกจำนวนเงิน (ตัวเลข)",
+                    BudgetAccept: "* กรุณากรอกจำนวนเงิน (ตัวเลข)"
+                }
+            });
+
+            $('#target').validate()
+
+            $("#report").validate({
+                rules: {
+                    Complete: { required: true, number: true },
+                    Detail: "required"
+                },
+                messages: {
+                    Complete: "* กรุณากรอกความก้าวหน้า ( % )",
+                    Detail: "* กรุณากรอกความคืบหน้า"
+                }
+            });
+
+        });
+    </script>
+}
+

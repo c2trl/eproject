@@ -1,0 +1,680 @@
+﻿@model eProject.Models.Question
+@{
+    var part1 = Model != null ? Model.Part1.Split(',') : new string[5];
+    
+    var part3 = Model != null ? Model.Part2.Split(',') : new string[7];
+
+    var typeID = ViewBag.TypeID != null ? (int)ViewBag.TypeID : 0;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span id="type-name" class="caption-subject font-green-sharp bold">
+                        แบบสอบถาม
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="plan" method="post" enctype="multipart/form-data" class="form-horizontal">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">โครงการ</label>
+                                    <div class="col-md-9">
+                                        <select id="ProjectID" name="ProjectID" style="width:100%" class="select2">
+                                            <option></option>
+                                            @foreach (var item in ViewBag.Project)
+                                            {
+                                                var selected = Model != null && Model.ProjectID == item.ID ? "selected" : null;
+                                                <option @(selected) value="@item.ID" data-type-id="@item.TypeID" data-type-name="@item.Type">@item.Name</option>
+                                            }
+                                        </select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">วันที่สัมภาษณ์  </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Date, new { @class = "form-control", data_provide = "datepicker", data_date_language = "th-th" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ชื่อสกุล</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">โทรศัพท์</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Phone, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ตำแหน่งในหมู่บ้าน </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Position, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ชื่อบ้าน </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.HomeName, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">บ้านเลขที่</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.AddressNo, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">หมู่ที่</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Moo, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">จังหวัด </label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.ProvinceID, ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">อำเภอ </label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.AmphurID, ViewBag.Amphur as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ตำบล </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.District, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">รหัสไปรษณีย์  </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Postcode, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="text-align:left" class="control-label col-md-12"><strong>ตอนที่ 1 ข้อมูลทั่วไป</strong></label>
+                                    <div class="col-md-3">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row" id="p1">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <label style="text-align:right" class="col-md-3"><strong>1. เพศ</strong> </label>
+
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[0] == "1" ? "checked" : null) name="Part11" value="1" /> 1. ชาย
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[0] == "2" ? "checked" : null) name="Part11" value="2" /> 2. หญิง
+                                        </div>
+                                    </div>
+    
+                                    <div class="row">
+                                        <label style="text-align:right" class="col-md-3"><strong>2. อายุ</strong> </label>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[1] == "1" ? "checked" : null) name="Part12" value="1" /> 1. 15-24 ปี
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[1] == "2" ? "checked" : null) name="Part12" value="2" /> 2. 25-34 ปี
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-lg-offset-3">
+                                            <input type="radio" @(part1[1] == "3" ? "checked" : null) name="Part12" value="3" /> 3. 35-44 ปี
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[1] == "4" ? "checked" : null) name="Part12" value="4" /> 4. 45-54 ปี
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-lg-offset-3">
+                                            <input type="radio" @(part1[1] == "5" ? "checked" : null)  name="Part12" value="5" /> 5. 55-64 ปี
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[1] == "6" ? "checked" : null) name="Part12" value="6" /> 6. 65 ปีขึ้นไป
+                                        </div>
+                                    </div>
+        
+                                    <div class="row">
+                                        <label style="text-align:right" class="col-md-3"><strong>3. ศาสนา</strong> </label>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[2] == "1" ? "checked" : null) name="Part13" value="1" /> 1. พุทธ
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[2] == "2" ? "checked" : null) name="Part13" value="2" /> 2. คริสต์
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-lg-offset-3">
+                                            <input type="radio" @(part1[2] == "3" ? "checked" : null) name="Part13" value="3" /> 3. อิสลาม
+                                        </div>
+                                        <div class="col-md-3">
+                                            4. อื่น ๆ  <input type="text" name="Part13" value="@(part1[2] != "1" && part1[2] != "2" && part1[2] != "3" ? part1[2] : null)" />
+                                        </div>
+                                    </div>
+       
+                                    <div class="row">
+                                        <label style="text-align:right" class="col-md-3"><strong>4. การศึกษาสูงสุด</strong> </label>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[3] == "1" ? "checked" : null)  name="Part14" value="1" />1. ไม่ได้เรียนหนังสือ
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[3] == "2" ? "checked" : null) name="Part14" value="2" /> 2. ประถมศึกษา
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-lg-offset-3">
+                                            <input type="radio" @(part1[3] == "3" ? "checked" : null) name="Part14" value="3" /> 3. มัธยมศึกษา
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[3] == "4" ? "checked" : null) name="Part14" value="4" /> 4. ปวช.
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-lg-offset-3">
+                                            <input type="radio" @(part1[3] == "5" ? "checked" : null) name="Part14" value="5" /> 5. ปวส.
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[3] == "6" ? "checked" : null) name="Part14" value="6" /> 6. ปริญญาตรีหรือสูงกว่า
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-md-offset-3">
+                                            7. อื่น ๆ  <input type="text" name="Part14" value="@(part1[3] != "1" && part1[3] != "2" && part1[3] != "3" && part1[3] != "4" && part1[3] != "5" && part1[3] != "6" ? part1[3] : null)" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <label style="text-align:right" class="col-md-3"><strong>5. อาชีพหลัก</strong> </label>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[4] == "1" ? "checked" : null) name="Part15" value="1" />1. เกษตรกร
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[4] == "2" ? "checked" : null) name="Part15" value="2" /> 2. อุตสาหกรรมในครัวเรือน (แกะสลัก/ทอผ้า/จักสาน)
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-lg-offset-3">
+                                            <input type="radio" @(part1[4] == "3" ? "checked" : null) name="Part15" value="3" /> 3. ค้าขาย/ประกอบธุรกิจ
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[4] == "4" ? "checked" : null) name="Part15" value="4" /> 4. พนักงานบริษัท
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-lg-offset-3">
+                                            <input type="radio" @(part1[4] == "5" ? "checked" : null) name="Part15" value="5" /> 5. รับราชการ/รัฐวิสาหกิจ
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="radio" @(part1[4] == "6" ? "checked" : null) name="Part15" value="6" /> 6. รับจ้างทั่วไป
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 col-md-offset-3">
+                                            7. อื่น ๆ  <input type="text" name="Part15" value="@(part1[4] != "1" && part1[4] != "2" && part1[4] != "3" && part1[4] != "4" && part1[4] != "5" && part1[4] != "6" ? part1[4] : null)" />
+                                        </div>
+                                    </div>
+                                    <hr />
+                                </div>
+                            </div>
+                            <div class="col-md-6"></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="text-align:left" class="control-label col-md-12"><strong>ตอนที่ 2 การได้รับประโยชน์จากโครงการฯ </strong></label>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div id="part2">
+                            @if (Model != null && typeID != 0)
+                            {
+                                @Html.Partial("Type" + typeID, Model)
+                            }
+
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="text-align:left" class="control-label col-md-12"><strong>ตอนที่ 3 ความพึงพอใจต่อโครงการฯ</strong></label>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="table-scrollable">
+
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">
+                                                    การได้รับประโยชน์จากโครงการฯ
+                                                </th>
+                                                <th rowspan="2">
+                                                    ไม่ได้รับประโยชน์
+                                                </th>
+                                                <th colspan="4">
+                                                    ได้รับประโยชน์
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th>
+                                                    มากที่สุด(5)
+                                                </th>
+                                                <th>
+                                                    มาก(4)
+                                                </th>
+                                                <th>
+                                                    ปานกลาง(3)
+                                                </th>
+                                                <th>
+                                                    น้อย(2)
+                                                </th>
+                                                <th>
+                                                    น้อยที่สุด(1)
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbody">
+                                            <tr>
+                                                <td>
+                                                    1. หน่วยราชการและเจ้าหน้าที่/ผู้ปฏิบัติงานในโครงการฯ
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[0] == "0" ? "checked" : null) name="Part31" value="0" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[0] == "5" ? "checked" : null) name="Part31" value="5" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[0] == "4" ? "checked" : null) name="Part31" value="4" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[0] == "3" ? "checked" : null) name="Part31" value="3" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[0] == "2" ? "checked" : null) name="Part31" value="2" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[0] == "1" ? "checked" : null) name="Part31" value="1" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    2. การบริหารและดำเนินงานโครงการฯ
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[1] == "0" ? "checked" : null)  name="Part32" value="0" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[1] == "5" ? "checked" : null) name="Part32" value="5" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[1] == "4" ? "checked" : null) name="Part32" value="4" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[1] == "3" ? "checked" : null) name="Part32" value="3" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[1] == "2" ? "checked" : null) name="Part32" value="2" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[1] == "1" ? "checked" : null) name="Part32" value="1" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    3. การประสานงานและให้คำแนะนำของเจ้าหน้าที่
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[2] == "0" ? "checked" : null) name="Part33" value="0" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[2] == "5" ? "checked" : null) name="Part33" value="5" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[2] == "4" ? "checked" : null) name="Part33" value="4" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[2] == "3" ? "checked" : null) name="Part33" value="3" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[2] == "2" ? "checked" : null) name="Part33" value="2" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[2] == "1" ? "checked" : null) name="Part33" value="1" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    4. ประโยชน์ที่ได้รับจากโครงการฯ
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[3] == "0" ? "checked" : null) name="Part34" value="0" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[3] == "5" ? "checked" : null) name="Part34" value="5" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[3] == "4" ? "checked" : null) name="Part34" value="4" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[3] == "3" ? "checked" : null) name="Part34" value="3" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[3] == "2" ? "checked" : null) name="Part34" value="2" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[3] == "1" ? "checked" : null) name="Part34" value="1" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    5. การมีส่วนร่วมของประชาชนในพื้นที่
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[4] == "0" ? "checked" : null)  name="Part35" value="0" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[4] == "5" ? "checked" : null) name="Part35" value="5" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[4] == "4" ? "checked" : null) name="Part35" value="4" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[4] == "3" ? "checked" : null) name="Part35" value="3" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[4] == "2" ? "checked" : null) name="Part35" value="2" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[4] == "1" ? "checked" : null) name="Part35" value="1" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    6. โครงการฯ ทำให้ประชาชนมีคุณภาพชีวิตดีขึ้น
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[5] == "0" ? "checked" : null) name="Part36" value="0" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[5] == "5" ? "checked" : null) name="Part36" value="5" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[5] == "4" ? "checked" : null) name="Part36" value="4" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[5] == "3" ? "checked" : null) name="Part36" value="3" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[5] == "2" ? "checked" : null) name="Part36" value="2" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[5] == "1" ? "checked" : null) name="Part36" value="1" />
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    7. การเป็นส่วนหนึ่งของโครงการอันเนื่องมาจากพระราชดำริ
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[6] == "0" ? "checked" : null) name="Part37" value="0" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[6] == "5" ? "checked" : null) name="Part37" value="5" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[6] == "4" ? "checked" : null) name="Part37" value="4" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[6] == "3" ? "checked" : null) name="Part37" value="3" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[6] == "2" ? "checked" : null) name="Part37" value="2" />
+                                                </td>
+                                                <td style="text-align:center">
+                                                    <input type="radio" @(part3[6] == "1" ? "checked" : null) name="Part37" value="1" />
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="text-align:left" class="control-label col-md-12"><strong>ตอนที่ 4 ปัญหา/อุปสรรค และข้อเสนอแนะ</strong></label>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">8. ปัญหา/อุปสรรคของโครงการฯ ที่มีผลต่อท่านและชุมชน</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Comment, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">9. ข้อเสนอแนะอื่น ๆ (ที่เกี่ยวข้องกับโครงการฯ และสอดคล้องกับความต้องการของประชาชนในพื้นที่)</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Suggestion, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <a href="/Project/Plan" class="btn default">ยกเลิก</a>
+                                <button type="submit" id="submit" class="btn green">ตกลง</button>
+                            </div>
+                        </div>
+                    </div>
+                    @Html.HiddenFor(m => m.ID)
+                    @Html.Hidden("TypeID", typeID);
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Head{
+    <link href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 15px;
+        }
+       #tbody tr td{
+           padding:15px;
+       }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script src="~/Content/plugins/jquery-number/jquery.number.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $.fn.datepicker.defaults.autoclose = true;
+
+            $('input.float').number(true, 0);
+
+            $('#plan').submit(function () {
+                $('input.float').each(function () {
+                    this.value = this.value.replace(/,/g, '');
+                });
+            });
+
+            $("input[data-provide='datepicker']").each(function () {
+                this.value = this.value.replace(' 0:00:00', '');
+            });
+
+            $('#ProjectID').change(function () {
+                if (this.value != "") {
+                    var $option = $("#ProjectID option:selected");
+
+                    $('#type-name').html($option.data('type-name'));
+                    var id = $option.data('type-id');
+                    $('#TypeID').val(id);
+                    $.get("/Question/Type/10", function (result) {
+                        $('#part2').html(result);
+                    });
+                }
+            });
+
+            $('#ProvinceID').change(function () {
+                if (this.value != '') {
+                    var amphur = $('#AmphurID');
+                    amphur.empty();
+                    amphur.append("<option value=''></option>");
+                    amphur.val("").trigger("change");
+                    $.getJSON('/Question/Amphur/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            amphur.append("<option value='" + item.ID + "'>" + item.Name + "</option>");
+                        });
+                    });
+                }
+            });
+
+
+            $('#delfile').click(function () {
+                var id = '@(Model != null ? Model.ID : 0)';
+
+                if (confirm('คุณต้องการลบ file นี้')) {
+                    $.get("/Project/PlanDelFile/" + id, function () {
+                        $('#hasfile').remove();
+                    });
+                }
+            });
+
+            $("input[data-provide='datepicker']").each(function () {
+                this.value = this.value.replace(' 0:00:00', '');
+            });
+
+            $('.select2').select2();
+
+            $.validator.setDefaults({
+                errorElement: 'span'
+            });
+
+            $("#p1 input").change(function () {
+                var name = this.name;
+                var type = this.type;
+
+                if (this.type == "radio") {
+                    $('input[name="' + name + '"]input[type="text"]').val('');
+                }
+                else {
+                    $('input[name="' + name + '"]input[type="radio"]').prop("checked", false);
+                }
+            });
+
+            $('#plan').validate({
+                rules: {
+                    Name: "required",
+                    OfficeID: "required",
+                    Year: "required",
+                    ProvinceID: "required",
+                    MinBudget: "required",
+                },
+                messages: {
+                    Name: "* กรูณากรอก",
+                    OfficeID: "* กรูณาเลือก",
+                    Year: "* กรูณาเลือก",
+                    ProvinceID: "* กรูณาเลือก",
+                    MinBudget: "* กรูณากรอก"
+                }
+            });
+
+        });
+
+    </script>
+}
+

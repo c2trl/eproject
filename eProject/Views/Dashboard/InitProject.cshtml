@@ -1,0 +1,257 @@
+﻿<div class="row">
+    <div class="col-md-4">
+        <div class="portlet light">
+            <div class="portlet-title tabbable-line">
+                <div class="caption caption-md">
+                    <i class="icon-globe theme-font-color hide"></i>
+                    <span class="caption-subject theme-font-color bold uppercase">รายละเอียด</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <ul class="feeds">
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            จำนวนโครงการตั้งต้น
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:150px;margin-left:-150px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.InitTotal โครงการ/กิจกรรม
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            สำรวจ/ศึกษา/ออกแบบ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:150px;margin-left:-150px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.InitState0 โครงการ/กิจกรรม
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            ประมาณการงบประมาณ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:150px;margin-left:-150px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.InitState1 โครงการ/กิจกรรม
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            อื่นๆ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:150px;margin-left:-150px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.InitState2 โครงการ/กิจกรรม
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;">
+                            <div class="col1">
+                                <div class="cont">
+                                    <div class="cont-col1">
+                                        <div class="label label-sm label-success">
+                                            <i class="fa fa-bell-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="cont-col2">
+                                        <div class="desc">
+                                            ของบประมาณ
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col2" style="width:150px;margin-left:-150px">
+                                <div class="date" style="color:#41444b">
+                                    @ViewBag.InitState3 โครงการ/กิจกรรม
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-md-4">
+        <div id="init-region"></div>
+    </div>
+    <div class="col-md-4">
+        <div id="init-royal"></div>
+    </div>
+</div>
+
+<script>
+    Highcharts.chart('init-region', {
+
+                credits: false,
+                chart: {
+                    plotBackgroundColor: null,
+                    plotBorderWidth: null,
+                    plotShadow: false,
+                    type: 'pie'
+                },
+                title: {
+                    text: 'โครงการตั้งต้นแยกรายภาค',
+                    style: {
+                        color: '#666'
+                    }
+                },
+                tooltip: {
+                    pointFormat: '{series.name}: <b>{point.y}</b>'
+                },
+                accessibility: {
+                    point: {
+                        valueSuffix: '%'
+                    }
+                },
+                plotOptions: {
+                    pie: {
+                        allowPointSelect: true,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            format: '<b>{point.name}</b>: {point.y}',
+                            connectorColor: 'silver',
+                            style: {
+                                color: '#666'
+                            }
+                        },
+                        showInLegend: true,
+                        point: {
+                            events: {
+                                click: function () {
+                                    var start = $('#InitStart').val();
+                                    var end = $('#InitEnd').val();
+                                    window.open(`/Report/InitProject?Region=${this.name}&StartYear=${start}&EndYear=${end}`, "_blank");
+                                }
+                            }
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Share',
+                    data: [@Html.Raw(ViewBag.InitRegion)]
+                }]
+            });
+
+            Highcharts.chart('init-royal', {
+                colors: colorsRoyal,
+                credits: false,
+                chart: {
+                    type: 'bar'
+                },
+                title: {
+                    text: 'พระราชดำริแยกรายพระองค์',
+                    style: {
+                        color: '#666'
+                    }
+                },
+
+                accessibility: {
+                    announceNewData: {
+                        enabled: true
+                    }
+                },
+                xAxis: {
+                    type: 'category'
+                },
+                yAxis: {
+                    title: {
+                        text: 'จำนวนพระราชดำริ'
+                    }
+
+                },
+                legend: {
+                    enabled: false
+                },
+                plotOptions: {
+                    series: {
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true,
+                            format: '{point.y}'
+                        },
+                        point: {
+                            events: {
+                                click: function () {
+                                    var start = $('#InitStart').val();
+                                    var end = $('#InitEnd').val();
+                                    window.open(`/Report/InitProject?Royal=${this.name}&StartYear=${start}&EndYear=${end}`, "_blank");
+                                }
+                            }
+                        }
+                    }
+                },
+
+                tooltip: {
+
+                    pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b><br/>'
+                },
+
+                series: [
+                    {
+                        colorByPoint: true,
+                        data: [@Html.Raw(ViewBag.InitRoyal)]
+                    }
+                ]
+            });
+</script>

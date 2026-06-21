@@ -1,0 +1,357 @@
+﻿@{ 
+    var title = ViewBag.Title != null ? (string)ViewBag.Title : System.Configuration.ConfigurationManager.AppSettings["Title"];
+
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@title</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8">
+    <meta content="" name="description" />
+    <meta content="" name="author" />
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css">
+    <link href="~/Content/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    @*<link href="~/Content/plugins/uniform/css/uniform.default.min.css" rel="stylesheet" />*@
+    <link href="~/Content/plugins/select2/select2.css" rel="stylesheet" />
+    <link href="~/Content/plugins/select2/select2-bootstrap.css" rel="stylesheet" />
+    <!-- END GLOBAL MANDATORY STYLES -->
+    <!-- BEGIN THEME STYLES -->
+    <link href="~/Content/css/components-rounded.css" rel="stylesheet" />
+    <link href="~/Content/css/plugins.css" rel="stylesheet" />
+    <link href="~/Content/css/layout.css" rel="stylesheet" />
+    <link href="~/Content/css/themes/default.css" rel="stylesheet" />
+    <link href="~/Content/css/custom.css" rel="stylesheet" />
+
+    <!-- END THEME STYLES -->
+    <link rel="shortcut icon" href="favicon.ico" />
+    <style>
+        label.error {
+            color: crimson;
+        }
+    </style>
+    @RenderSection("Head", false)
+</head>
+<!-- END HEAD -->
+<!-- BEGIN BODY -->
+<!-- DOC: Apply "page-header-menu-fixed" class to set the mega menu fixed  -->
+<!-- DOC: Apply "page-header-top-fixed" class to set the top menu fixed  -->
+<body>
+    <!-- BEGIN HEADER -->
+    <div class="page-header">
+        <!-- BEGIN HEADER TOP -->
+        <div class="page-header-top">
+            <div class="container">
+                <!-- BEGIN LOGO -->
+
+                <h1 style="float:left;color: #4db3a2">@title</h1>
+
+                <!-- END LOGO -->
+                <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+                <!-- END RESPONSIVE MENU TOGGLER -->
+                <!-- BEGIN TOP NAVIGATION MENU -->
+                <!-- END TOP NAVIGATION MENU -->
+            </div>
+        </div>
+        <!-- END HEADER TOP -->
+        <!-- BEGIN HEADER MENU -->
+        <div class="page-header-menu">
+            <div class="container-fluid">
+                <!-- BEGIN HEADER SEARCH BOX -->
+                <!-- END HEADER SEARCH BOX -->
+                <!-- BEGIN MEGA MENU -->
+                <!-- DOC: Apply "hor-menu-light" class after the "hor-menu" class below to have a horizontal menu with white background -->
+                <!-- DOC: Remove data-hover="dropdown" and data-close-others="true" attributes below to disable the dropdown opening on mouse hover -->
+                <div class="hor-menu ">
+                    <ul class="nav navbar-nav">
+
+                        <li>
+                            <a href="@(Session["login"] as string == "track" ? "/benefit" : "/Dashboard" )">Dashboard</a>
+                        </li>
+                        @if (Session["login"] as string == "track")
+                        {
+                            <li>
+                                <a href="/AllProject/TrackAll">
+                                    การติดตามประเมินการใช้ประโยชน์
+                                </a>
+                            </li>
+                        }
+                        @if (UserEngine.Authentication)
+                        {
+
+                            <li class="menu-dropdown classic-menu-dropdown ">
+                                <a data-hover="megamenu-dropdown" data-close-others="true" data-toggle="dropdown" href="javascript:;">
+                                    ระบบฐานข้อมูลกลาง <i class="fa fa-angle-down"></i>
+                                </a>
+                                <ul class="dropdown-menu pull-left">
+                                    @if (UserEngine.AddEdit(Module.Duty))
+                                    {
+                                        <li class="dropdown-submenu">
+                                            <a href="/Duty/">
+                                                ฐานข้อมูลพระราชกรณียกิจและพระราชดำริ
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (UserEngine.AddEdit(Module.Confer))
+                                    {
+                                        <li class="dropdown-submenu">
+                                            <a href="/Confer/">
+
+                                                ฐานข้อมูลทูลเกล้าฯ
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (UserEngine.AddEdit(Module.InitProject))
+                                    {
+                                        <li class="dropdown-submenu">
+                                            <a href="/InitProject/">
+
+                                                โครงการตั้งต้น
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (UserEngine.AddEdit(Module.OffBudgetProject))
+                                    {
+                                        <li class="dropdown-submenu">
+                                            <a href="/OffBudgetProject/">
+
+                                                โครงการนอกงบประมาณ กปร.
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (UserEngine.AddEdit(Module.AllProject))
+                                    {
+                                        <li class="dropdown-submenu">
+                                            <a href="/AllProject/">
+                                                ฐานข้อมูลโครงการ
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/AllProject/NewProject">
+                                                ฐานข้อมูลโครงการใหม่
+                                            </a>
+                                        </li>
+                                    }
+
+                                    @if (UserEngine.AddEdit(Module.TrackYear))
+                                    {
+                                        <li class="dropdown-submenu">
+                                            <a href="/AllProject/Track">
+                                                การติดตามประเมินการใช้ประโยชน์
+                                            </a>
+                                        </li>
+                                    }
+
+
+
+
+
+                                    @*<li class="dropdown-submenu">
+                        <a href="/Question/">
+                            แบบสอบถาม
+                        </a>
+                    </li>*@
+
+                                </ul>
+                            </li>
+                            if (UserEngine.AddEdit(Module.Petition))
+                            {
+                                <li>
+                                    <a href="/Petition">ระบบฏีกา</a>
+                                </li>
+                            }
+
+
+
+                            <li class="menu-dropdown classic-menu-dropdown ">
+                                <a data-hover="megamenu-dropdown" data-close-others="true" data-toggle="dropdown" href="javascript:;">
+                                    รายงาน <i class="fa fa-angle-down"></i>
+                                </a>
+                                <ul class="dropdown-menu pull-left">
+                                    @{
+                                        var role = UserEngine.UserRole().Select(s => s.UserModuleID).Distinct().ToList();
+                                    }
+                                    @if (role.Count != 1 || role[0] != 1)
+                                    {
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/Duty">
+
+                                                รายงานพระราชกรณียกิจ
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/Speech">
+                                                รายงานพระราชดำริ
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/InitProject">
+                                                รายงานโครงการตั้งต้น
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/AllProject">
+                                                รายงานโครงการอันเนื่องฯ
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/AllProjectId">
+                                                รายงานโครงการอันเนื่องฯ (รหัส)
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/AllProjectOffice">
+                                                รายงานโครงการอันเนื่องฯ(หน่วยรายงาน)
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/Confer">
+                                                รายงานทูลเกล้าฯ
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/Petition">
+                                                รายงาข้อมูลการดำเนินงานด้านฎีกา
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/PetitionStep">
+                                                รายงานสถานะฎีกา
+                                            </a>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="/Report/PetitionYear">
+                                                รายงานฎีกาปีงบประมาณ
+                                            </a>
+                                        </li>
+                                    }
+                                    <li class="dropdown-submenu">
+                                        <a href="/Report/Track">
+                                            รายงานติดตามประเมินการใช้ประโยชน์
+                                        </a>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="/Report/TrackPerson">
+                                            รายงานผู้รับผิดชอบดำเนินงานโครงการฯ
+                                        </a>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="/Report/TrackBenefit">
+                                            รายงานการติดตามการใช้ประโยชน์ (เปรียบเทียบ)
+                                        </a>
+                                    </li>
+                                    <li class="dropdown-submenu">
+                                        <a href="/Report/TrackProblem">
+                                            รายงานการติดตามการใช้ประโยชน์ (ปัญหาอุปสรรค)
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            @*<li>
+                <a href="/AllProject/Map">Map โครงการ</a>
+            </li>*@
+                            if (UserEngine.Admin)
+                            {
+                                <li>
+                                    <a href="/Setup/UserCenter">ฐานข้อมูลผู้ใช้</a>
+                                </li>
+                                <li>
+                                    <a href="/Setup/UserRole">ฐานข้อมูลสิทธิ</a>
+                                </li>
+                            }
+
+                        }
+
+                    </ul>
+                </div>
+                <div class="hor-menu " style="float:right">
+                    <ul class="nav navbar-nav">
+                        <li><a href="">@(UserEngine.Authentication ? UserEngine.UserName : "")</a></li>
+                        <li><a href="/Home/@(UserEngine.Authentication ? "Logout" : "Index")">@(UserEngine.Authentication ? "ออกจากระบบ" : "เข้าสู่ระบบ")</a></li>
+                    </ul>
+                </div>
+                <!-- END MEGA MENU -->
+            </div>
+        </div>
+        <!-- END HEADER MENU -->
+    </div>
+    <!-- END HEADER -->
+    <!-- BEGIN PAGE CONTAINER -->
+    <div class="page-container">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <!-- BEGIN PAGE BREADCRUMB -->
+                <!-- END PAGE BREADCRUMB -->
+                <!-- BEGIN PAGE CONTENT INNER -->
+                @RenderBody()
+
+                <!-- END PAGE CONTENT INNER -->
+            </div>
+        </div>
+        <!-- END PAGE CONTENT -->
+    </div>
+    <!-- END PAGE CONTAINER -->
+    <!-- BEGIN PRE-FOOTER -->
+    <!-- END PRE-FOOTER -->
+    <!-- BEGIN FOOTER -->
+    <div class="page-footer">
+        <div class="container-fluid">
+            powered by Mass Media Solutions
+        </div>
+    </div>
+    <div class="scroll-to-top">
+        <i class="icon-arrow-up"></i>
+    </div>
+    <!-- END FOOTER -->
+    <!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+    <!-- BEGIN CORE PLUGINS -->
+    <script src="~/Content/plugins/jquery.min.js"></script>
+
+    @*<script src="../../assets/global/plugins/jquery-migrate.min.js" type="text/javascript"></script>*@
+
+    <script src="~/Content/plugins/jquery-ui/jquery-ui-1.10.3.custom.min.js"></script>
+    <script src="~/Content/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/Content/plugins/bootstrap-hover-dropdown/bootstrap-hover-dropdown.min.js"></script>
+    <script src="~/Content/plugins/jquery-slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="~/Content/plugins/jquery.blockui.min.js"></script>
+    <script src="~/Content/plugins/jquery.cokie.min.js"></script>
+    @*<script src="~/Content/plugins/uniform/jquery.uniform.min.js"></script>*@
+    <script src="~/Content/plugins/select2/select2.min.js"></script>
+    <script src="~/Content/plugins/jquery-validation/js/jquery.validate.min.js"></script>
+    <script src="~/Content/plugins/jquery-validation/js/additional-methods.min.js"></script>
+    <script src="~/Content/plugins/jquery-number/jquery.number.min.js"></script>
+    <!-- END CORE PLUGINS -->
+    <script src="~/Content/scripts/metronic.js"></script>
+    <script src="~/Content/scripts/layout.js"></script>
+    <script src="~/Content/scripts/demo.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // initiate layout and plugins
+            Metronic.init(); // init metronic core components
+            Layout.init(); // init current layout
+            Demo.init(); // init demo features
+        });
+    </script>
+
+    <script>
+        $("form").attr('autocomplete', 'off');
+        var msg = '@TempData["Msg"]';
+        if (msg != '') {
+            alert(msg);
+        }
+    </script>
+    @RenderSection("Script", false)
+
+    <!-- END JAVASCRIPTS -->
+</body>
+<!-- END BODY -->
+</html>

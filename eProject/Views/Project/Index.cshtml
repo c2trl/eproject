@@ -1,0 +1,274 @@
+﻿@if (UserEngine.ReadOnly == true)
+{
+    <style>
+        .command {
+            display: none;
+        }
+
+        .form-actions {
+            display: none;
+        }
+    </style>
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ฐานข้อมูลโครงการ
+
+                    </span>
+                </div>
+                <div class="pull-right" style="padding:10px 0">
+                    @if (!UserEngine.ReadOnly)
+                    {
+                        <a class="add btn btn-primary command" data-toggle="modal" href="#modal-form">เพิ่มข้อมูล</a>
+                    }
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form method="post" class="form-horizontal" id="search">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">ชื่อโครงการหลัก</label>
+                                    <div class="col" style="width:87.5%;">
+                                        <input type="text" id="FName" name="FName" value="@ViewBag.FName" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">พระราชดำริใน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRoyalty", ViewBag.Royalty as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ประเภทโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FProjectType", ViewBag.ProjectType as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ภาค</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRegion", ViewBag.Region as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">จังหวัด</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FProvince", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="Page" id="Page" value="" />
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <button style="width:100px;margin-right:15px" type="button" id="all" class="btn">แสดงทั้งหมด</button>
+                                <button style="width:100px" type="submit" id="submit" class="btn green">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <hr style="margin-bottom:40px;" />
+                <p class="pull-right"><strong>จำนวนโครงการทั้งหมด @ViewBag.Total โครงการ</strong></p>
+                <div class="table-scrollable">
+
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th width="10">
+                                    รหัสโครงการ
+                                </th>
+                                <th>
+                                    ชื่อโครงการ
+                                </th>
+                                <th>
+                                    พระราชดำริใน
+                                </th>
+                                <th>
+                                    ประเภทโครงการ
+                                </th>
+                                <th>
+                                    จังหวัด
+                                </th>
+                                <th>
+                                    แสดง
+                                </th>
+                                <th width="90px">
+                                    คำสั่ง
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var obj in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @obj.ID
+                                    </td>
+                                    <td>
+                                        <a href="/Project/SubProject?FProject=@obj.ID">@obj.Name</a>
+                                    </td>
+                                    <td>
+                                        @obj.Royalty
+                                    </td>
+                                    <td>
+                                        @obj.Type
+                                    </td>
+                                    <td>
+                                        @obj.Province
+                                    </td>
+                                    <td class="center">
+                                        @Html.CheckBox("c" + obj.ID as string, (bool)obj.Show, new { disabled = "disabled" })
+                                    </td>
+                                    <td>
+                                        <a data-toggle="modal" href="#modal-form" id="@obj.ID" data-show="@obj.Show" data-royalty="@obj.RoyaltyID" data-type="@obj.TypeID" data-province="@obj.ProvinceID" class="edit">แก้ไข</a> |
+                                        <a onclick="return deleteP()" href="/Project/DeleteProject/@obj.ID">ลบ</a> |
+                                        <a href="/Project/SubProjectAdd?FProject=@obj.ID">เพิ่ม</a>
+                                        @if (!UserEngine.ReadOnly)
+                                        {
+                                            <a data-toggle="modal" href="#modal-form" id="@obj.ID" data-show="@obj.Show" data-royalty="@obj.RoyaltyID" data-type="@obj.TypeID" data-province="@obj.ProvinceID" class="edit">แก้ไข</a>
+                                            <a href = "/Project/SubProjectAdd?FProject=@obj.ID" > เพิ่ม </a>
+                                        }
+                                       
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="text-align:center">
+                @Html.Paging()
+            </div>
+        </div>
+
+        <div class="modal fade" id="modal-form" tabindex="-1" role="basic" aria-hidden="true">
+            <div class="modal-dialog">
+                <form role="form" method="post" action="/Project/MainProjectSave">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                            <h4 class="modal-title bold font-green-sharp">เพิ่ม/แก้ไข</h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>โครงการตั้งต้น</label>
+                                @Html.DropDownList("InitProjectID", ViewBag.InitProject as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                            </div>
+                            <div class="form-group">
+                                <label>ชื่อโครงการ</label>
+                                <input type="text" id="Name" name="Name" class="form-control" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>พระราชดำริใน</label>
+                                @Html.DropDownList("RoyaltyID", ViewBag.RoyaltyID as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                            </div>
+                            <div class="form-group">
+                                <label>ประเภทโครงการ</label>
+                                @Html.DropDownList("ProjectTypeID", ViewBag.ProjectTypeID as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                            </div>
+                            <div class="form-group">
+                                <label>จังหวัด</label>
+                                @Html.DropDownList("ProvinceID", ViewBag.ProvinceID as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                            </div>
+                            <div class="form-group">
+                                <label>แสดง</label>
+                                <input type="checkbox" id="Show" name="Show" value="true" />
+                            </div>
+                            <input type="hidden" name="ID" id="ID" value="0" />
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn default" data-dismiss="modal">ยกเลิก</button>
+                            <button type="submit" class="btn blue">ตกลง</button>
+                        </div>
+                    </div>
+                </form>
+                <!-- /.modal-content -->
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+    </div>
+</div>
+@section Script {
+    <script type="text/javascript">
+        function deleteP(){
+            return confirm('คุณต้องการลบข้อมูลนี้')
+        }
+
+        $(document).ready(function () {
+
+            $('.select2').select2({ allowClear: true });
+
+           
+
+            $('#add').click(function () {
+                $('#ID').val('');
+                $('#Name').val('');
+                $('#Show')[0].checked = true;
+                $('#ProvinceID').select2('val', obj.data(''));
+                $('#ProjectTypeID').select2('val', obj.data(''));
+                $('#RoyaltyID').select2('val', obj.data(''));
+
+            });
+
+            $('.edit').click(function () {
+                $('#ID').val(this.id);
+
+                var obj = $(this);
+                $("#Show")[0].checked = obj.data('show') == 'True' ? true : false;
+                $('#RoyaltyID').select2('val', obj.data('royalty'));
+                $('#ProjectTypeID').select2('val', obj.data('type'));
+                $('#ProvinceID').select2('val', obj.data('province'));
+                $('#Name').val($.trim(obj.parent().prev().prev().prev().prev().prev().text()));
+            });
+
+            $('#FRegion').change(function () {
+                if (this.value != '') {
+                    var province = $('#FProvince');
+                    province.empty();
+                    province.append("<option value=''>ทั้งหมด</option>");
+                    province.val("").trigger("change");
+                    $.getJSON('/Project/Province/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            province.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('ul.pagination a').click(function (e) {
+                e.preventDefault();
+                $('#Page').val($(this).data('page'));
+                $('#submit').click();
+            });
+
+            $('#all').click(function () {
+                window.location = "/Project";
+            });
+
+        });
+    </script>
+}
+

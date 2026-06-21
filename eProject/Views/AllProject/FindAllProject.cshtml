@@ -1,0 +1,14 @@
+﻿@foreach (var item in Model as List<eProject.Models.AllProject>)
+{
+    <tr>
+        <td>
+            <input type="radio" name="all-radio" onclick="mapData(@item.ID)" />
+        </td>
+        <td>
+            @item.Name
+        </td>
+        <td>
+            @(item.ProvinceID.HasValue ? item.Province.Name : null)
+        </td>
+    </tr>
+}

@@ -1,0 +1,615 @@
+﻿
+@model eProject.Models.AllProject
+@{
+    var subType = Model != null ? Model.SubType : null;
+    var project = ViewBag.Project != null ? ViewBag.Project as List<eProject.Models.SurveyProject> : new List<eProject.Models.SurveyProject>();
+    var success = ViewBag.Success != null ? ViewBag.Success as List<eProject.Models.SurveySuccess> : new List<eProject.Models.SurveySuccess>();
+    var budget = ViewBag.Budget != null ? ViewBag.Budget as List<eProject.Models.SurveyBudget> : new List<eProject.Models.SurveyBudget>();
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span id="type-name" class="caption-subject font-green-sharp bold">
+                        แบบสำรวจข้อมูลโครงการ
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="plan" method="post" enctype="multipart/form-data" class="form-horizontal">
+                    <div class="form-body">
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ชื่อโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">พระราชดำริใน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.RoyalID, ViewBag.Royal as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ที่มา</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.SourceID, ViewBag.Source as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ประเภท </label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.TypeID, ViewBag.Type as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ลักษณะโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.HiddenFor(m => m.SubType)
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">รูปแบบโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.IsContinue, ViewBag.Continue as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ละติจูด  </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Latitude, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ลองจิจูด </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Longitude, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">หน่วยงาน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("OfficeList", ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%", multiple = true })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">หน่วยงานหลักในปัจจุบัน </label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.MainOfficeID, ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">หน่วยงานสนับสนุนในปัจจุบัน </label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.SupportOfficeID, ViewBag.Office as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ปีที่เริ่มดำเนินการ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.YearStart, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ปีที่แล้วเสร็จ</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.YearEnd, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ปีที่เริ่มใช้ประโยชน์</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.YearUsage, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">งบประมาณที่ขอรับการสนับสนุน</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.BudgetReq, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">งบประมาณที่ควรให้การสนับสนุน</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.BudgetRdpb, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">งบประมาณที่ใช้จริง </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.BudgetUsage, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">บูรณาการ</label>
+                                    <div class="col-md-9">
+                                        @Html.CheckBox("ss")
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="text-align:left" class="control-label col-md-6"><strong>งบประมาณปกติของหน่วยงาน </strong></label>
+
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <table class="table table-bordered dataTable">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                หน่วยงาน
+                                            </th>
+                                            <th>
+                                                ปีที่ได้รับงบประมาณ
+                                            </th>
+                                            <th>
+                                                จำนวน
+                                            </th>
+                                            <th>
+                                                #
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bbody">
+
+                                        <tr id="b-first" style="display:none">
+                                            <td><input class="form-control" name="b-office[]" /></td>
+                                            <td><input class="form-control" name="b-year[]" /></td>
+                                            <td><input class="form-control" name="p-budget[]" /></td>
+                                            <td style="min-width:100px;text-align:center">
+                                                <a class="btn-sm btn-info" onclick="add_b()" href="javascript:void(0)">เพิ่ม</a>
+                                                <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                            </td>
+                                        </tr>
+                                        @foreach (var item in budget)
+                                        {
+                                            <tr>
+                                                <td><input class="form-control" name="b-office[]" value="@item.Office" /></td>
+                                                <td><input class="form-control" name="b-year[]" value="@item.Year" /></td>
+                                                <td><input class="form-control" name="p-budget[]" value="@item.Budget" /></td>
+                                                <td style="min-width:100px;text-align:center">
+                                                    <a class="btn-sm btn-info" onclick="add_b()" href="javascript:void(0)">เพิ่ม</a>
+                                                    <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                                </td>
+                                            </tr>
+                                        }
+
+                                        <tr>
+                                            <td><input class="form-control" name="b-office[]" /></td>
+                                            <td><input class="form-control" name="b-year[]" /></td>
+                                            <td><input class="form-control" name="p-budget[]" /></td>
+                                            <td style="min-width:100px;text-align:center">
+                                                <a class="btn-sm btn-info" onclick="add_b()" href="javascript:void(0)">เพิ่ม</a>
+                                                <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">สถานที่ตั้ง </label>
+                                    <div class="col" style="width:87.5%;">
+
+                                        @Html.TextBoxFor(m => m.Location, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">พระราชดำริ/ที่มา</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Idea, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">ความเป็นมาของโครงการ </label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Background, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">วัตถุประสงค์</label>
+                                    <div class="col" style="width:87.5%;">
+                                        @Html.TextAreaFor(m => m.Objective, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">พื้นที่ดำเนินการ </label>
+                                    <div class="col" style="width:87.5%;">
+
+                                        @Html.TextBoxFor(m => m.Area, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="text-align:left" class="control-label col-md-6"><strong>การดำเนินงาน/แผนงาน/ประโยชน์ของโครงการ</strong></label>
+
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <table class="table table-bordered dataTable">
+                                    <thead>
+                                        <tr>
+                                            <th width="150px">
+                                                ปี
+                                            </th>
+                                            <th>
+                                                แผนงาน
+                                            </th>
+                                            <th>
+                                                ผลการดำเนินงาน
+                                            </th>
+                                            <th>
+                                                ประโยชน์ที่ได้รับตามวัตถุประสงค์
+                                            </th>
+                                            <th>
+                                                #
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pbody">
+
+                                        <tr id="p-first" style="display:none">
+                                            <td><input class="form-control" name="p-year[]" /></td>
+                                            <td><input class="form-control" name="p-plan[]" /></td>
+                                            <td><input class="form-control" name="p-result[]" /></td>
+                                            <td><input class="form-control" name="p-benefit[]" /></td>
+                                            <td style="min-width:100px;text-align:center">
+                                                <a class="btn-sm btn-info" onclick="add_p()" href="javascript:void(0)">เพิ่ม</a>
+                                                <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                            </td>
+                                        </tr>
+                                        @foreach (var item in project)
+                                        {
+                                            <tr>
+                                                <td><input class="form-control" name="p-year[]" value="@item.Year" /></td>
+                                                <td><input class="form-control" name="p-plan[]" value="@item.Plan" /></td>
+                                                <td><input class="form-control" name="p-result[]" value="@item.Result" /></td>
+                                                <td><input class="form-control" name="p-benefit[]" value="@item.Benefit" /></td>
+                                                <td style="min-width:100px;text-align:center">
+                                                    <a class="btn-sm btn-info" onclick="add_p()" href="javascript:void(0)">เพิ่ม</a>
+                                                    <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                                </td>
+                                            </tr>
+                                        }
+
+                                        <tr>
+                                            <td><input class="form-control" name="p-year[]" /></td>
+                                            <td><input class="form-control" name="p-plan[]" /></td>
+                                            <td><input class="form-control" name="p-result[]" /></td>
+                                            <td><input class="form-control" name="p-benefit[]" /></td>
+                                            <td style="min-width:100px;text-align:center">
+                                                <a class="btn-sm btn-info" onclick="add_p()" href="javascript:void(0)">เพิ่ม</a>
+                                                <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="text-align:left" class="control-label col-md-6"><strong>ผลสัมฤทธิ์ของโครงการ </strong></label>
+
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <table class="table table-bordered dataTable">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                ผลสัมฤทธิ์ด้านสิ่งแวดล้อม
+                                            </th>
+                                            <th>
+                                                ผลสัมฤทธิ์ด้านสังคม
+                                            </th>
+                                            <th>
+                                                ผลสัมฤทธิ์ด้านคุณภาพชีวิต
+                                            </th>
+                                            <th>
+                                                ผลสัมฤทธิ์ด้านเศรษฐกิจ
+                                            </th>
+                                            <th>
+                                                #
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sbody">
+
+                                        <tr id="s-first" style="display:none">
+                                            <td><input class="form-control" name="s-env[]" /></td>
+                                            <td><input class="form-control" name="s-social[]" /></td>
+                                            <td><input class="form-control" name="s-life[]" /></td>
+                                            <td><input class="form-control" name="s-eco[]" /></td>
+                                            <td style="min-width:100px;text-align:center">
+                                                <a class="btn-sm btn-info" onclick="add_s()" href="javascript:void(0)">เพิ่ม</a>
+                                                <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                            </td>
+                                        </tr>
+                                        @foreach (var item in success)
+                                        {
+                                            <tr>
+                                                <td><input class="form-control" name="s-env[]" value="@item.Environment" /></td>
+                                                <td><input class="form-control" name="s-social[]" value="@item.Social" /></td>
+                                                <td><input class="form-control" name="s-life[]" value="@item.QualityOfLife" /></td>
+                                                <td><input class="form-control" name="s-eco[]" value="@item.Economy" /></td>
+                                                <td style="min-width:100px;text-align:center">
+                                                    <a class="btn-sm btn-info" onclick="add_s()" href="javascript:void(0)">เพิ่ม</a>
+                                                    <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                                </td>
+                                            </tr>
+                                        }
+
+                                        <tr>
+                                            <td><input class="form-control" name="s-env[]" /></td>
+                                            <td><input class="form-control" name="s-social[]" /></td>
+                                            <td><input class="form-control" name="s-life[]" /></td>
+                                            <td><input class="form-control" name="s-eco[]" /></td>
+                                            <td style="min-width:100px;text-align:center">
+                                                <a class="btn-sm btn-info" onclick="add_s()" href="javascript:void(0)">เพิ่ม</a>
+                                                <a class="btn-sm btn-danger" onclick="del(this)" href="javascript:void(0)">ลบ</a>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">ปัญหา/อุปสรรค  : (ระบุรายละเอียด)</label>
+                                    <div class="col" style="width:87.5%;">
+
+                                        @Html.TextAreaFor(m => m.Objective, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col" style="width:12.5%;">ข้อเสนอแนะ (ถ้ามี)</label>
+                                    <div class="col" style="width:87.5%;">
+
+                                        @Html.TextAreaFor(m => m.Objective, new { @class = "form-control", style = "width:100%;height:100px;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">สถานที่ติดต่อ  </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ชื่อผู้รับผิดชอบโครงการ  </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">โทรศัพท์ </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ภาพประกอบ/แผนที่ </label>
+                                    <div class="col-md-9">
+                                        <input type="file" name="file" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <a href="/Project/Plan" class="btn default">ยกเลิก</a>
+                                <button type="submit" id="submit" class="btn green">ตกลง</button>
+                            </div>
+                        </div>
+                    </div>
+                    @Html.HiddenFor(m => m.ID)
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Head{
+    <link href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 15px;
+        }
+
+        #tbody tr td {
+            padding: 15px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script src="~/Content/plugins/jquery-number/jquery.number.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var office = [@ViewBag.OfficeValue]
+            if (office != []) {
+                $('#OfficeList').val(office);
+            }
+
+            $('input.float').number(true, 0);
+
+            $('#plan').submit(function () {
+                $('input.float').each(function () {
+                    this.value = this.value.replace(/,/g, '');
+                });
+            });
+
+
+
+            $('.select2').select2();
+
+            $('#SubType').select2({
+                tags: [@Html.Raw(ViewBag.SubTypeTag as string)],
+                width: "100%"
+            });
+
+
+
+        });
+
+    function add_b() {
+        var html = "<tr>" + $('#b-first').html() + "</tr>";
+        $(html).appendTo('#bbody');
+    }
+
+    function add_p() {
+        var html = "<tr>" + $('#p-first').html() + "</tr>";
+        $(html).appendTo('#pbody');
+    }
+
+    function add_s() {
+        var html = "<tr>" + $('#s-first').html() + "</tr>";
+        $(html).appendTo('#sbody');
+    }
+
+    function del(obj) {
+        $(obj).parent().parent().remove();
+     }
+
+    </script>
+}
+
+

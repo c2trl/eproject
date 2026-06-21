@@ -1,0 +1,304 @@
+﻿@{ 
+    var module = Module.AllProject;
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ฐานข้อมูลโครงการอันเนื่องฯ
+
+                    </span>
+                </div>
+                <div class="pull-right" style="padding:10px 0">
+                    @if (UserEngine.AddEdit(module))
+                    {
+                        <a class="add btn btn-primary command" data-toggle="modal" href="/AllProject/Save">เพิ่มข้อมูล</a>
+                    }
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form method="post" class="form-horizontal" id="search">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">คำค้น</label>
+                                    <div class="col-md-9">
+                                        <input type="text" id="FName" name="FName" value="@ViewBag.FName" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">พระราชดำริใน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRoyalty", ViewBag.Royalty as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ที่มา</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FSource", ViewBag.Source as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ประเภทโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FProjectType", ViewBag.Type as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">กระทรวง</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FMinistry", ViewBag.Ministry as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">กรม</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FDepartment", ViewBag.Department as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">กระทรวง ที่รายงาน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRMinistry", ViewBag.RMinistry as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">กรม ที่รายงาน</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FRDepartment", ViewBag.RDepartment as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">จังหวัด</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FProvince", ViewBag.Province as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">สถานะ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FState", ViewBag.State as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">สาเหตุที่สิ้นสุดโครงการ</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("FFinishReason", ViewBag.FinishReason as List<SelectListItem>, new { @class = "select2", style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="Page" id="Page" value="" />
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <button style="width:100px;margin-right:15px" type="button" id="all" class="btn">แสดงทั้งหมด</button>
+                                <button style="width:100px" type="submit" id="submit" class="btn green">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <hr style="margin-bottom:40px;" />
+
+                <p class="pull-right"><strong>จำนวนโครงการทั้งหมด @ViewBag.PageTotal โครงการ</strong></p>
+
+                <div class="table-scrollable">
+
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    รหัส 4810
+                                </th>
+                                <th>
+                                    ชื่อโครงการ
+                                </th>
+                                <th>
+                                    จังหวัด
+                                </th>
+                                <th>
+                                    พระราชดำริใน
+                                </th>
+                                <th>
+                                    ที่มา
+                                </th>
+                                <th>
+                                    ประเภทโครงการ
+                                </th>
+                                <th>
+                                    หน่วยงาน
+                                </th>
+                                <th>
+                                    หน่วยงานที่รายงาน
+                                </th>
+                                <th>
+                                    สถานะ
+                                </th>
+                                <th width="300px">
+                                    คำสั่ง
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var obj in Model)
+                            {
+
+                            <tr>
+                                <td>
+                                    @obj.Code4810
+                                </td>
+                                <td>
+                                    <a href="/AllProject/Save/@(obj.ID)">@obj.Name</a>
+                                </td>
+                                <td>
+                                    @obj.Province
+                                </td>
+                                <td>
+                                    @obj.Royal
+                                </td>
+                                <td>
+                                    @obj.Source
+                                </td>
+                                <td>
+                                    @obj.Type
+                                </td>
+
+                                <td>
+                                    @obj.Offices
+                                </td>
+                                <td>
+                                    @obj.Report
+                                </td>
+                                <td>
+                                    @obj.State
+                                </td>
+
+                                <td>
+                                    <a class="btn btn-sm blue" href="/AllProject/Save/@(obj.ID)">รายละเอียด</a>
+                                    <a class="btn btn-sm green" href="/AllProject/Save/@(obj.ID)">แผนที่</a>
+                                    @if (UserEngine.Delete(module))
+                                    {
+                                        <a class="btn btn-sm red del" data-name="@obj.Name" href="/AllProject/Delete/@(obj.ID)">ลบโครงการ</a>
+                                    }
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="text-align:center">
+                @Html.Paging()
+            </div>
+        </div>
+
+    </div>
+</div>
+@section Script {
+    <script type="text/javascript">
+        function deleteP(){
+            return confirm('คุณต้องการลบข้อมูลนี้')
+        }
+
+        $(document).ready(function () {
+
+            $('.del').click(function () {
+                var name = $(this).data('name');
+                return confirm('คุณต้องการลบโครงการ : ' + name);
+            });
+
+            $('.select2').select2({ allowClear: true });
+
+            $('#FRegion').change(function () {
+                if (this.value != '') {
+                    var province = $('#FProvince');
+                    province.empty();
+                    province.append("<option value=''>ทั้งหมด</option>");
+                    province.val("").trigger("change");
+                    $.getJSON('/Project/Province/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            province.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#FMinistry').change(function () {
+                if (this.value != '') {
+                    var dep = $('#FDepartment');
+                    dep.empty();
+                    dep.append("<option value=''>ทั้งหมด</option>");
+                    dep.val("").trigger("change");
+                    $.getJSON('/Project/Department/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            dep.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('#FRMinistry').change(function () {
+                if (this.value != '') {
+                    var dep = $('#FRDepartment');
+                    dep.empty();
+                    dep.append("<option value=''>ทั้งหมด</option>");
+                    dep.val("").trigger("change");
+                    $.getJSON('/Project/Department/' + this.value, function (data) {
+                        $.each(data, function (i, item) {
+                            dep.append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+                    });
+                }
+            });
+
+            $('ul.pagination a').click(function (e) {
+                e.preventDefault();
+                $('#Page').val($(this).data('page'));
+                $('#submit').click();
+            });
+
+            $('#all').click(function () {
+                window.location = "/AllProject";
+            });
+
+        });
+    </script>
+}
+
+

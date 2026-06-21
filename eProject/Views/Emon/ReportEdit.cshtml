@@ -1,0 +1,138 @@
+﻿@model eProject.Models.PlanQuarter
+@if (UserEngine.ReadOnly == true)
+{
+    <style>
+        .command {
+            display: none;
+        }
+
+        .form-actions {
+            display: none;
+        }
+    </style>
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span class="caption-subject font-green-sharp bold">
+                        ข้อมูลโครงการย่อย
+
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="report" method="post" enctype="multipart/form-data" action="/Emon/PlanReport" class="form-horizontal">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label style="width:12.5%;" class="control-label col">ความคืบหน้าประจำไตมาส @Model.Quarter (เป้าหมาย @Model.Target %)</label>
+                                    <div style="width:87.5%;" class="col">
+                                        <input type="text" id="Complete" name="Complete" value="@Model.Complete" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label style="width:12.5%;" class="control-label col">ความคืบหน้า</label>
+                                    <div style="width:87.5%;" class="col">
+                                        <textarea cols="50" id="Detail" class="form-control" name="Detail" rows="5">@Model.Detail</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label style="width:12.5%;" class="control-label col">อุปสรรค/แนวทางแก้ปัญหา</label>
+                                    <div style="width:87.5%;" class="col">
+                                        <textarea cols="50" class="form-control" id="Problem" name="Problem" rows="5">@Model.Problem</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+
+                                    <label class="control-label col" style="width:12.5%;">เอกสาร</label>
+                                    <div id="files" class="col" style="width:87.5%;">
+                                        @foreach (var obj in ViewBag.Files as List<eProject.Models.PlanQuarterFile>)
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-10"><a href="@obj.Url" target="_blank">@obj.Url</a></div>
+                                                <div class="col-md-2"><a class="btn red del-file">ลบ</a></div>
+                                                <input type="hidden" name="files[]" value="@obj.Url" />
+                                                <input type="hidden" name="ID[]" value="@obj.ID" />
+                                            </div>
+                                        }
+                                        <div class="row">
+                                            <div class="col-md-10"><input type="file" name="fileupload" value="" class="form-control"></div>
+                                            <div class="col-md-2"><a class="btn blue" id="add-file">เพิ่ม</a></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @Html.Hidden("QID", Model.ID)
+                        @Html.Hidden("return", "/Emon/Plan/"+Model.PlanID)
+                    </div>
+
+                        <div class="form-actions">
+                            <div class="row">
+                                <div class="col-md-12" style="text-align:center;">
+                                    <button type="button" id="back" class="btn">ย้อนกลับ</button>
+                                    <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                                </div>
+                            </div>
+                        </div>
+                </form>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+
+@section Head{
+    <link href="~/Content/plugins/bootstrap-datepicker/css/datepicker.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 20px;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('#back').click(function () {
+                window.location = $('#return').val();
+            });
+
+            $('#add-file').click(function () {
+                $('#files').append('<div class="row"><div class="col-md-10"><input type="file" name="fileupload" value="" class="form-control"></div><div class="col-md-2"><a class="btn red del-file">ลบ</a></div></div>');
+                return false;
+            });
+
+            $('#files').on("click", ".del-file", function () {
+                $(this).closest('.row').remove();
+            });
+
+        });
+    </script>
+}
+

@@ -1,0 +1,10 @@
+﻿@Html.DevExpress().ReportViewer(
+        settings =>
+        {
+            settings.Name = "ReportViewer1";
+            settings.Report = Model;
+            settings.AutoSize = true;
+            settings.CallbackRouteValues = new { Controller = "Report", Action = "Report", ReportID = ViewBag.Report };
+            settings.ExportRouteValues = new { Controller = "Report", Action = "Export", ReportID = ViewBag.Report };
+        }
+        ).GetHtml()

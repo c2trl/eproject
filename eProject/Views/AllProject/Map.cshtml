@@ -1,0 +1,251 @@
+﻿
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <span id="type-name" class="caption-subject font-green-sharp bold">
+                        <a href="/AllProject/">ระบบฐานข้อมูลกลาง /</a> การ Map โครงการ
+                    </span>
+                </div>
+
+            </div>
+            <div class="portlet-body">
+                <form id="plan" method="post" enctype="multipart/form-data" class="form-horizontal">
+                    <div class="form-body">
+
+                        <div class="row">
+                            <div class="col-md-4" style="border-right:1px solid #e1e1e1 !important">
+                                <div class="form-group">
+                                    <label style="width:95%;margin-left:auto;margin-right:auto;" class="form-control">โครงการ 4810</label>
+                                    <table style="width:95%;margin-left:auto;margin-right:auto;" class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th width="5%">
+                                                    #
+                                                </th>
+                                                <th width="65%">
+                                                    <input placeholder="คำค้น" class="form-control" type="text" id="all-text" />
+                                                </th>
+                                                <th width="30%">
+                                                    @Html.DropDownList("all-region", ViewBag.Region as List<SelectListItem>, new { @class = "select2", style = "width:100%", placeholder = "ภาค" })
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="all-body">
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4" style="border-right:1px solid #e1e1e1 !important">
+                                <div class="form-group">
+                                    <label style="width:95%;margin-left:auto;margin-right:auto;" class="form-control">โครงการที่ผูกไว้</label>
+                                    <table style="width:95%;margin-left:auto;margin-right:auto;" class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th width="65%">
+                                                    ชื่อโคงการ
+                                                </th>
+                                                <th width="30%">
+                                                    จังหวัด
+                                                </th>
+                                                <th width="5%">
+                                                    #
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="data-body">
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label style="width:95%;margin-left:auto;margin-right:auto;" class="form-control">โครงการ eProject จำนวนที่เหลือ <span id="e-count">@ViewBag.ECount</span> โครงการ</label>
+                                    <table style="width:95%;margin-left:auto;margin-right:auto;" class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th width="65%">
+                                                    <input placeholder="คำค้น" class="form-control" type="text" id="ep-text" />
+                                                </th>
+                                                <th width="30%">
+                                                    @Html.DropDownList("ep-region", ViewBag.Region as List<SelectListItem>, new { @class = "select2", style = "width:100%", placeholder = "ภาค" })
+                                                </th>
+                                                <th width="5%">
+                                                    #
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ep-body">
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <a href="/AllProject" class="btn default">ย้อนกลับ</a>
+                                <button type="submit" id="submit" class="btn green">บันทึกข้อมูล</button>
+                            </div>
+                        </div>
+                    </div>
+ 
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Head{
+    <link href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <style>
+        .row {
+            margin-bottom: 15px;
+        }
+
+        #tbody tr td {
+            padding: 15px;
+        }
+
+        .form-group label {
+            font-size:16px;
+            
+        }
+
+        .form-group label span {
+            color:red;
+        }
+    </style>
+}
+
+@section Script {
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/bootstrap-datepicker-thai.js"></script>
+    <script src="~/Content/plugins/bootstrap-datepicker/js/locales/bootstrap-datepicker.th.js"></script>
+    <script src="~/Content/plugins/jquery-number/jquery.number.min.js"></script>
+    <script type="text/javascript">
+        var aid = 0;
+
+        $(document).ready(function () {
+
+            $('#all-region').change(function () {
+                findAllProject();
+            });
+
+            $('#all-text').change(function () {
+                findAllProject();
+            });
+
+            $('#all-text').keypress(function (e) {
+                if (e.keyCode == 13) {
+                    e.preventDefault();
+                    findAllProject();
+                    return false;
+                }
+            });
+
+            $('#ep-region').change(function () {
+                findEProject();
+            });
+
+            $('#ep-text').change(function () {
+                findEProject();
+            });
+
+            $('#ep-text').keypress(function (e) {
+                if (e.keyCode == 13) {
+                    e.preventDefault();
+                    findEProject();
+                    return false;
+                }
+            });
+
+            $('.del').click(function () {
+                if (confirm('คุณต้องการลบข้อมูลนี้')) {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+
+            });
+
+           
+            $('.select2').select2({ placeholder: "ภาค", allowClear: true });
+
+           
+
+        });
+
+        function findAllProject() {
+            var text = $('#all-text').val();
+            var region = $('#all-region').val();
+            if (text != "" || region != "") {
+                $.get("/AllProject/FindAllProject/?text=" + text + "&region=" + region, function (html) {
+                    $('#all-body').html(html);
+                    aid = 0;
+                })
+            }
+            
+        }
+
+        function add(id) {
+            if (aid == 0) {
+                alert('กรุณาเลือกโครงการ 4810');
+            }
+            else {
+                $.get("/AllProject/AddMapData/?aid=" + aid + "&eid=" + id, function (html) {
+                    $('#data-body').html(html);
+                    findEProject();
+                });
+            }
+        }
+
+        function findEProject() {
+            var text = $('#ep-text').val();
+            var region = $('#ep-region').val();
+            if (text != "" || region != "") {
+                $.get("/AllProject/FindEProject/?text=" + text + "&region=" + region, function (html) {
+                    $('#ep-body').html(html);
+                })
+            }
+
+        }
+
+        function mapData(id) {
+            aid = id;
+            $.get("/AllProject/MapData/"+id, function (html) {
+                $('#data-body').html(html);
+            })
+
+        }
+
+        function del(id) {
+            if (aid == 0) {
+                alert('กรุณาเลือกโครงการ 4810');
+            }
+            else {
+                $.get("/AllProject/DeleteMapData/?aid=" + aid + "&eid=" + id, function (html) {
+                    $('#data-body').html(html);
+                    findEProject();
+                })
+            }
+        }
+    </script>
+}
+
+
+

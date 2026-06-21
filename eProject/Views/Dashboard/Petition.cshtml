@@ -1,0 +1,143 @@
+﻿<div class="row">
+    <div class="col-md-4">
+        <div id="pet-sum"></div>
+    </div>
+    <div class="col-md-4">
+        <div id="pet-region"></div>
+    </div>
+    <div class="col-md-4">
+        <div id="pet-royal"></div>
+    </div>
+</div>
+    <script>
+    Highcharts.chart('pet-sum', {
+                credits: false,
+                chart: {
+                    plotBackgroundColor: null,
+                    plotBorderWidth: null,
+                    plotShadow: false,
+                    type: 'pie'
+                },
+                title: {
+                    text: 'ฎีกาเข้า @ViewBag.PetitionTotal เรื่อง',
+                    style: {
+                        color: '#666'
+                    }
+                },
+                tooltip: {
+                    pointFormat: '{series.name}: <b>{point.y}%</b>'
+                },
+                accessibility: {
+                    point: {
+                        valueSuffix: '%'
+                    }
+                },
+                plotOptions: {
+                    pie: {
+                        allowPointSelect: true,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            format: '<b>{point.name}</b>: {point.y}',
+                            connectorColor: 'silver',
+                            style: {
+                                color: '#666'
+                            }
+                        },
+                        showInLegend: true
+                    }
+                },
+                series: [{
+                    name: 'Share',
+                    data: [@Html.Raw(ViewBag.PetitionSummary)]
+                }]
+            });
+
+            Highcharts.chart('pet-region', {
+
+                credits: false,
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'ฎีกาแยกตามรายภาค'
+                },
+                xAxis: {
+                    categories: [@Html.Raw(ViewBag.Region)],
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: 'จำนวนเรื่อง'
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y}</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0
+                    }
+                },
+                series: [@Html.Raw(ViewBag.PetitionRegion)]
+            });
+
+            Highcharts.chart('pet-royal', {
+                colors: gradient(['#ffff00', '#ffc000']),
+                chart: {
+                    type: 'bar'
+                },
+                title: {
+                    text: 'ในรัชสมัย',
+                    style: {
+                        color: '#666'
+                    }
+                },
+
+                accessibility: {
+                    announceNewData: {
+                        enabled: true
+                    }
+                },
+                xAxis: {
+                    type: 'category'
+                },
+                yAxis: {
+                    title: {
+                        text: 'จำนวนฎีกา'
+                    }
+
+                },
+                legend: {
+                    enabled: false
+                },
+                plotOptions: {
+                    series: {
+                        borderWidth: 0,
+                        dataLabels: {
+                            enabled: true,
+                            format: '{point.y}'
+                        }
+                    }
+                },
+
+                tooltip: {
+
+                    pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b><br/>'
+                },
+
+                series: [
+                    {
+                        colorByPoint: true,
+                        data: [@Html.Raw(ViewBag.PetitionRoyal)]
+                    }
+                ]
+            });
+    </script>
