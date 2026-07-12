@@ -54,7 +54,7 @@ namespace eProject.Controllers
             DutyData(start, end);
             SpeechData(start, end);
             InitProjectData(year, year);
-            PettitionData(year, year);
+            PettitionData(DateTime.Now, DateTime.Now);
             ProjectData(year, year);
             PlanData(year, year);
             OffBudgetData(year, year);
@@ -221,16 +221,17 @@ namespace eProject.Controllers
 
             //regions = DB.Table.Regions.ToList();
             //royals = DB.Table.Royalties.Where(w => w.Code != null).ToList();
-            PettitionData(startYear, endYear);
+            //PettitionData(startYear, endYear);
+            PettitionData(start, end);
 
             return PartialView();
         }
 
-        private void PettitionData(int startYear, int endYear)
+        private void PettitionData(DateTime startYear, DateTime endYear)
         {
             var builder = new System.Text.StringBuilder();
-            var pIn = DB.Table.Petitions.Where(w => w.Year >= startYear && w.Year <= endYear).Select(s => new { s.Province.RegionID, s.RoyalBookDate }).ToList();
-            var pOut = DB.Table.Petitions.Where(w => w.Year == startYear && w.Year == endYear && w.LastStep >= 13).Select(s => new { s.Province.RegionID, s.RoyalBookDate }).ToList();
+            var pIn = DB.Table.Petitions.Where(w => w.RoyalBookDate >= startYear && w.RoyalBookDate <= endYear).Select(s => new { s.Province.RegionID, s.RoyalBookDate }).ToList();
+            var pOut = DB.Table.Petitions.Where(w => w.RoyalBookDate >= startYear && w.RoyalBookDate <= endYear && w.LastStep >= 13).Select(s => new { s.Province.RegionID, s.RoyalBookDate }).ToList();
             var pInCount = pIn.Count();
             var pOutCount = pOut.Count();
             ViewBag.PetitionTotal = pInCount;

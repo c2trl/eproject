@@ -28,8 +28,8 @@
                                             <option></option>
                                             @foreach (var item in ViewBag.Project)
                                             {
-                                                var selected = Model != null && Model.ProjectID == item.ID ? "selected" : null;
-                                                <option @(selected) value="@item.ID" data-type="@item.Type" data-royal="@item.Royal" data-code="@item.Code4810" data-province="@item.Province" data-source="@item.Source">@item.Name</option>
+                                                var selected = Model != null && Model.ProjectID == item.ID ? "selected" : null; 
+                                                <option @(selected) value="@item.ID" data-type="@item.Type" data-royal="@item.Royal" data-code="@item.Code4810" data-province="@item.Province" data-amphur="@item.Amphur" data-tumbon="@item.Tumbon" data-source="@item.Source">@item.Name</option>
                                             }
                                         </select>
                                     </div>
@@ -59,6 +59,25 @@
                                     <label class="control-label col-md-3">จังหวัด </label>
                                     <div class="col-md-9">
                                         @Html.TextBox("Province", Model != null && Model.AllProject.ProvinceID.HasValue ? Model.AllProject.Province.Name : "", new { @class = "form-control", disabled = true })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">อำเภอ </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBox("Amphur", Model != null ? Model.AllProject.Amphur : "", new { @class = "form-control", disabled = true })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">ตำบล </label>
+                                    <div class="col-md-9">
+                                        @Html.TextBox("Tumbon", Model != null ? Model.AllProject.Tumbon : "", new { @class = "form-control", disabled = true })
                                     </div>
                                 </div>
                             </div>
@@ -524,6 +543,8 @@
                     $('#Type').val($option.data('type'));
                     $('#Code').val($option.data('code'));
                     $('#Province').val($option.data('province'));
+                    $('#Tumbon').val($option.data('tumbon'));
+                    $('#Amphur').val($option.data('amphur'));
                 }
             });
 

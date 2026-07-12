@@ -1092,7 +1092,7 @@ namespace eProject.Controllers
                 query = query.And(w => w.ProvinceID.HasValue && province.Contains(w.ProvinceID.Value));
             }
 
-            ViewBag.Project = DB.Table.AllProjects.Where(query).Select(s => new { s.ID, s.Name, Royal = s.Royalty.Name, Type = s.ProjectType.Name, Source = s.Source.Name, Province = s.Province != null ? s.Province.Name : "", s.Code4810}).ToExpando();
+            ViewBag.Project = DB.Table.AllProjects.Where(query).Select(s => new { s.ID, s.Name, Royal = s.Royalty.Name, Type = s.ProjectType.Name, Source = s.Source.Name, Province = s.Province != null ? s.Province.Name : "", s.Amphur, s.Tumbon, s.Code4810}).ToExpando();
             if (id.HasValue)
             {
                 var result = DB.Table.Tracks.FirstOrDefault(f => f.ID == id.Value);
